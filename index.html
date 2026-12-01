@@ -11545,11 +11545,14 @@ body:has(.mohr-cmd) .wrap {
    همرنگ داشبورد. منو همیشه بالای صفحه و در یک جاست؛ چیدمان با لمس گزینه‌ها جابه‌جا نمی‌شود.
    ════════════════════════════════════════════════════════════ */
 
-.mgpage {
+.mgpage,
+.testbar {
   --mg-navy: #12293f;
   --mg-navy-2: #1b3a5a;
   --mg-gold: #e1b66d;
   --mg-gold-ink: #2a1d05;
+}
+.mgpage {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -11653,6 +11656,25 @@ body:has(.mohr-cmd) .wrap {
   .mgnav-btn {
     padding: 0 12px;
   }
+}
+
+/* ── گزینه‌ی انتخاب‌شده در مدیریت: همرنگ داشبورد (طلایی) ── */
+
+.mgpage .btn[aria-pressed="true"],
+.testbar .btn[aria-pressed="true"],
+.mgpage .pick[aria-pressed="true"],
+.mgpage .seg button[aria-pressed="true"],
+.testbar .btn.ok[data-act="tmtoggle"],
+#app[data-ce-design]:not([data-ce-design=""]) .mgpage .btn[aria-pressed="true"],
+#app[data-ce-design]:not([data-ce-design=""]) .testbar .btn[aria-pressed="true"],
+#app[data-ce-design]:not([data-ce-design=""]) .mgpage .pick[aria-pressed="true"],
+#app[data-ce-design]:not([data-ce-design=""]) .mgpage .seg button[aria-pressed="true"],
+#app[data-ce-design]:not([data-ce-design=""]) .testbar .btn.ok[data-act="tmtoggle"] {
+  background: var(--mg-gold);
+  border-color: var(--mg-gold);
+  color: var(--mg-gold-ink);
+  font-weight: 800;
+  box-shadow: none;
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -11793,6 +11815,131 @@ body:has(.mohr-cmd) .wrap {
   color: var(--mg-gold-ink);
 }
 
+/* v167.136 — گزارش تقویمی داخل مرکز تحلیل داشبورد */
+.mohr-cmd .cmd-report {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.mohr-cmd .cmd-rep-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--mc-line);
+  border-radius: var(--cmd-radius);
+  background: var(--mc-surface);
+}
+.mohr-cmd .cmd-rep-bar label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--mc-muted);
+}
+.mohr-cmd .cmd-rep-bar select {
+  min-width: 78px;
+  min-height: 40px;
+}
+.mohr-cmd .cmd-rep-chips,
+.mohr-cmd .cmd-rep-export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mohr-cmd .cmd-rep-export {
+  margin-inline-start: auto;
+}
+.mohr-cmd .cmd-rep-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mohr-cmd .cmd-rep-kpis > div {
+  padding: 12px 14px;
+  border: 1px solid var(--mc-line);
+  border-bottom: 3px solid #e1b66d;
+  border-radius: 14px;
+  background: var(--mc-surface);
+}
+.mohr-cmd .cmd-rep-kpis small {
+  display: block;
+  font-size: 12px;
+  color: var(--mc-muted);
+}
+.mohr-cmd .cmd-rep-kpis b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.mohr-cmd .cmd-rep-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.mohr-cmd .cmd-rep-card,
+.mohr-cmd .cmd-rep-legacy .card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--mc-line);
+  border-radius: var(--cmd-radius);
+  background: var(--mc-surface);
+  box-shadow: none;
+  color: var(--mc-ink);
+}
+.mohr-cmd .cmd-rep-legacy {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.mohr-cmd .cmd-rep-legacy .card h2 {
+  color: var(--mc-ink);
+}
+.mohr-cmd .cmd-rep-table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 12.5px;
+}
+.mohr-cmd .cmd-rep-table td,
+.mohr-cmd .cmd-rep-table th {
+  padding: 6px 4px;
+  text-align: center;
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+.mohr-cmd .cmd-rep-table td:first-child,
+.mohr-cmd .cmd-rep-table th:first-child {
+  width: 30%;
+  text-align: start;
+}
+.mohr-cmd .cmd-rep-leaks td:nth-child(4) {
+  text-align: start;
+}
+@media (min-width: 700px) {
+  .mohr-cmd .cmd-rep-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .mohr-cmd .cmd-rep-kpis {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mohr-cmd .cmd-rep-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.mohr-cmd .cmd-rep-chips {
+  flex: 1 1 240px;
+}
+.mohr-cmd .cmd-rep-chips .pick {
+  flex: 1;
+  min-height: 40px;
+  padding: 6px 14px;
+}
+
 </style>
 </head>
 <body>
@@ -11814,7 +11961,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.135";
+var APP_VER = "v167.140";
 
 var AUTH_FN = "";
 
@@ -13200,16 +13347,8 @@ function offWrap(st) {
       return true;
     }
     if (OFFLINE.q.length || NET.failed) return Promise.resolve(queue());
-    var p =
-      k === "del"
-        ? st.del(c, id)
-        : k === "set"
-          ? st.set(c, id, d)
-          : k === "create"
-            ? st.create(c, id, d)
-            : k === "fill"
-              ? st.fill(c, id, d)
-              : st.update(c, id, d);
+    var op = ["del", "set", "create", "fill"].indexOf(k) >= 0 ? k : "update",
+      p = op === "del" ? st.del(c, id) : st[op](c, id, d);
     return p.catch(function (e) {
       if (isNetErr(e) || isAuthErr(e)) {
         OFFLINE.lastErr = (e && e.message) || "";
@@ -14214,6 +14353,19 @@ var THEME_OPTS = [
 var THM_OPEN = false;
 
 // یک دکمه‌ی گرد با نشان حالت فعلی؛ با لمس آن، سه حالت (خودکار/روشن/تاریک) باز می‌شود
+function themeButton(o) {
+  return (
+    '<button type="button" data-act="thmset" data-v="' +
+    o[0] +
+    '" aria-label="' +
+    o[2] +
+    '" aria-pressed="' +
+    (THEME === o[0]) +
+    '">' +
+    o[1] +
+    "</button>"
+  );
+}
 function lgTheme() {
   var cur = THEME_OPTS.filter(function (o) {
     return o[0] === THEME;
@@ -14230,19 +14382,7 @@ function lgTheme() {
     "</button>" +
     (THM_OPEN
       ? '<div class="thmopts" role="group" aria-label="حالت نمایش">' +
-        THEME_OPTS.map(function (o) {
-          return (
-            '<button type="button" data-act="thmset" data-v="' +
-            o[0] +
-            '" aria-label="' +
-            o[2] +
-            '" aria-pressed="' +
-            (THEME === o[0]) +
-            '">' +
-            o[1] +
-            "</button>"
-          );
-        }).join("") +
+        THEME_OPTS.map(themeButton).join("") +
         "</div>"
       : "") +
     "</div>"
@@ -15012,6 +15152,12 @@ function submitForgot() {
   return;
 }
 
+// پیام خطای تغییر رمز بر اساس پاسخ سرور
+function pwChangeError(e) {
+  if (e.msg === "bad_old") return "رمز فعلی درست نیست.";
+  if (e.status === 401) return "برای تغییر رمز دوباره با اینترنت وارد شوید.";
+  return "ذخیره نشد. " + e.message;
+}
 function submitChangePassword() {
   if (!S.user || S.user.id === "owner") return;
   var p0 = digits(fieldValue("pw0")),
@@ -15049,12 +15195,7 @@ function submitChangePassword() {
         render();
       },
       function (e) {
-        S.pwErr =
-          e.msg === "bad_old"
-            ? "رمز فعلی درست نیست."
-            : e.status === 401
-              ? "برای تغییر رمز دوباره با اینترنت وارد شوید."
-              : "ذخیره نشد. " + e.message;
+        S.pwErr = pwChangeError(e);
         render();
       },
     );
@@ -15176,18 +15317,13 @@ function newTestCar() {
   };
 }
 
+// نوع کلید برگه ← نام فیلد خودروی آزمایشی (پیش‌فرض: شماره اتاق)
+var TC_KEY_FIELD = { serial: "serial", chassis: "chassis", engine: "engine" };
+
 // رکورد خودروی آزمایشی را برای یک برگه می‌سازد.
 function tcRec(sheet) {
   var c = S.tcar,
-    kk = SHEETS[sheet].keyKind,
-    key =
-      kk === "serial"
-        ? c.serial
-        : kk === "chassis"
-          ? c.chassis
-          : kk === "engine"
-            ? c.engine
-            : c.room;
+    key = c[TC_KEY_FIELD[SHEETS[sheet].keyKind] || "room"];
   var rec = {
     sheet: sheet,
     key: key,
@@ -15318,20 +15454,16 @@ function whoLines(u) {
 }
 
 function syncText() {
-  return OFFLINE.q.length
-    ? "آفلاین · " +
-        faDigits(OFFLINE.q.length) +
-        " تغییر در انتظار ارسال" +
-        (OFFLINE.full ? " · حافظه پر است" : "")
-    : navigator.onLine === false
-      ? "اتصال قطع است"
-      : S.offStart || NET.failed
-        ? "آفلاین · سرور در دسترس نیست؛ ثبت‌ها روی دستگاه ذخیره می‌شوند"
-        : S.mode === "shared"
-          ? "ذخیره مشترک"
-          : S.mode === "local"
-            ? "ذخیره روی همین دستگاه"
-            : "در حال اتصال";
+  if (OFFLINE.q.length) {
+    var full = OFFLINE.full ? " · حافظه پر است" : "";
+    return "آفلاین · " + faDigits(OFFLINE.q.length) + " تغییر در انتظار ارسال" + full;
+  }
+  if (navigator.onLine === false) return "اتصال قطع است";
+  if (S.offStart || NET.failed)
+    return "آفلاین · سرور در دسترس نیست؛ ثبت‌ها روی دستگاه ذخیره می‌شوند";
+  if (S.mode === "shared") return "ذخیره مشترک";
+  if (S.mode === "local") return "ذخیره روی همین دستگاه";
+  return "در حال اتصال";
 }
 
 function syncClass() {
@@ -15854,6 +15986,26 @@ function html() {
   return S.smpDone ? h + smpDoneOv() : h;
 }
 
+// محتوای تب فعال؛ هر تب فقط با دسترسی خودش دیده می‌شود، وگرنه صفحه‌ی بازرسی.
+function tabView() {
+  var t = S.tab;
+  if (isCustomRole(S.user) && !rolePerm(t)) return roleEmptyView();
+  if (t === "dash" && dashAllowed()) return dashView();
+  if (t === "smp" && smpCanView()) return smpView();
+  if (t === "lists" && S.isOwner) return listsView();
+  if (t === "admin" && S.isOwner) return adminView();
+  if (t === "corr" && isQual()) return corrView();
+  if (t === "list") return listView();
+  if (t === "car" && carTabAllowed()) return carView();
+  if (t === "stop" && canStop()) return stopView();
+  if (t === "psh" && canPlanShort()) return pshView();
+  if (t === "cpf" && cpfAllowed()) return cpfView();
+  if (t === "short" && canShort()) return shortView() + pshOpenCard();
+  if (t === "report" && (isCom() || rolePerm("report"))) return reportView();
+  if (t === "archive" && isCom()) return archiveView();
+  return carAlertScreen() || inspectView();
+}
+
 // ساختار کامل هر صفحه را (نوار بالا، تب‌ها، محتوا) کنار هم می‌چیند.
 function html0() {
   smpResume();
@@ -15881,40 +16033,7 @@ function html0() {
   if (isTestMode())
     h +=
       '<div class="tbanner">حالت آزمایشی روشن است: ترتیب ایستگاه‌ها و بررسی شماره‌ها اعمال نمی‌شود و ثبت‌ها آزمایشی (TEST) است. در گزارش‌ها و برای چکمن‌ها دیده نمی‌شود.</div>';
-  return (
-    h +
-    (isCustomRole(S.user) && !rolePerm(S.tab)
-      ? roleEmptyView()
-      : S.tab === "dash" && dashAllowed()
-        ? dashView()
-        : S.tab === "smp" && smpCanView()
-          ? smpView()
-          : S.tab === "lists" && S.isOwner
-            ? listsView()
-            : S.tab === "admin" && S.isOwner
-              ? adminView()
-              : S.tab === "corr" && isQual()
-                ? corrView()
-                : S.tab === "list"
-                  ? listView()
-                  : S.tab === "car" && carTabAllowed()
-                    ? carView()
-                    : S.tab === "stop" && canStop()
-                      ? stopView()
-                      : S.tab === "psh" && canPlanShort()
-                        ? pshView()
-                        : S.tab === "cpf" && cpfAllowed()
-                          ? cpfView()
-                          : S.tab === "short" && canShort()
-                            ? shortView() + pshOpenCard()
-                            : S.tab === "report" && (isCom() || rolePerm("report"))
-                              ? reportView()
-                              : S.tab === "archive" && isCom()
-                                ? archiveView()
-                                : carAlertScreen() || inspectView()) +
-    (mg ? "</div>" : "") +
-    credit
-  );
+  return h + tabView() + (mg ? "</div>" : "") + credit;
 }
 
 /* ── صفحه‌ی خطا ── */
@@ -18301,10 +18420,14 @@ function secDefects(d, sc) {
   return out;
 }
 
-/* صفحه‌ی کسری برای هر چکمن یک بار است: اگر همکار دیگری آن را رد کرده بود، چکمنِ بعدی هم باید ببیند */
+/* صفحه‌ی کسری برای هر چکمن و هر بخش یک بار است: اگر همکار دیگری یا همین چکمن با بخش دیگری آن را رد کرده بود، دوباره باید ببیند */
 function shortPending(d) {
   if (!d.shDone || S.shEdit === d.id) return true;
-  return !d.final && !!S.user && !!d.shDone.byId && d.shDone.byId !== S.user.id;
+  if (d.final) return false;
+  var sd = d.shDone,
+    otherUser = !!S.user && !!sd.byId && sd.byId !== S.user.id,
+    otherSec = sd.sec !== undefined && sd.sec !== activeSec();
+  return otherUser || otherSec;
 }
 
 function hasShortStep(sheet) {
@@ -18340,6 +18463,19 @@ function addEngineStep(st, d, es) {
   return st;
 }
 
+function isOpenDefect(e) {
+  return e.it.r === "ng" && !e.it.closedAt;
+}
+function hasOpenDefect(d, sec) {
+  return secDefects(d, sec).some(isOpenDefect);
+}
+function hasOpenShortage(d) {
+  return Object.keys(d.items || {}).some(function (id) {
+    var t = d.items[id];
+    return t && t.r === "shortage" && !t.closedAt;
+  });
+}
+
 // مرحله‌های پایه‌ی یک برگه را از بخش‌ها می‌سازد.
 function baseSteps(d) {
   var secs = secsOf(d ? d.sheet : S.sheet, d ? prodOf(d) : "padra").filter(function (x) {
@@ -18352,28 +18488,14 @@ function baseSteps(d) {
     st.push({
       k: x.id,
       label: x.name,
-      state: sg
-        ? secDefects(d, x).some(function (e) {
-            return e.it.r === "ng" && !e.it.closedAt;
-          })
-          ? "ng"
-          : "done"
-        : "todo",
+      state: sg ? (hasOpenDefect(d, x) ? "ng" : "done") : "todo",
     });
   });
   if (hasShortStep(d ? d.sheet : S.sheet))
     st.push({
       k: "short",
       label: "کسری",
-      state:
-        d && (d.final || !shortPending(d))
-          ? Object.keys(d.items || {}).some(function (i) {
-              var t = d.items[i];
-              return t && t.r === "shortage" && !t.closedAt;
-            })
-            ? "sh"
-            : "done"
-          : "todo",
+      state: d && (d.final || !shortPending(d)) ? (hasOpenShortage(d) ? "sh" : "done") : "todo",
     });
   st.push({
     k: "final",
@@ -18391,6 +18513,14 @@ function baseSteps(d) {
 
 /* ── نوار مراحل و پایین صفحه ── */
 
+// نشانک هر مرحله در نوار: ✓ انجام، ✗ ایراد، ⚠ کسری، وگرنه شماره
+function stepIcon(state, i, d) {
+  if (state === "done") return "✓";
+  if (state === "ng") return d && isChs(d.sheet) ? "✓" : "✗";
+  if (state === "sh") return "⚠";
+  return faDigits(i + 1);
+}
+
 // نوار مراحل بالای ویزارد.
 function wizBar(d) {
   var st = wizSteps(d);
@@ -18398,16 +18528,7 @@ function wizBar(d) {
     '<div class="wiz" role="list">' +
     st
       .map(function (x, i) {
-        var ic =
-          x.state === "done"
-            ? "✓"
-            : x.state === "ng"
-              ? d && isChs(d.sheet)
-                ? "✓"
-                : "✗"
-              : x.state === "sh"
-                ? "⚠"
-                : faDigits(i + 1);
+        var ic = stepIcon(x.state, i, d);
         return (
           '<button type="button" class="wst ' +
           x.state +
@@ -18587,11 +18708,7 @@ function openGroups(d) {
           return e.it.r === "ng" && !e.it.closedAt;
         })
         .map(function (e) {
-          return rmLi(
-            d,
-            e.id,
-            esc(e.l) + (e.it.custom ? "" : e.it.note ? " — " + esc(e.it.note) : ""),
-          );
+          return rmLi(d, e.id, entryTxt(e));
         });
       if (rows.length) g.push({ title: sc.name, rows: rows });
     });
@@ -18639,29 +18756,38 @@ function fgroupHtml(x) {
   );
 }
 
+var AC_IDS = [AC_GAS_ID, AC_N2_ID, AC_LEAK_ID];
+
+function acLabel(id) {
+  var sec = SHEETS.final1.sections.filter(function (x) {
+    return x.id === "ac";
+  })[0];
+  return sec.items[AC_IDS.indexOf(id)];
+}
+function acChosenIds(d) {
+  return AC_IDS.filter(function (id) {
+    return acChosen(d, id);
+  });
+}
+// «نام گزینه»؛ برای نشتی وضعیت (باز / بسته شد) هم می‌آید
+function acTitle(id, it) {
+  var state = id === AC_LEAK_ID ? (it.closedAt ? " (بسته شد)" : " (باز)") : "";
+  return "<b>" + esc(acLabel(id)) + state + "</b>";
+}
+function acLeakPlace(id, it) {
+  return id === AC_LEAK_ID && it.note ? "محل نشتی: " + esc(it.note) : "";
+}
+
 // گروه «گاز کولر» برای خلاصه‌ی تأیید نهایی بالا: هر گزینه با نام، تاریخ و ساعت جدا
 function acGroup(d) {
   if (d.sheet !== "final1") return null;
-  var ids = [AC_GAS_ID, AC_N2_ID, AC_LEAK_ID],
-    labels = SHEETS.final1.sections.filter(function (x) {
-      return x.id === "ac";
-    })[0].items,
-    rows = ids
-      .filter(function (id) {
-        return acChosen(d, id);
-      })
-      .map(function (id) {
-        var it = d.items[id];
-        return (
-          "<li><b>" +
-          esc(labels[ids.indexOf(id)]) +
-          (id === AC_LEAK_ID ? (it.closedAt ? " (بسته شد)" : " (باز)") : "") +
-          "</b>" +
-          (id === AC_LEAK_ID && it.note ? "<br>محل نشتی: " + esc(it.note) : "") +
-          whoWhen(it.by, it.at) +
-          "</li>"
-        );
-      });
+  var rows = acChosenIds(d).map(function (id) {
+    var it = d.items[id],
+      place = acLeakPlace(id, it);
+    return (
+      "<li>" + acTitle(id, it) + (place ? "<br>" + place : "") + whoWhen(it.by, it.at) + "</li>"
+    );
+  });
   return { title: "گاز کولر", rows: rows.length ? rows : ["<li>گاز کولر ثبت نشده است.</li>"] };
 }
 
@@ -19020,12 +19146,7 @@ function doneSectionCard(d, sc) {
       ? "<ul>" +
         df
           .map(function (e) {
-            return (
-              "<li>" +
-              esc(e.l) +
-              (e.it.custom ? "" : e.it.note ? " — " + esc(e.it.note) : "") +
-              "</li>"
-            );
+            return "<li>" + entryTxt(e) + "</li>";
           })
           .join("") +
         "</ul>"
@@ -19051,33 +19172,24 @@ function doneSectionCards(d) {
 }
 
 // کارت «گاز کولر» برگه‌ی نهایی بالا: گزینه‌های انتخاب‌شده، محل نشتی، نام و زمان
+function acDoneRow(d, id) {
+  var it = d.items[id],
+    place = acLeakPlace(id, it);
+  return (
+    "<div>" +
+    acTitle(id, it) +
+    (place ? "<p>" + place + "</p>" : "") +
+    dsub(d, it.by, it.at) +
+    "</div>"
+  );
+}
 function doneAcCard(d) {
   if (d.sheet !== "final1") return "";
-  var ids = [AC_GAS_ID, AC_N2_ID, AC_LEAK_ID],
-    labels = SHEETS.final1.sections.filter(function (x) {
-      return x.id === "ac";
-    })[0].items,
-    chosen = ids.filter(function (id) {
-      return acChosen(d, id);
-    }),
-    leakOpen = acChosen(d, AC_LEAK_ID) && !d.items[AC_LEAK_ID].closedAt;
-  var body = chosen.length
-    ? chosen
-        .map(function (id) {
-          var it = d.items[id],
-            i = ids.indexOf(id);
-          return (
-            "<div><b>" +
-            esc(labels[i]) +
-            (id === AC_LEAK_ID ? (it.closedAt ? " (بسته شد)" : " (باز)") : "") +
-            "</b>" +
-            (id === AC_LEAK_ID && it.note ? "<p>محل نشتی: " + esc(it.note) + "</p>" : "") +
-            dsub(d, it.by, it.at) +
-            "</div>"
-          );
-        })
-        .join("")
-    : '<p class="hint">گاز کولر ثبت نشده است.</p>';
+  var chosen = acChosenIds(d),
+    leakOpen = acChosen(d, AC_LEAK_ID) && !d.items[AC_LEAK_ID].closedAt,
+    body = chosen.length
+      ? chosen.map(acDoneRow.bind(null, d)).join("")
+      : '<p class="hint">گاز کولر ثبت نشده است.</p>';
   return doneFold(
     "ac",
     leakOpen ? "dng" : "",
@@ -19737,6 +19849,17 @@ function clickConfirm(ev, el, a, id, d) {
 
 /* ── یادداشت، عکس و منشأ ── */
 
+// دکمه‌های حذف با تأیید دومرحله‌ای
+function removeButtons(id) {
+  if (S.rmItem !== id)
+    return '<button class="btn sm" data-act="rmask" data-id="' + esc(id) + '">حذف</button>';
+  return (
+    '<button class="btn sm" data-act="rmyes" data-id="' +
+    esc(id) +
+    '">تأیید حذف</button><button class="btn sm" data-act="rmno">انصراف</button>'
+  );
+}
+
 function noteBlock(d, id, it, edit) {
   var lab = it.r === "ng" ? "ایراد" : it.r === "shortage" ? "کسری" : "قطعه نمونه",
     cls = it.closedAt ? "done" : it.r;
@@ -19766,13 +19889,7 @@ function noteBlock(d, id, it, edit) {
       '<div class="row"><button class="btn sm ok" data-act="close" data-id="' +
       esc(id) +
       '">رفع شد / بسته شد</button>';
-    if (rm)
-      h +=
-        S.rmItem === id
-          ? '<button class="btn sm" data-act="rmyes" data-id="' +
-            esc(id) +
-            '">تأیید حذف</button><button class="btn sm" data-act="rmno">انصراف</button>'
-          : '<button class="btn sm" data-act="rmask" data-id="' + esc(id) + '">حذف</button>';
+    if (rm) h += removeButtons(id);
     h += "</div>";
   }
   return h + "</div>";
@@ -19977,6 +20094,15 @@ function originBlock(d) {
 
 /* ── ویرایش ایراد ── */
 
+function editPhotoPreview() {
+  if (!S.edPhoto) return "";
+  return (
+    '<img src="' +
+    S.edPhoto +
+    '" alt="عکس ایراد" style="height:56px;border-radius:6px"><button type="button" class="btn sm" data-act="phdel">حذف عکس</button>'
+  );
+}
+
 function editBox(d, id, it, p) {
   return (
     '<div class="editbox">' +
@@ -20005,11 +20131,7 @@ function editBox(d, id, it, p) {
     originBlock(d) +
     (S.editType === "ng" && !(p && p.ph === 0)
       ? '<div class="row" style="margin-top:6px"><label class="btn sm" style="cursor:pointer">📷 عکس ایراد<input type="file" id="phfile" accept="image/*" capture="environment" style="display:none"></label>' +
-        (S.edPhoto
-          ? '<img src="' +
-            S.edPhoto +
-            '" alt="عکس ایراد" style="height:56px;border-radius:6px"><button type="button" class="btn sm" data-act="phdel">حذف عکس</button>'
-          : "") +
+        editPhotoPreview() +
         "</div>"
       : "") +
     (S.editErr ? '<p class="err">' + esc(S.editErr) + "</p>" : "") +
@@ -20120,11 +20242,7 @@ function idPanel(d) {
       '<div class="kv"><small>شماره اتاق</small><b class="num">' +
         esc(d.key) +
         "</b></div>" +
-        (mm.chassisNo
-          ? '<div class="kv"><small>شماره شاسی</small><b class="num">' +
-            esc(mm.chassisNo) +
-            "</b></div>"
-          : "") +
+        (mm.chassisNo ? kvNum("شماره شاسی", mm.chassisNo) : "") +
         kvProduct(d) +
         (raw ? kvFuel(fuelTxt(raw)) : ""),
       d,
@@ -20168,13 +20286,7 @@ function shortPanel(d) {
       ? '<p class="hint" style="color:var(--ok);font-weight:700">این خودرو کسری ندارد.</p>'
       : regOn(d)
         ? shortChipHtml(d)
-        : '<ul class="stepdef">' +
-          ids
-            .map(function (i) {
-              return shortageLi(d, i);
-            })
-            .join("") +
-          "</ul>")
+        : '<ul class="stepdef">' + ids.map(shortageLi.bind(null, d)).join("") + "</ul>")
   );
 }
 
@@ -20208,13 +20320,7 @@ function sectionPanel(d, k) {
       ? '<ul class="stepdef">' +
         df
           .map(function (e) {
-            return rmLi(
-              d,
-              e.id,
-              (isChs(d.sheet) ? "" : "✗ ") +
-                esc(e.l) +
-                (e.it.custom ? "" : e.it.note ? " — " + esc(e.it.note) : ""),
-            );
+            return rmLi(d, e.id, (isChs(d.sheet) ? "" : "✗ ") + entryTxt(e));
           })
           .join("") +
         "</ul>"
@@ -20416,6 +20522,18 @@ function fqPool(d, sec) {
   return out.slice(0, FREQUENT_MAX);
 }
 
+function fqChip(sel, p) {
+  return (
+    '<button type="button" class="pick" data-act="fqtoggle" data-p="' +
+    esc(p) +
+    '" aria-pressed="' +
+    !!sel[p] +
+    '">' +
+    esc(p) +
+    "</button>"
+  );
+}
+
 function fqBlock(d, cur) {
   var kk = d.id + "|" + cur.id;
   if (S.fqKey !== kk) {
@@ -20431,21 +20549,7 @@ function fqBlock(d, cur) {
       ? hidBar() +
         (S.hidEdit
           ? hidChips(pool, "fqhide")
-          : '<div class="chips">' +
-            pool
-              .map(function (p) {
-                return (
-                  '<button type="button" class="pick" data-act="fqtoggle" data-p="' +
-                  esc(p) +
-                  '" aria-pressed="' +
-                  !!sel[p] +
-                  '">' +
-                  esc(p) +
-                  "</button>"
-                );
-              })
-              .join("") +
-            "</div>")
+          : '<div class="chips">' + pool.map(fqChip.bind(null, sel)).join("") + "</div>")
       : '<p class="hint">ایراد پرتکراری هنوز ثبت نشده است.</p>') +
     '</div><div class="fqbtm">' +
     (n
@@ -22170,15 +22274,17 @@ function sampleBtn(d) {
 /* ── اطلاعات خودرو ── */
 
 // اطلاعات خودرو بالای صفحه (سریال، شاسی، موتور، اتاق).
+// نوع سوخت برای سرتیتر؛ در تزیینات و موتور تا ثبت نشده خالی می‌ماند
+function carFuelLabel(d) {
+  if ((d.sheet === "trim" || d.sheet === "engine") && !fuelRaw(d)) return "";
+  var fuel = fuelOf(d);
+  if (fuel === "single") return "تک‌سوز";
+  if (fuel === "dual") return "دوگانه‌سوز";
+  return fuelTxt(fuel);
+}
+
 function carInfo(d) {
-  var fu =
-      (d.sheet === "trim" || d.sheet === "engine") && !fuelRaw(d)
-        ? ""
-        : fuelOf(d) === "single"
-          ? "تک‌سوز"
-          : fuelOf(d) === "dual"
-            ? "دوگانه‌سوز"
-            : fuelTxt(fuelOf(d)),
+  var fu = carFuelLabel(d),
     dt = "";
   try {
     dt = d.createdAt ? fmtD.format(new Date(d.createdAt)) : "";
@@ -22745,6 +22851,15 @@ function fuelCard() {
   );
 }
 
+function singleFuelWarning(label, sheet) {
+  return (
+    "روی خودروی تک‌سوز مورد مربوط به گاز ثبت شده: «" +
+    label +
+    "» در برگه " +
+    SHEETS[sheet].name +
+    "."
+  );
+}
 function fuelWarns(d) {
   if (fuelRaw(d) !== "single") return [];
   var w = [],
@@ -22764,13 +22879,7 @@ function fuelWarns(d) {
         ((prodOf(r) === "ex" ? SINGLE_HIDE_X : SINGLE_HIDE)[r.sheet] || []).indexOf(lb) >= 0 ||
         cngPartOf(lb)
       )
-        w.push(
-          "روی خودروی تک‌سوز مورد مربوط به گاز ثبت شده: «" +
-            lb +
-            "» در برگه " +
-            SHEETS[r.sheet].name +
-            ".",
-        );
+        w.push(singleFuelWarning(lb, r.sheet));
     });
   });
   return w;
@@ -23400,6 +23509,31 @@ function ceExport(kind, d) {
 
 /* ── خروجی اکسل ── */
 
+// ارتفاع ردیف اکسل: چهار ردیف سرتیتر ثابت‌اند و بقیه بر اساس بلندترین خط سلول‌ها
+var XLSX_ROW_STYLE = { 0: 2, 1: 3, 3: 1 }; // سبک سلول ردیف‌های سرتیتر
+var XLSX_FIXED_HEIGHTS = [32, 28, 10, 32];
+function xlsxCellLines(v, width) {
+  var text = String(v && v.date !== undefined ? "date" : v == null ? "" : v);
+  return text.split(/\r?\n/).reduce(function (n, line) {
+    return n + Math.max(1, Math.ceil(line.length / (width * 0.85)));
+  }, 0);
+}
+function xlsxRowHeight(row, i, widths) {
+  if (i < XLSX_FIXED_HEIGHTS.length) return XLSX_FIXED_HEIGHTS[i];
+  var lines = Math.max.apply(
+    null,
+    row.map(function (v, j) {
+      return xlsxCellLines(v, widths[j] || 30);
+    }),
+  );
+  return Math.min(409, Math.max(28, Math.ceil(lines) * 18 + 12));
+}
+function xlsxColXml(w, i) {
+  return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+}
+function xlsxTableColumnXml(h, j) {
+  return '<tableColumn id="' + (j + 1) + '" name="' + xmlEsc(h) + '"/>';
+}
 function ceXlsx(m) {
   var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
     NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
@@ -23537,47 +23671,10 @@ function ceXlsx(m) {
       end +
       last +
       '"/><sheetViews><sheetView workbookViewId="0" rightToLeft="1" showGridLines="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="24"/><cols>' +
-      s.widths
-        .map(function (w, i) {
-          return (
-            '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'
-          );
-        })
-        .join("") +
+      s.widths.map(xlsxColXml).join("") +
       "</cols><sheetData>";
     all.forEach(function (r, i) {
-      var height =
-        i === 0
-          ? 32
-          : i === 1
-            ? 28
-            : i === 2
-              ? 10
-              : i === 3
-                ? 32
-                : Math.min(
-                    409,
-                    Math.max(
-                      28,
-                      Math.ceil(
-                        Math.max.apply(
-                          null,
-                          r.map(function (v, j) {
-                            return String(v && v.date !== undefined ? "date" : v == null ? "" : v)
-                              .split(/\r?\n/)
-                              .reduce(function (n, line) {
-                                return (
-                                  n +
-                                  Math.max(1, Math.ceil(line.length / ((s.widths[j] || 30) * 0.85)))
-                                );
-                              }, 0);
-                          }),
-                        ),
-                      ) *
-                        18 +
-                        12,
-                    ),
-                  );
+      var height = xlsxRowHeight(r, i, s.widths);
       xml +=
         '<row r="' +
         (i + 1) +
@@ -23586,7 +23683,7 @@ function ceXlsx(m) {
         '" customHeight="1">' +
         r
           .map(function (v, j) {
-            return cell(v, j, i + 1, i === 0 ? 2 : i === 1 ? 3 : i === 3 ? 1 : 0);
+            return cell(v, j, i + 1, XLSX_ROW_STYLE[i] || 0);
           })
           .join("") +
         "</row>";
@@ -23740,11 +23837,7 @@ function ceXlsx(m) {
         '"/><tableColumns count="' +
         s.headers.length +
         '">' +
-        s.headers
-          .map(function (h, j) {
-            return '<tableColumn id="' + (j + 1) + '" name="' + xmlEsc(h) + '"/>';
-          })
-          .join("") +
+        s.headers.map(xlsxTableColumnXml).join("") +
         '</tableColumns><tableStyleInfo name="TableStyleMedium2" showFirstColumn="0" showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>',
     });
   });
@@ -23788,6 +23881,17 @@ function ceXlsx(m) {
 
 /* ── خروجی پی‌دی‌اف ── */
 
+// رنگ متن ستون وضعیت در PDF
+function statusTint(val, palette) {
+  if (/بسته شد|سالم|تأیید شده/.test(val)) return "#146343";
+  if (/ایراد/.test(val)) return "#a32636";
+  if (/کسری/.test(val)) return "#785205";
+  return palette.muted;
+}
+// ردیف «فیلد اضافی» تاریخچه در خروجی
+function historyExtraRow(id, key, value) {
+  return [id + " · " + key, typeof value === "object" ? JSON.stringify(value) : String(value)];
+}
 function cePdf(m) {
   var W = 1754,
     H = 2480,
@@ -23928,17 +24032,7 @@ function cePdf(m) {
           var ls = lines[i].slice(offset, offset + take);
           if (offset && i === 0 && !ls.length) ls = ["↳"];
           ls.forEach(function (s, j) {
-            var tint = palette.ink;
-            if (i === statusIndex) {
-              var val = String(row[i]);
-              tint = /بسته شد|سالم|تأیید شده/.test(val)
-                ? "#146343"
-                : /ایراد/.test(val)
-                  ? "#a32636"
-                  : /کسری/.test(val)
-                    ? "#785205"
-                    : palette.muted;
-            }
+            var tint = i === statusIndex ? statusTint(String(row[i]), palette) : palette.ink;
             text(s, x - 12, y + 12 + j * 38, 25, i === statusIndex, tint);
           });
           x -= col.w;
@@ -24063,10 +24157,7 @@ function cePdf(m) {
         ]);
         Object.keys(h).forEach(function (k) {
           if (["sec", "by", "byId", "at"].indexOf(k) < 0)
-            extraHistory.push([
-              id + " · " + k,
-              typeof h[k] === "object" ? JSON.stringify(h[k]) : String(h[k]),
-            ]);
+            extraHistory.push(historyExtraRow(id, k, h[k]));
         });
       } else extraHistory.push([id, String(h)]);
     });
@@ -24160,6 +24251,25 @@ function labelCheckNeeded(sheet) {
 
 /* تطبیق برچسب شیشه با ثبت شاسی (سه رقم آخر موتور + نوع سوخت)؛ خطا را برمی‌گرداند و در عدم تطابق سوخت درخواست اصلاح برای کیفیت می‌سازد */
 // تأیید ۳ رقم آخر موتور و برچسب سوخت هنگام اتصال.
+// درخواست اصلاح سوختِ در انتظارِ کیفیت، وقتی برچسب با ثبت شاسی نمی‌خواند
+function fuelMismatchRequest(L2, labelFuel) {
+  return {
+    kind: "corr",
+    field: "fuel",
+    oldVal: L2.fuel,
+    newVal: labelFuel,
+    reason: "عدم تطابق نوع سوخت برچسب با ثبت شاسی هنگام اتصال سریال " + L2.key,
+    sheet: L2.sheet,
+    key: L2.key,
+    chassisKey: L2.chassis,
+    by: S.user.name,
+    byId: S.user.id,
+    station: S.user.station,
+    at: nowIso(),
+    status: "pending",
+  };
+}
+
 function linkCheck(L2, engIn, fuelIn) {
   if (!labelCheckNeeded(L2.sheet)) return "";
   var le = "",
@@ -24191,23 +24301,7 @@ function linkCheck(L2, engIn, fuelIn) {
           return x.status === "pending" && x.field === "fuel" && x.chassisKey === L2.chassis;
         })
       )
-        store
-          .set("users", cid, {
-            kind: "corr",
-            field: "fuel",
-            oldVal: L2.fuel,
-            newVal: lfv,
-            reason: "عدم تطابق نوع سوخت برچسب با ثبت شاسی هنگام اتصال سریال " + L2.key,
-            sheet: L2.sheet,
-            key: L2.key,
-            chassisKey: L2.chassis,
-            by: S.user.name,
-            byId: S.user.id,
-            station: S.user.station,
-            at: nowIso(),
-            status: "pending",
-          })
-          .catch(function () {});
+        store.set("users", cid, fuelMismatchRequest(L2, lfv)).catch(function () {});
     }
   }
   return le;
@@ -24933,6 +25027,14 @@ function shortOpenCount() {
 }
 
 // فهرست کسری‌های باز و بسته‌ی یک خودرو.
+function openCarButton(serial) {
+  return (
+    '<button type="button" class="btn sm" data-act="opencar" data-q="' +
+    esc(serial) +
+    '">پرونده</button>'
+  );
+}
+
 function shortView() {
   var gs = shortGroups(),
     chk = S.shChk || {},
@@ -24987,11 +25089,7 @@ function shortView() {
         '</small><span class="m">' +
         whoWhen(x.it.by, x.it.at, "ثبت‌کننده") +
         "</span></span>" +
-        (isCom()
-          ? '<button type="button" class="btn sm" data-act="opencar" data-q="' +
-            esc(ser) +
-            '">پرونده</button>'
-          : "") +
+        (isCom() ? openCarButton(ser) : "") +
         "</div></div>";
     });
     h +=
@@ -25306,7 +25404,7 @@ function clickShortageStep(ev, el, a, id, d) {
   }
   if (a === "shdone" && d && canEdit(S.sheet, S.key)) {
     var t9 = nowIso(),
-      sd = { shDone: { by: S.user.name, byId: S.user.id, at: t9 } },
+      sd = { shDone: { by: S.user.name, byId: S.user.id, sec: activeSec(), at: t9 } },
       hv9 = {};
     Object.keys(d.items || {}).forEach(function (i) {
       var it = d.items[i];
@@ -25678,6 +25776,21 @@ function corrLine(r) {
   );
 }
 
+// اصلاحی که روی خودرو اعمال شده ولی درخواستش دیگر در فهرست نیست
+function appliedCorrection(id, c) {
+  return Object.assign(
+    {
+      id: id,
+      status: "applied",
+      decidedBy: c.by,
+      decidedAt: c.at,
+      by: c.reqBy || c.by,
+      at: c.reqAt || c.at,
+    },
+    c,
+  );
+}
+
 /* سابقه‌ی اصلاح شماره‌های این خودرو (خود اصلاح فقط از دکمه‌ی «اصلاح اشتباه» چکمن ایستگاه انجام می‌شود) */
 function corrCard(d) {
   var c = carRecords(d.key),
@@ -25699,19 +25812,7 @@ function corrCard(d) {
           return y.id === k;
         })
       )
-        done.push(
-          Object.assign(
-            {
-              id: k,
-              status: "applied",
-              decidedBy: x.corrections[k].by,
-              decidedAt: x.corrections[k].at,
-              by: x.corrections[k].reqBy || x.corrections[k].by,
-              at: x.corrections[k].reqAt || x.corrections[k].at,
-            },
-            x.corrections[k],
-          ),
-        );
+        done.push(appliedCorrection(k, x.corrections[k]));
     });
   });
   if (!mine.length && !done.length) return "";
@@ -25861,6 +25962,22 @@ function corrRecordOp(x, r, entry) {
   return store.update("inspections", x.id, u);
 }
 
+// آرشیوی که خودش با شماره‌ی قدیمی ذخیره شده: با کلید جدید نوشته و قدیمی حذف می‌شود
+function corrArchiveMove(a, f, nv) {
+  var copy = Object.assign({}, a);
+  delete copy.id;
+  copy.key = nv;
+  copy[f] = nv;
+  return store.set("archives", nv, copy).then(function () {
+    return store.del("archives", a.id);
+  });
+}
+function corrArchiveUpdate(a, f, nv) {
+  var patch = {};
+  patch[f] = nv;
+  return store.update("archives", a.id, patch);
+}
+
 function corrArchiveOps(f, ov, nv) {
   var ops = [];
   S.data.arch
@@ -25868,21 +25985,7 @@ function corrArchiveOps(f, ov, nv) {
       return a.id === ov || a[f] === ov;
     })
     .forEach(function (a) {
-      if (a.id === ov) {
-        var ac = Object.assign({}, a);
-        delete ac.id;
-        ac.key = nv;
-        ac[f] = nv;
-        ops.push(
-          store.set("archives", nv, ac).then(function () {
-            return store.del("archives", a.id);
-          }),
-        );
-      } else {
-        var au = {};
-        au[f] = nv;
-        ops.push(store.update("archives", a.id, au));
-      }
+      ops.push(a.id === ov ? corrArchiveMove(a, f, nv) : corrArchiveUpdate(a, f, nv));
     });
   return ops;
 }
@@ -26093,6 +26196,17 @@ var GAS_CREATE_HIDDEN = ["color", "engine"];
 
 /* ── فرم هویت ── */
 
+// یادآوری پرشدن خودکار محصول و سوخت از خودروی قبلی
+function prefillHint(fuelFilled, productFilled) {
+  if (!fuelFilled && !productFilled) return "";
+  var what = fuelFilled && productFilled ? "محصول و نوع سوخت" : fuelFilled ? "نوع سوخت" : "محصول";
+  return (
+    '<p class="hint" style="flex:1 1 100%;font-size:15px;margin:0">' +
+    what +
+    " از خودروی قبلیِ شما پر شده است؛ اگر این خودرو فرق دارد، گزینه‌ی دیگر را بزنید.</p>"
+  );
+}
+
 function idFields(sheet, pre, d) {
   d = d || {};
   var out = "";
@@ -26125,11 +26239,7 @@ function idFields(sheet, pre, d) {
       out += fuelPicker(pre + "fuel", curFuel, "تک‌سوز است یا دوگانه‌سوز؟ (الزامی)");
       if (pre === "c_")
         out +=
-          (pf || prodPre
-            ? '<p class="hint" style="flex:1 1 100%;font-size:15px;margin:0">' +
-              (pf && prodPre ? "محصول و نوع سوخت" : pf ? "نوع سوخت" : "محصول") +
-              " از خودروی قبلیِ شما پر شده است؛ اگر این خودرو فرق دارد، گزینه‌ی دیگر را بزنید.</p>"
-            : "") +
+          prefillHint(pf, prodPre) +
           '<p class="hint" id="fuelcons" style="flex:1 1 100%;font-size:15px;margin:0">' +
           fuelCons(curFuel) +
           "</p>";
@@ -26507,6 +26617,18 @@ function histRows(hist) {
   });
 }
 
+// کارت شروع بازدید: تأیید قطعه‌ی گاز، تأیید سوخت یا اتصال، وگرنه ساخت پرونده
+function isConfirming(confirm) {
+  return !!confirm && confirm.sheet === S.sheet && confirm.key === S.key;
+}
+function startCard() {
+  if (S.sheet === "gas" && cngShortParts({ key: S.key }).open.length)
+    return gasCard({ key: S.key, sheet: S.sheet });
+  if (isConfirming(S.fuelConfirm)) return fuelCard();
+  if (isConfirming(S.linkConfirm)) return linkCard();
+  return createCard();
+}
+
 function inspectView() {
   var mine = S.user ? mySheets() : [];
   if (S.histPage) {
@@ -26539,15 +26661,7 @@ function inspectView() {
         '<div class="card"><h2>این خودرو تک‌سوز است</h2><p class="hint" style="margin:0">برای خودروی تک‌سوز تست نشتی گاز لازم نیست و برگه‌ای برایش باز نمی‌شود. نوع سوخت در برگه شاسی ثبت شده است.</p></div>';
     else if (insp(S.sheet, S.key)) h += inspView();
     else if (canEdit(S.sheet, S.key))
-      h +=
-        allOpenCard({ key: S.key, sheet: S.sheet }) +
-        (S.sheet === "gas" && cngShortParts({ key: S.key }).open.length
-          ? gasCard({ key: S.key, sheet: S.sheet })
-          : S.fuelConfirm && S.fuelConfirm.sheet === S.sheet && S.fuelConfirm.key === S.key
-            ? fuelCard()
-            : S.linkConfirm && S.linkConfirm.sheet === S.sheet && S.linkConfirm.key === S.key
-              ? linkCard()
-              : createCard());
+      h += allOpenCard({ key: S.key, sheet: S.sheet }) + startCard();
     else if (ownsSheet(S.sheet) && blockedBy(S.sheet, S.key))
       h += allOpenCard({ key: S.key, sheet: S.sheet }) + blockCard(S.sheet, S.key);
   }
@@ -27437,6 +27551,18 @@ function carView() {
   );
 }
 
+// برچسب کنار «کد ۷۴۵»: تعداد کسری باز خودرو، یا «بسته شد»
+function openShortageNote(carKey) {
+  var n = 0;
+  carRecords(carKey).recs.forEach(function (r) {
+    Object.keys(r.items || {}).forEach(function (id) {
+      var x = r.items[id];
+      if (x.r === "shortage" && !x.closedAt) n++;
+    });
+  });
+  return n ? " · " + faDigits(n) + " کسری باز" : " · کسری‌ها بسته شد";
+}
+
 function archiveView() {
   var h = '<div class="card"><h2>بایگانی (' + faDigits(S.data.arch.length) + ")</h2>";
   if (!S.data.arch.length)
@@ -27456,20 +27582,7 @@ function archiveView() {
         esc(a.serial || "") +
         "</td><td>" +
         esc(a.color || "") +
-        (a.code745
-          ? ' <span class="chip open">کد ۷۴' +
-            (function () {
-              var n = 0;
-              carRecords(a.key).recs.forEach(function (r) {
-                Object.keys(r.items || {}).forEach(function (i3) {
-                  var x = r.items[i3];
-                  if (x.r === "shortage" && !x.closedAt) n++;
-                });
-              });
-              return n ? " · " + faDigits(n) + " کسری باز" : " · کسری‌ها بسته شد";
-            })() +
-            "</span>"
-          : "") +
+        (a.code745 ? ' <span class="chip open">کد ۷۴' + openShortageNote(a.key) + "</span>" : "") +
         "</td><td>" +
         esc(a.by || "") +
         "</td><td>" +
@@ -28079,6 +28192,25 @@ function smpStartCard() {
 
 /* ── نتیجه و پیگیری ── */
 
+// کارت یک خودرو با مشخصات پر‌شده‌ی نمونه‌زنی
+function smpSpecLine(f, sp) {
+  return "<span>" + f[1] + ": <bdi>" + esc(sp[f[0]]) + "</bdi></span>";
+}
+function smpCarCard(car, sp) {
+  var lines = SMP_SPEC.filter(function (f) {
+    return sp[f[0]];
+  }).map(function (f) {
+    return smpSpecLine(f, sp);
+  });
+  return (
+    '<div class="dcard"><div class="drow"><span>خودرو</span><b class="num">' +
+    esc(car) +
+    '</b></div><div class="dsub">' +
+    lines.join(" · ") +
+    "</div></div>"
+  );
+}
+
 function smpDoneOv() {
   var r = S.smpDone;
   return (
@@ -28100,20 +28232,7 @@ function smpDoneOv() {
       .join("") +
     r.cars
       .map(function (c) {
-        var sp = smpSpecOf(r, c);
-        return (
-          '<div class="dcard"><div class="drow"><span>خودرو</span><b class="num">' +
-          esc(c) +
-          '</b></div><div class="dsub">' +
-          SMP_SPEC.filter(function (f) {
-            return sp[f[0]];
-          })
-            .map(function (f) {
-              return "<span>" + f[1] + ": <bdi>" + esc(sp[f[0]]) + "</bdi></span>";
-            })
-            .join(" · ") +
-          "</div></div>"
-        );
+        return smpCarCard(c, smpSpecOf(r, c));
       })
       .join("") +
     '</div><div class="dfoot"><button type="button" class="btn dbtn" data-act="smpdoneclose">ادامه</button></div></div>'
@@ -28286,6 +28405,23 @@ function smpDupSection() {
   );
 }
 
+function smpDeleteAll(list) {
+  return Promise.all(
+    list.map(function (x) {
+      return store.del("users", x.id);
+    }),
+  );
+}
+function smpPurgeLog(count) {
+  return {
+    at: nowIso(),
+    by: S.user.name,
+    byId: S.user.id,
+    letter: "",
+    what: "حذف نهایی " + count + " نمونه‌زنی تکراری (پشتیبان ذخیره شد)",
+  };
+}
+
 function smpPurgeNow() {
   var L = smpPurgeReady();
   if (!L.length) {
@@ -28303,18 +28439,8 @@ function smpPurgeNow() {
     return saveOnce(
       "smppurge",
       function () {
-        return Promise.all(
-          L.map(function (x) {
-            return store.del("users", x.id);
-          }),
-        ).then(function () {
-          return store.set("users", "lg_" + uid(), {
-            at: nowIso(),
-            by: S.user.name,
-            byId: S.user.id,
-            letter: "",
-            what: "حذف نهایی " + L.length + " نمونه‌زنی تکراری (پشتیبان ذخیره شد)",
-          });
+        return smpDeleteAll(L).then(function () {
+          return store.set("users", "lg_" + uid(), smpPurgeLog(L.length));
         });
       },
       "تکراری‌ها حذف شدند",
@@ -28338,6 +28464,17 @@ function smpDelRow(r) {
 }
 
 /* ── کارت و فهرست نمونه‌ها ── */
+
+function smpHistRow(x) {
+  return (
+    '<div class="hint" style="margin:6px 0"><b>' +
+    esc(x.status || "") +
+    "</b>" +
+    whoWhen(x.by, x.at) +
+    (x.note ? "<div>توضیح: " + esc(x.note) + "</div>" : "") +
+    "</div>"
+  );
+}
 
 function smpCard(r, i) {
   var can = smpCanWrite(),
@@ -28387,18 +28524,7 @@ function smpCard(r, i) {
   if ((r.hist || []).length > 1)
     h +=
       '<details style="margin-top:6px"><summary class="hint">تاریخچه‌ی وضعیت</summary>' +
-      r.hist
-        .map(function (x) {
-          return (
-            '<div class="hint" style="margin:6px 0"><b>' +
-            esc(x.status || "") +
-            "</b>" +
-            whoWhen(x.by, x.at) +
-            (x.note ? "<div>توضیح: " + esc(x.note) + "</div>" : "") +
-            "</div>"
-          );
-        })
-        .join("") +
+      r.hist.map(smpHistRow).join("") +
       "</details>";
   h +=
     '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="smppdf" data-id="' +
@@ -28442,6 +28568,9 @@ function smpView() {
 
 var smpHay = new WeakMap();
 
+function smpPartName(p) {
+  return p.n;
+}
 function smpHaystack(r) {
   var v = smpHay.get(r);
   if (v === undefined) {
@@ -28451,11 +28580,7 @@ function smpHaystack(r) {
         r.reason,
         r.supplier,
         r.desc,
-        (r.parts || [])
-          .map(function (p) {
-            return p.n;
-          })
-          .join(" "),
+        (r.parts || []).map(smpPartName).join(" "),
         (r.cars || []).join(" "),
         (r.att || []).join(" "),
       ].join(" "),
@@ -30047,6 +30172,16 @@ function cpfRow(label, v) {
   return v ? '<div class="m"><b>' + label + ":</b> " + esc(v) + "</div>" : "";
 }
 
+function cpfSignButton(f, k) {
+  return (
+    '<button class="btn sm primary" data-act="cpfsign" data-id="' +
+    esc(f.id) +
+    '" data-k="' +
+    k +
+    '" style="margin-top:8px">امضا</button>'
+  );
+}
+
 function cpfSigRows(f) {
   return cpfSlots(f)
     .map(function (x) {
@@ -30064,13 +30199,7 @@ function cpfSigRows(f) {
         '<div class="it"><b>' +
         esc(lbl) +
         '</b><div class="m">در انتظار امضا</div>' +
-        (cpfCanSign(f, x.k)
-          ? '<button class="btn sm primary" data-act="cpfsign" data-id="' +
-            esc(f.id) +
-            '" data-k="' +
-            x.k +
-            '" style="margin-top:8px">امضا</button>'
-          : "") +
+        (cpfCanSign(f, x.k) ? cpfSignButton(f, x.k) : "") +
         "</div>"
       );
     })
@@ -30406,19 +30535,17 @@ function cpfWizBlock(d) {
   );
 }
 
+function cpfBriefWithClose(f) {
+  return cpfBrief(f) + (f.closedAt ? '<div class="it">' + cpfClosedInfo(f) + "</div>" : "");
+}
+
 function cpfCarCard(c) {
   var all = cpfForCar(c, false);
   return all.length
     ? '<div class="card"><h2>فرم‌های حفاظت از مشتری (' +
         faDigits(all.length) +
         ")</h2>" +
-        all
-          .map(function (f) {
-            return (
-              cpfBrief(f) + (f.closedAt ? '<div class="it">' + cpfClosedInfo(f) + "</div>" : "")
-            );
-          })
-          .join("") +
+        all.map(cpfBriefWithClose).join("") +
         "</div>"
     : "";
 }
@@ -30492,6 +30619,12 @@ function cpfSignedBy(f, id) {
 }
 
 // فرم‌های موقتی که کاربر امضا کرده و نزدیک پایان یا منقضی‌اند
+function cpfExpiryText(f, daysLeft) {
+  if (cpfStatus(f) === "expired") return "اعتبار تمام شده است";
+  if (daysLeft) return faDigits(daysLeft) + " روز تا پایان اعتبار";
+  return "امروز آخرین روز اعتبار است";
+}
+
 function cpfReminders() {
   var u = S.user;
   if (!u) return [];
@@ -30511,11 +30644,7 @@ function cpfReminders() {
         '<div class="m"><b>فرم' +
         (f.no ? " " + esc(f.no) : "") +
         "</b> — " +
-        (cpfStatus(f) === "expired"
-          ? "اعتبار تمام شده است"
-          : left
-            ? faDigits(left) + " روز تا پایان اعتبار"
-            : "امروز آخرین روز اعتبار است") +
+        cpfExpiryText(f, left) +
         " (" +
         esc(f.vtxt) +
         ")</div>"
@@ -31646,6 +31775,12 @@ function dashAnalysisExport(R) {
 }
 
 /* بخش زنده‌ی داشبورد (تولید امروز، توقف، راندمان، خطوط، ساعت‌به‌ساعت) برای خروجی */
+// «تاریخ ساعت» یک لحظه‌ی میلی‌ثانیه‌ای برای خروجی
+function dateTimeText(ms) {
+  var iso = new Date(ms).toISOString();
+  return dateOnly(iso) + " " + timeHM(iso);
+}
+
 function dashLiveExport(L) {
   var na = DASH_NA,
     pct = L.target && L.prodOk ? Math.round((L.prodN / L.target) * 100) : null,
@@ -31682,16 +31817,8 @@ function dashLiveExport(L) {
         l.n,
         dashLineStatusText(l),
         l.last ? l.last.reason : "علت ثبت نشده",
-        l.last
-          ? dateOnly(new Date(l.last.start).toISOString()) +
-            " " +
-            timeHM(new Date(l.last.start).toISOString())
-          : "نامشخص",
-        l.last && l.last.end !== null
-          ? dateOnly(new Date(l.last.end).toISOString()) +
-            " " +
-            timeHM(new Date(l.last.end).toISOString())
-          : "احراز نشده",
+        l.last ? dateTimeText(l.last.start) : "نامشخص",
+        l.last && l.last.end !== null ? dateTimeText(l.last.end) : "احراز نشده",
       ];
     }),
   );
@@ -31923,6 +32050,12 @@ function clickDashboard(ev, el, a, id, d) {
   }
   if (a === "rprod") {
     S.rprod = el.getAttribute("data-v") || "";
+    render();
+    return true;
+  }
+  if (a === "reptoday") {
+    var tj = toJalali(nowIso());
+    S.rd = { y: tj.y, m: tj.m, d: tj.d };
     render();
     return true;
   }
@@ -32253,19 +32386,22 @@ function uniqueJoin(names) {
     .join("، ");
 }
 
+// بخش‌های امضاشده‌ی یک برگه به ترتیب، هر کدام {name, s}
+function signedSections(sheet, r) {
+  return sheet.sections
+    .map(function (sec) {
+      return { name: sec.name, s: r.signs && r.signs[sec.id] };
+    })
+    .filter(function (x) {
+      return x.s;
+    });
+}
+
 // خلاصه‌ی یک ایستگاه برای خروجی: امضاها، وضعیت، آخرین تأیید و تعداد موارد باز
 function stageInfo(k, r) {
   var sh = SHEETS[k],
     st = r ? stat(r) : null,
-    signs = r
-      ? sh.sections
-          .map(function (sec) {
-            return { name: sec.name, s: r.signs && r.signs[sec.id] };
-          })
-          .filter(function (x) {
-            return x.s;
-          })
-      : [],
+    signs = r ? signedSections(sh, r) : [],
     last = signs.length ? signs[signs.length - 1].s : null;
   return {
     k: k,
@@ -33107,11 +33243,7 @@ function pdfSummarySection(P, rep) {
         openN("ng"),
         openN("shortage"),
         openN("sample"),
-        String(
-          rep.defects.filter(function (d) {
-            return d.closedAt;
-          }).length,
-        ),
+        String(rep.defects.filter(isClosedRow).length),
       ],
     ],
   );
@@ -33500,12 +33632,21 @@ function qualityStats(y, m) {
   return st;
 }
 
+// DPU (ایراد به ازای هر خودرو) و FTQ (درصد خودروی بدون ایراد در بار اول)
+function qualityNumbers(cars, bad, ngTotal) {
+  return {
+    dpu: Math.round((cars ? ngTotal / cars : 0) * 100) / 100,
+    ftq: cars ? Math.round(((cars - bad) * 1000) / cars) / 10 : 0,
+  };
+}
+
 function qualityKpiHtml(cars, bad, ngTotal) {
-  var dpu = cars ? ngTotal / cars : 0,
-    ftq = cars ? Math.round(((cars - bad) * 1000) / cars) / 10 : 0;
+  var q = qualityNumbers(cars, bad, ngTotal),
+    dpu = q.dpu,
+    ftq = q.ftq;
   return (
     '<div class="kvs"><div class="kv"><small>DPU (ایراد به ازای هر خودرو)</small><b>' +
-    faDigits(Math.round(dpu * 100) / 100) +
+    faDigits(dpu) +
     '</b></div><div class="kv"><small>FTQ (بدون ایراد در بار اول)</small><b>' +
     faDigits(ftq) +
     '٪</b></div><div class="kv"><small>خودروی تولیدشده</small><b>' +
@@ -33610,26 +33751,31 @@ function qualityCard(y, m) {
   );
 }
 
+// دکمه‌های انتخاب محصول گزارش (همه / پادرا / اکستند)
+function prodChipButtons() {
+  return [
+    ["", "همه"],
+    ["padra", "پادرا"],
+    ["ex", "اکستند"],
+  ]
+    .map(function (x) {
+      return (
+        '<button type="button" class="pick" data-act="rprod" data-v="' +
+        x[0] +
+        '" aria-pressed="' +
+        ((S.rprod || "") === x[0]) +
+        '">' +
+        x[1] +
+        "</button>"
+      );
+    })
+    .join("");
+}
+
 function prodChips() {
   return (
     '<div class="card"><b>محصول</b><div class="chips" style="margin-top:8px">' +
-    [
-      ["", "همه"],
-      ["padra", "پادرا"],
-      ["ex", "اکستند"],
-    ]
-      .map(function (x) {
-        return (
-          '<button type="button" class="pick" data-act="rprod" data-v="' +
-          x[0] +
-          '" aria-pressed="' +
-          ((S.rprod || "") === x[0]) +
-          '">' +
-          x[1] +
-          "</button>"
-        );
-      })
-      .join("") +
+    prodChipButtons() +
     "</div></div>"
   );
 }
@@ -33654,15 +33800,25 @@ function yearLabel(y) {
   return faDigits(y).replace(/٬/g, "");
 }
 
-// کارت انتخاب سال، ماه و روز گزارش
-function reportDateCard(today, y, m, d) {
+// سال‌های قابل انتخاب گزارش: پارسال، امسال، سال آینده و سال انتخاب‌شده
+function reportYears(today, y) {
   var ys = [today.y - 1, today.y, today.y + 1].filter(function (v, i, a) {
     return a.indexOf(v) === i;
   });
   if (ys.indexOf(y) < 0) ys.push(y);
-  var days = Array.apply(null, Array(31)).map(function (_, i) {
+  return ys;
+}
+
+function reportDayNumbers() {
+  return Array.apply(null, Array(31)).map(function (_, i) {
     return i + 1;
   });
+}
+
+// کارت انتخاب سال، ماه و روز گزارش
+function reportDateCard(today, y, m, d) {
+  var ys = reportYears(today, y),
+    days = reportDayNumbers();
   return (
     '<div class="card"><h2>گزارش تولید و ایرادها (مونتاژ تا نهایی پایین)</h2><form class="row" onsubmit="return false"><label class="f grow">سال<select class="in" id="rd_y">' +
     selectOptions(ys, yearLabel, y) +
@@ -33708,7 +33864,8 @@ function reportDayCard(R, y, m, d) {
   );
 }
 
-function reportByStationCard(R) {
+// شمار ایراد، نمونه و کسری روز انتخاب‌شده به تفکیک ایستگاه
+function dayByStation(R) {
   var by = {};
   ASSEMBLY.forEach(function (k) {
     by[k] = { ng: 0, sample: 0, shortage: 0 };
@@ -33716,6 +33873,11 @@ function reportByStationCard(R) {
   R.defs.forEach(function (x) {
     by[x.r.sheet][x.it.r]++;
   });
+  return by;
+}
+
+function reportByStationCard(R) {
+  var by = dayByStation(R);
   var h =
     '<div class="card"><h2>ایرادها به تفکیک ایستگاه</h2><div class="tbl"><table><thead><tr><th>ایستگاه</th><th>ایراد</th><th>نمونه</th><th>کسری</th></tr></thead><tbody>';
   ASSEMBLY.forEach(function (k) {
@@ -33835,19 +33997,19 @@ function reportView() {
   );
 }
 
+function csvCell(v) {
+  var text = String(v == null ? "" : v);
+  return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+}
+function csvRow(cells) {
+  return cells.map(csvCell).join(",");
+}
+function isClosedRow(x) {
+  return !!x.closedAt;
+}
+
 function csvSave(name, rows) {
-  var t =
-    "\ufeff" +
-    rows
-      .map(function (r) {
-        return r
-          .map(function (v) {
-            v = String(v == null ? "" : v);
-            return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
-          })
-          .join(",");
-      })
-      .join("\r\n");
+  var t = "\ufeff" + rows.map(csvRow).join("\r\n");
   return saveFile(name, new Blob([t], { type: "text/csv;charset=utf-8" }));
 }
 
@@ -34866,6 +35028,22 @@ function ai90Normalize(s) {
     .trim()
     .toLowerCase();
 }
+// ایراد قبلی بسته شده و همین مورد بعد از آن دوباره ثبت شده است
+function ai90ReopenedAfterClose(prev, next) {
+  var end = Date.parse(prev.it.closedAt);
+  return isFinite(end) && end >= prev.ms && end < next.ms;
+}
+function ai90RecurringItem(label, prev, next) {
+  return {
+    label: label,
+    source: cmdSource(next),
+    previous: cmdSource(prev),
+    closedAt: prev.it.closedAt,
+  };
+}
+function ai90HitText(h) {
+  return h.name + " · نسخه " + h.version + " · بخش " + h.section + "\n" + h.text;
+}
 function ai90Stats(M) {
   var durations = cmdClosureHours(M.closed),
     hours = durations.hours;
@@ -34883,15 +35061,8 @@ function ai90Stats(M) {
         return a.ms - b.ms;
       });
       for (var i = 1; i < rows.length; i++) {
-        var prev = rows[i - 1],
-          end = Date.parse(prev.it.closedAt);
-        if (isFinite(end) && end >= prev.ms && end < rows[i].ms)
-          recurring.push({
-            label: g.label,
-            source: cmdSource(rows[i]),
-            previous: cmdSource(prev),
-            closedAt: prev.it.closedAt,
-          });
+        if (ai90ReopenedAfterClose(rows[i - 1], rows[i]))
+          recurring.push(ai90RecurringItem(g.label, rows[i - 1], rows[i]));
       }
     });
   });
@@ -34936,11 +35107,7 @@ function ai90Answer(question, M) {
     response = cmdNewAnswer(
       question,
       AI90.hits.length
-        ? AI90.hits
-            .map(function (h) {
-              return h.name + " · نسخه " + h.version + " · بخش " + h.section + "\n" + h.text;
-            })
-            .join("\n\n")
+        ? AI90.hits.map(ai90HitText).join("\n\n")
         : "سند معتبر مرتبط در مخزن همین نشست پیدا نشد. سند یا ارجاعی حدس زده نمی‌شود.",
     );
     response.kind = "بازیابی متنی محلی؛ بدون مدل زبانی";
@@ -34999,6 +35166,12 @@ function ai90Answer(question, M) {
   AI90.conversation = AI90.conversation.slice(-8);
   return response;
 }
+// تعداد واژه‌های جست‌وجو که در متن آمده‌اند
+function ai90Score(text, words) {
+  return words.reduce(function (n, w) {
+    return n + (text.indexOf(w) >= 0 ? 1 : 0);
+  }, 0);
+}
 function ai90Search(q) {
   var words = ai90Normalize(q)
     .split(/[^\p{L}\p{N}]+/u)
@@ -35012,10 +35185,7 @@ function ai90Search(q) {
     })
     .forEach(function (d) {
       d.sections.forEach(function (t, i) {
-        var normalized = ai90Normalize(t),
-          score = words.reduce(function (n, w) {
-            return n + (normalized.indexOf(w) >= 0 ? 1 : 0);
-          }, 0);
+        var score = ai90Score(ai90Normalize(t), words);
         if (score)
           hits.push({ name: d.name, version: d.version, section: i + 1, text: t, score: score });
       });
@@ -35101,36 +35271,30 @@ function ai90Panel(M) {
   );
 }
 
+function ai90ReportData(M) {
+  return {
+    version: "167.90",
+    mode: "deterministic-local",
+    period: M.period,
+    scope: cmdBriefScope(M),
+    metrics: ai90Stats(M),
+    anomaly: M.anomaly,
+    forecast: M.forecast,
+    documents: AI90.documents.map(function (d) {
+      return { name: d.name, version: d.version, status: d.status };
+    }),
+    limitations: [
+      "Loaded data only; completeness not verified",
+      "No live LLM or central AI service connection",
+      "No causal proof",
+    ],
+  };
+}
 function ai90Report() {
-  var M = cmdAnalyze(dashF());
+  var json = JSON.stringify(ai90ReportData(cmdAnalyze(dashF())), null, 2);
   saveFile(
     "MOHR-AI-167.90-report.json",
-    new Blob(
-      [
-        JSON.stringify(
-          {
-            version: "167.90",
-            mode: "deterministic-local",
-            period: M.period,
-            scope: cmdBriefScope(M),
-            metrics: ai90Stats(M),
-            anomaly: M.anomaly,
-            forecast: M.forecast,
-            documents: AI90.documents.map(function (d) {
-              return { name: d.name, version: d.version, status: d.status };
-            }),
-            limitations: [
-              "Loaded data only; completeness not verified",
-              "No live LLM or central AI service connection",
-              "No causal proof",
-            ],
-          },
-          null,
-          2,
-        ),
-      ],
-      { type: "application/json;charset=utf-8" },
-    ),
+    new Blob([json], { type: "application/json;charset=utf-8" }),
   );
 }
 
@@ -35486,6 +35650,20 @@ function cmdFilterBox(F, R) {
   );
 }
 
+// یک عدد نوار بالا: [عنوان، مقدار، نوع شواهد، شناسه‌ی شاخص]
+function cmdRibbonCell(F, M, c) {
+  var body =
+    "<small>" +
+    c[0] +
+    '</small><strong class="num">' +
+    cmdNum(c[1]) +
+    "</strong>" +
+    cmdMetricTag(c[3]) +
+    cmdTrendHtml(F, M, c[2]) +
+    '<i aria-hidden="true">↗</i>';
+  return cmdDrill(body, c[2], "", "cmd-ribbon-value");
+}
+
 // چهار عدد اصلی بالای صفحه؛ هر کدام به فهرست شواهدش باز می‌شود
 function cmdRibbon(F, M) {
   var cells = [
@@ -35498,19 +35676,7 @@ function cmdRibbon(F, M) {
     '<div class="cmd-ribbon">' +
     cells
       .map(function (c) {
-        return cmdDrill(
-          "<small>" +
-            c[0] +
-            '</small><strong class="num">' +
-            cmdNum(c[1]) +
-            "</strong>" +
-            cmdMetricTag(c[3]) +
-            cmdTrendHtml(F, M, c[2]) +
-            '<i aria-hidden="true">↗</i>',
-          c[2],
-          "",
-          "cmd-ribbon-value",
-        );
+        return cmdRibbonCell(F, M, c);
       })
       .join("") +
     '<div class="cmd-ribbon-note"><b>مرز اطمینان</b><small>ثبت‌شده ≠ کل کارخانه</small><small>صفر ≠ تأیید کیفیت</small></div></div>'
@@ -35689,11 +35855,7 @@ function cmdDecisionCard(M) {
     '<section class="cmd-decision">' +
     cmdCardTitle("DECISION DESK", "میز تصمیم و پیگیری", cmdDrill("شواهد موارد باز ←", "open", "")) +
     (top.length
-      ? top
-          .map(function (k) {
-            return cmdDecisionLine(M, k);
-          })
-          .join("")
+      ? top.map(cmdDecisionLine.bind(null, M)).join("")
       : '<p class="cmd-empty">در فیلتر فعلی مورد بازی برای رتبه‌بندی ثبت نشده است؛ این نتیجه تأیید سلامت خط نیست.</p>') +
     cmdAttentionHtml(M) +
     "</section>"
@@ -35764,6 +35926,9 @@ function cmdMoreHtml(items, keep) {
 }
 
 // خط دارای توقف باز اول می‌آید؛ خطوط بدون هیچ سابقه‌ی معتبر در یک سطر خلاصه می‌شوند
+function cmdLineName(l) {
+  return l.n;
+}
 function cmdLineListHtml(L) {
   if (!L.lines.length) {
     return (
@@ -35789,13 +35954,7 @@ function cmdLineListHtml(L) {
     "</div>" +
     (idle.length
       ? '<p class="cmd-note">بدون سابقه‌ی معتبر توقف: ' +
-        esc(
-          idle
-            .map(function (l) {
-              return l.n;
-            })
-            .join("، "),
-        ) +
+        esc(idle.map(cmdLineName).join("، ")) +
         "</p>"
       : "")
   );
@@ -35830,6 +35989,7 @@ function cmdAnalytics(F, M) {
     cmdResolutionCard(M) +
     cmdShiftsCard(M) +
     cmdHourlySection(F, M) +
+    cmdReportSection() +
     "</div>"
   );
 }
@@ -38117,6 +38277,20 @@ function ai121Associations(M) {
       "اشتراک شناسه در ثبت‌ها؛ هویت یکتای خودرو فیزیکی و ارتباط علت‌ومعلولی تأیید نشده است. هر زوج در هر شناسه یک بار شمرده می‌شود؛ ارجاع هر زوج حداکثر ۱۰۰ مورد است.",
   };
 }
+// توقف خاتمه‌یافته در بازه‌ی تحلیل؛ اگر بازه‌ی مشترک خالی باشد null
+function ai121ClosedStop(x, M) {
+  if (x.end === null) return null;
+  var start = Math.max(x.start, M.period.from),
+    end = Math.min(x.end, M.period.to, M.now);
+  if (end <= start) return null;
+  return {
+    line: x.line,
+    source: x.source,
+    hours: (end - start) / 3600000,
+    reason: x.reason,
+    type: x.kind,
+  };
+}
 function ai121Stops(F, M) {
   if (userSheets() || F.prod || F.station || F.shift)
     return {
@@ -38133,18 +38307,8 @@ function ai121Stops(F, M) {
     closed = [];
   v.lines.forEach(function (l) {
     l.history.forEach(function (x) {
-      if (x.end !== null) {
-        var start = Math.max(x.start, M.period.from),
-          end = Math.min(x.end, M.period.to, M.now);
-        if (end > start)
-          closed.push({
-            line: x.line,
-            source: x.source,
-            hours: (end - start) / 3600000,
-            reason: x.reason,
-            type: x.kind,
-          });
-      }
+      var stop = ai121ClosedStop(x, M);
+      if (stop) closed.push(stop);
     });
   });
   return {
@@ -38276,6 +38440,54 @@ function ai121Refs(sources) {
 
 /* ── پنل نمایش ── */
 
+// ردیف‌های پنل اطمینان‌بخشی
+// خط‌های پاسخ متنی گفت‌وگو
+function ai121StopLine(x) {
+  return x.line + ": " + cmdHours(x.hours) + " ساعت؛ " + x.reason;
+}
+function ai121GroupLine(g) {
+  return g.stations.map(cmdStationName).join(" / ") + ": " + cmdNum(g.identifiers) + " شناسه مشترک";
+}
+function ai121SlowLine(x) {
+  var hours = (Date.parse(x.it.closedAt) - x.ms) / 3600000;
+  return defectLabel(x) + ": " + cmdHours(hours) + " ساعت";
+}
+function ai121TopLine(g) {
+  var cars = cmdNum(Object.keys(g.cars).length);
+  return g.label + ": " + cmdNum(g.n) + " ثبت در " + cars + " شناسه";
+}
+function ai121HitLine(x) {
+  var note = String(x.it.closeNote || "ثبت نشده").slice(0, 200);
+  return defectLabel(x) + "؛ توضیح رفع ثبت‌شده: " + note;
+}
+function ai121ReportButton(x) {
+  return cmdAct(x[1], "cmdai4report", x[0], "cmd-secondary");
+}
+function ai121IssueRow(x) {
+  return "<p>" + esc(x.detail) + "</p>" + ai121Refs([x.source]);
+}
+function ai121GroupRow(g) {
+  var names = g.stations.map(cmdStationName).map(esc).join(" / ");
+  return "<p>" + names + " · " + cmdNum(g.identifiers) + " شناسه مشترک</p>" + ai121Refs(g.sources);
+}
+function ai121StopRow(x) {
+  var text = esc(x.line) + " · " + cmdHours(x.hours) + " ساعت · " + esc(x.reason);
+  return "<p>" + text + "</p>" + ai121Refs([x.source]);
+}
+function ai121HistoryRow(x) {
+  var no = cmdNum(Number(x.id.split("-").pop()));
+  return (
+    '<p title="' +
+    esc(x.id) +
+    '">تحلیل ' +
+    no +
+    " · " +
+    esc(when(x.at)) +
+    " · موارد مشکوک: " +
+    cmdNum(x.pack.audit.issueCount) +
+    "</p>"
+  );
+}
 function ai121Panel(F, M) {
   var s = ai121Observe(F, M, false);
   if (!s) return "";
@@ -38294,47 +38506,18 @@ function ai121Panel(F, M) {
         " مورد نیازمند بازبینی.</p><p>" +
         esc(p.audit.coverage) +
         "</p>" +
-        p.audit.issues
-          .slice(0, 20)
-          .map(function (x) {
-            return "<p>" + esc(x.detail) + "</p>" + ai121Refs([x.source]);
-          })
-          .join("") +
+        p.audit.issues.slice(0, 20).map(ai121IssueRow).join("") +
         "<h3>هم‌وقوعی ثبت ایراد بین ایستگاه‌ها</h3><p>" +
         esc(p.associations.limitation) +
         "</p>" +
         (p.associations.groups.length
           ? ""
           : '<p class="cmd-note">در این دامنه، اشتراک شناسه واجد شرایط دیده نشد؛ این نتیجه نبود ارتباط فیزیکی را اثبات نمی‌کند.</p>') +
-        p.associations.groups
-          .map(function (g) {
-            return (
-              "<p>" +
-              g.stations.map(cmdStationName).map(esc).join(" / ") +
-              " · " +
-              cmdNum(g.identifiers) +
-              " شناسه مشترک</p>" +
-              ai121Refs(g.sources)
-            );
-          })
-          .join("") +
+        p.associations.groups.map(ai121GroupRow).join("") +
         "<h3>توقف‌های خاتمه‌یافته معتبر</h3><p>" +
         esc(p.stops.available ? p.stops.note : p.stops.reason) +
         "</p>" +
-        (p.stops.longest || [])
-          .map(function (x) {
-            return (
-              "<p>" +
-              esc(x.line) +
-              " · " +
-              cmdHours(x.hours) +
-              " ساعت · " +
-              esc(x.reason) +
-              "</p>" +
-              ai121Refs([x.source])
-            );
-          })
-          .join(""),
+        (p.stops.longest || []).map(ai121StopRow).join(""),
     ) +
     cmdUiDisclosure(
       "گزارش‌های دوره‌ای، حافظه نشست و وضعیت موتور",
@@ -38358,31 +38541,13 @@ function ai121Panel(F, M) {
           ["month", "گزارش ماه شمسی تا اکنون"],
           ["previousMonth", "گزارش ماه شمسی قبل"],
         ]
-          .map(function (x) {
-            return cmdAct(x[1], "cmdai4report", x[0], "cmd-secondary");
-          })
+          .map(ai121ReportButton)
           .join("") +
         cmdAct("دریافت سوابق تحلیل همین نشست", "cmdai4history", "", "cmd-secondary") +
         "</div><p>" +
         cmdNum(AI121.history.length) +
         " تحلیل در حافظه همین نشست؛ حداکثر ۱۲ تحلیل. با تغییر کاربر یا دامنه مجوز پاک می‌شود؛ جایگزین آرشیو سازمانی نیست.</p>" +
-        AI121.history
-          .slice()
-          .reverse()
-          .map(function (x) {
-            return (
-              '<p title="' +
-              esc(x.id) +
-              '">تحلیل ' +
-              cmdNum(Number(x.id.split("-").pop())) +
-              " · " +
-              esc(when(x.at)) +
-              " · موارد مشکوک: " +
-              cmdNum(x.pack.audit.issueCount) +
-              "</p>"
-            );
-          })
-          .join("") +
+        AI121.history.slice().reverse().map(ai121HistoryRow).join("") +
         "<p>سناریوی حسابی را در همان گفت‌وگو بپرسید: «سناریو: اگر ۲۰ درصد موارد باز این گروه بسته شوند؟» نتیجه فرضی است و هیچ پرونده‌ای تغییر نمی‌کند.</p>",
     )
   );
@@ -38495,11 +38660,7 @@ function ai121TryAnswer(question, M) {
         " دقیقه‌ـ‌خط. " +
         stop.note +
         "\n" +
-        stop.longest
-          .map(function (x) {
-            return x.line + ": " + cmdHours(x.hours) + " ساعت؛ " + x.reason;
-          })
-          .join("\n")
+        stop.longest.map(ai121StopLine).join("\n")
       : stop.reason;
     sources = (stop.longest || []).map(function (x) {
       return x.source;
@@ -38524,21 +38685,7 @@ function ai121TryAnswer(question, M) {
     });
   } else if (/ارتباط|هم.?وقوع/.test(q)) {
     var a = ai121Associations(ctx);
-    text =
-      a.confidence +
-      "؛ " +
-      a.limitation +
-      "\n" +
-      a.groups
-        .map(function (g) {
-          return (
-            g.stations.map(cmdStationName).join(" / ") +
-            ": " +
-            cmdNum(g.identifiers) +
-            " شناسه مشترک"
-          );
-        })
-        .join("\n");
+    text = a.confidence + "؛ " + a.limitation + "\n" + a.groups.map(ai121GroupLine).join("\n");
     sources = a.groups.reduce(function (s, g) {
       return s.concat(g.sources);
     }, []);
@@ -38554,30 +38701,13 @@ function ai121TryAnswer(question, M) {
       .slice(0, 5);
     text =
       "طولانی‌ترین زمان‌های ثبت تا رفع در رویدادهای رفع این دامنه؛ نه ارزیابی مسئول اقدام:\n" +
-      slow
-        .map(function (x) {
-          return (
-            defectLabel(x) + ": " + cmdHours((Date.parse(x.it.closedAt) - x.ms) / 3600000) + " ساعت"
-          );
-        })
-        .join("\n");
+      slow.map(ai121SlowLine).join("\n");
     sources = slow.map(cmdSource);
   } else if (/پنج|[5۵]/.test(q)) {
     var top = cmdRepeatedGroups(cmdKind(ctx.defs, "ng")).slice(0, 5);
     text =
       "پنج گروه پرتعداد ایراد؛ هم‌بندی به معنی علت مشترک نیست:\n" +
-      top
-        .map(function (g) {
-          return (
-            g.label +
-            ": " +
-            cmdNum(g.n) +
-            " ثبت در " +
-            cmdNum(Object.keys(g.cars).length) +
-            " شناسه"
-          );
-        })
-        .join("\n");
+      top.map(ai121TopLine).join("\n");
     sources = top.reduce(function (a, g) {
       return a.concat(g.sources);
     }, []);
@@ -38617,16 +38747,7 @@ function ai121TryAnswer(question, M) {
       "جست‌وجوی واژگانی در تاریخچه مجاز بارگذاری‌شده تا زمان مشاهده، مستقل از بازه رخداد صفحه؛ " +
       cmdNum(hits.length) +
       " تطبیق؛ حداکثر ۲۰ مورد نخست نمایش داده می‌شود. علت مشترک یا اثربخشی راهکار اثبات نشده است.\n" +
-      hits
-        .slice(0, 20)
-        .map(function (x) {
-          return (
-            defectLabel(x) +
-            "؛ توضیح رفع ثبت‌شده: " +
-            String(x.it.closeNote || "ثبت نشده").slice(0, 200)
-          );
-        })
-        .join("\n") +
+      hits.slice(0, 20).map(ai121HitLine).join("\n") +
       (words.length ? "" : "برای جست‌وجو، نام قطعه یا شرح عیب را نیز وارد کنید.");
     sources = hits.slice(0, 20).map(cmdSource);
   } else {
@@ -39140,6 +39261,10 @@ function cmdOldestLine(label, count, oldest) {
 }
 
 // متن هر بار ساخته می‌شود چون پیگیری‌ها مستقل از کش تحلیل عوض می‌شوند
+function cmdRepeatText(g) {
+  return g.label + " (" + cmdNum(g.n) + ")";
+}
+
 function cmdHandoverText(M, P) {
   var iso = new Date(M.now).toISOString(),
     lines = [
@@ -39158,24 +39283,8 @@ function cmdHandoverText(M, P) {
       cmdOldestLine("کسری باز", P.sh.length, P.oldSh),
       "سن کسری‌های باز: " + cmdAgeBucketsText(P.sh, M.now),
     ];
-  if (P.stops.length)
-    lines.push(
-      "توقف باز (تأییدنشده): " +
-        P.stops
-          .map(function (l) {
-            return l.n;
-          })
-          .join("، "),
-    );
-  if (P.repeats.length)
-    lines.push(
-      "تکرارهای این شیفت: " +
-        P.repeats
-          .map(function (g) {
-            return g.label + " (" + cmdNum(g.n) + ")";
-          })
-          .join("؛ "),
-    );
+  if (P.stops.length) lines.push("توقف باز (تأییدنشده): " + P.stops.map(cmdLineName).join("، "));
+  if (P.repeats.length) lines.push("تکرارهای این شیفت: " + P.repeats.map(cmdRepeatText).join("؛ "));
   return lines.concat(cmdFollowSummaryLines(M.now)).join("\n");
 }
 
@@ -39677,6 +39786,17 @@ function cmdEffectTarget(key) {
 }
 
 // ایراد و خودروی یک ایستگاه در یک بازه
+// مجموع تکرار گروه‌هایی که برچسبشان همان است
+function cmdGroupCount(defs, label) {
+  return cmdRepeatedGroups(defs)
+    .filter(function (g) {
+      return g.label === label;
+    })
+    .reduce(function (s, g) {
+      return s + g.n;
+    }, 0);
+}
+
 function cmdEffectCount(data, target, from, to) {
   var inWin = function (x) {
       return x.ms >= from && x.ms < to && x.r.sheet === target.station;
@@ -39688,16 +39808,7 @@ function cmdEffectCount(data, target, from, to) {
   data.recs.filter(inWin).forEach(function (x) {
     cars[x.car] = 1;
   });
-  var n =
-    target.label == null
-      ? defs.length
-      : cmdRepeatedGroups(defs)
-          .filter(function (g) {
-            return g.label === target.label;
-          })
-          .reduce(function (s, g) {
-            return s + g.n;
-          }, 0);
+  var n = target.label == null ? defs.length : cmdGroupCount(defs, target.label);
   return { n: n, cars: Object.keys(cars).length };
 }
 
@@ -39792,6 +39903,247 @@ function cmdEffectCard(M) {
     '<p class="cmd-note">مقایسه‌ی ' +
     cmdNum(CMD_EFFECT.days) +
     " روز قبل و بعد از بسته‌شدن پیگیری در همان ایستگاه؛ همبستگی است و علت را اثبات نمی‌کند.</p></section>"
+  );
+}
+
+/* ═════════════════════════════════════════════════
+   فصل 61 — گزارش تقویمی در مرکز تحلیل داشبورد
+   همان اعداد صفحه‌ی «گزارش» (تولید روز، DPU و FTQ ماه، ایستگاه‌ها، نمودار ماه) با تاریخ شمسی،
+   به‌علاوه‌ی کارت «گاز کولر» (تزریق گاز، ازت، نشتی). محاسبه‌ها همان توابع فصل 51 هستند
+   و اینجا فقط چیدمان و کارت گاز کولر ساخته می‌شود.
+   تابع اصلی: cmdReportSection
+   ═════════════════════════════════════════════════ */
+
+var CMD_REP_AC = [
+  [AC_GAS_ID, "تزریق گاز کولر"],
+  [AC_N2_ID, "تزریق گاز ازت"],
+  [AC_LEAK_ID, "نشتی از اتصالات کولر"],
+];
+var CMD_REP_LEAK_ROWS = 12; // بیشینه‌ی ردیف فهرست نشتی ماه
+
+/* ── نوار تاریخ، محصول و خروجی ── */
+
+function cmdRepBar(today, y, m, d) {
+  return (
+    '<form class="cmd-rep-bar" onsubmit="return false">' +
+    '<label>سال<select class="in" id="rd_y">' +
+    selectOptions(reportYears(today, y), yearLabel, y) +
+    '</select></label><label>ماه<select class="in" id="rd_m">' +
+    selectOptions(
+      JALALI_MONTHS.map(function (n, i) {
+        return i + 1;
+      }),
+      function (v) {
+        return JALALI_MONTHS[v - 1];
+      },
+      m,
+    ) +
+    '</select></label><label>روز<select class="in" id="rd_d">' +
+    selectOptions(reportDayNumbers(), faDigits, d) +
+    "</select></label>" +
+    '<button type="button" class="cmd-link" data-act="reptoday">امروز</button>' +
+    '<span class="cmd-rep-chips">' +
+    prodChipButtons() +
+    "</span>" +
+    '<span class="cmd-rep-export"><button type="button" class="cmd-link" data-act="repcsv">خروجی روز (Excel)</button>' +
+    '<button type="button" class="cmd-link" data-act="repmcsv">خروجی ماه (Excel)</button></span>' +
+    "</form>"
+  );
+}
+
+/* ── شاخص‌های اصلی ── */
+
+function cmdRepTile(label, value, cls) {
+  return '<div class="' + (cls || "") + '"><small>' + label + "</small><b>" + value + "</b></div>";
+}
+
+function cmdRepKpis(R, st, cars, bad) {
+  var q = qualityNumbers(cars, bad, st.ngTotal),
+    cnt = { ng: 0, sample: 0, shortage: 0 };
+  R.defs.forEach(function (x) {
+    cnt[x.it.r]++;
+  });
+  return (
+    '<div class="cmd-rep-kpis">' +
+    cmdRepTile("خودروی تولیدشده‌ی روز", faDigits(R.cars.length)) +
+    cmdRepTile("ایراد روز", faDigits(cnt.ng)) +
+    cmdRepTile("کسری روز", faDigits(cnt.shortage)) +
+    cmdRepTile("قطعه نمونه‌ی روز", faDigits(cnt.sample)) +
+    cmdRepTile("DPU ماه", faDigits(q.dpu)) +
+    cmdRepTile("FTQ ماه", faDigits(q.ftq) + "٪") +
+    "</div>"
+  );
+}
+
+/* ── جدول یکپارچه‌ی ایستگاه‌ها ── */
+
+function cmdRepStationRow(k, by, st, cars) {
+  var b = by[k];
+  return (
+    "<tr><td>" +
+    esc(SHEETS[k].name) +
+    "</td><td>" +
+    faDigits(b.ng) +
+    "</td><td>" +
+    faDigits(b.sample) +
+    "</td><td>" +
+    faDigits(b.shortage) +
+    "</td><td>" +
+    faDigits(st.perSt[k]) +
+    "</td><td>" +
+    faDigits(cars ? Math.round((st.perSt[k] * 100) / cars) / 100 : 0) +
+    "</td></tr>"
+  );
+}
+
+function cmdRepStationCard(R, st, cars) {
+  var by = dayByStation(R);
+  return (
+    '<div class="cmd-rep-card">' +
+    cmdCardTitle("STATIONS", "ایستگاه‌ها: روز و ماه", "") +
+    '<div class="cmd-tablewrap"><table class="cmd-rep-table"><thead><tr><th>ایستگاه</th><th>ایراد روز</th><th>نمونه روز</th><th>کسری روز</th><th>ایراد ماه</th><th>DPU ماه</th></tr></thead><tbody>' +
+    ASSEMBLY.map(function (k) {
+      return cmdRepStationRow(k, by, st, cars);
+    }).join("") +
+    "</tbody></table></div>" +
+    '<p class="cmd-note">فقط «ایراد» در شمارش ماه و DPU می‌آید؛ کسری و قطعه نمونه جدا شمرده می‌شوند.</p></div>'
+  );
+}
+
+/* ── گاز کولر ── */
+
+// شمار هر گزینه‌ی گاز کولر در روز و ماه‌ی انتخاب‌شده و فهرست نشتی‌های ماه
+function cmdRepAcStats(y, m, d) {
+  var s = { day: {}, month: {}, leaks: [], openLeaks: 0 };
+  CMD_REP_AC.forEach(function (row) {
+    s.day[row[0]] = 0;
+    s.month[row[0]] = 0;
+  });
+  S.data.insp.forEach(function (r) {
+    if (r.sheet !== "final1" || r.test) return;
+    if (S.rprod && prodOf(r) !== S.rprod) return;
+    CMD_REP_AC.forEach(function (row) {
+      var it = (r.items || {})[row[0]];
+      if (!it || !it.r) return;
+      if (row[0] === AC_LEAK_ID && !it.closedAt) s.openLeaks++;
+      var j = toJalali(it.at);
+      if (!j || j.y !== y || j.m !== m) return;
+      s.month[row[0]]++;
+      if (j.d === d) s.day[row[0]]++;
+      if (row[0] === AC_LEAK_ID) s.leaks.push({ r: r, it: it, j: j });
+    });
+  });
+  s.leaks.sort(function (a, b) {
+    return (a.it.at || "") < (b.it.at || "") ? -1 : 1;
+  });
+  return s;
+}
+
+function cmdRepLeakRow(x) {
+  return (
+    "<tr><td>" +
+    faDigits(x.j.d) +
+    " " +
+    JALALI_MONTHS[x.j.m - 1] +
+    "</td><td>" +
+    esc(timeOnly(x.it.at)) +
+    '</td><td class="num">' +
+    esc(identOf(x.r).serial || x.r.key) +
+    "</td><td>" +
+    esc(x.it.note || "—") +
+    "</td><td>" +
+    esc(x.it.by || "") +
+    "</td><td>" +
+    (x.it.closedAt ? "بسته" : "باز") +
+    "</td></tr>"
+  );
+}
+
+function cmdRepLeakTable(leaks) {
+  if (!leaks.length) return '<p class="cmd-empty">نشتی در این ماه ثبت نشده است.</p>';
+  var shown = leaks.slice(0, CMD_REP_LEAK_ROWS);
+  return (
+    '<div class="cmd-tablewrap"><table class="cmd-rep-table cmd-rep-leaks"><thead><tr><th>تاریخ</th><th>ساعت</th><th>سریال</th><th>محل نشتی</th><th>ثبت‌کننده</th><th>وضعیت</th></tr></thead><tbody>' +
+    shown.map(cmdRepLeakRow).join("") +
+    "</tbody></table></div>" +
+    (leaks.length > shown.length
+      ? '<p class="cmd-note">و ' +
+        faDigits(leaks.length - shown.length) +
+        " نشتی دیگر در خروجی ماه.</p>"
+      : "")
+  );
+}
+
+function cmdRepAcCard(y, m, d) {
+  var s = cmdRepAcStats(y, m, d);
+  return (
+    '<div class="cmd-rep-card">' +
+    cmdCardTitle("AIR CONDITIONING", "گاز کولر (نهایی بالا)", "") +
+    '<div class="cmd-tablewrap"><table class="cmd-rep-table"><thead><tr><th>گزینه</th><th>روز</th><th>ماه</th></tr></thead><tbody>' +
+    CMD_REP_AC.map(function (row) {
+      return (
+        "<tr><td>" +
+        row[1] +
+        "</td><td>" +
+        faDigits(s.day[row[0]]) +
+        "</td><td>" +
+        faDigits(s.month[row[0]]) +
+        "</td></tr>"
+      );
+    }).join("") +
+    "</tbody></table></div>" +
+    '<p class="cmd-note">نشتی باز در کل پرونده‌ها: ' +
+    faDigits(s.openLeaks) +
+    " مورد.</p>" +
+    cmdRepLeakTable(s.leaks) +
+    "</div>"
+  );
+}
+
+/* ── کارت‌های موجود صفحه‌ی گزارش با ظاهر داشبورد ── */
+
+function cmdRepParetoCard(st) {
+  if (!st.ngTotal) return "";
+  return (
+    '<div class="cmd-rep-legacy"><div class="card"><h2>ایرادهای پرتکرار ماه</h2>' +
+    paretoHtml(st.par, st.ngTotal) +
+    gradeTable(st.gr) +
+    "</div></div>"
+  );
+}
+
+function cmdReportSection() {
+  var today = toJalali(nowIso());
+  if (!S.rd) S.rd = { y: today.y, m: today.m, d: today.d };
+  var y = S.rd.y,
+    m = S.rd.m,
+    d = S.rd.d,
+    R = repData(y, m, d),
+    st = qualityStats(y, m),
+    cars = Object.keys(st.prod).length,
+    bad = Object.keys(st.prod).filter(function (k) {
+      return st.ngKey[k];
+    }).length;
+  return (
+    '<section class="cmd-report">' +
+    cmdCardTitle(
+      "CALENDAR REPORT",
+      "گزارش تقویمی " + faDigits(d) + " " + JALALI_MONTHS[m - 1] + " " + yearLabel(y),
+      "",
+    ) +
+    repWinNote() +
+    cmdRepBar(today, y, m, d) +
+    cmdRepKpis(R, st, cars, bad) +
+    '<div class="cmd-rep-grid">' +
+    cmdRepStationCard(R, st, cars) +
+    cmdRepAcCard(y, m, d) +
+    "</div>" +
+    cmdRepParetoCard(st) +
+    '<div class="cmd-rep-legacy">' +
+    reportMonthCard(R, y, m) +
+    reportDefectsCard(R) +
+    reportCarsCard(R) +
+    "</div></section>"
   );
 }
 
@@ -40482,21 +40834,8 @@ function submitAddUser() {
   sha256Hex(salt + up)
     .then(function (hh) {
       return save(function () {
-        return store.set(
-          "users",
-          uc,
-          Object.assign(
-            {
-              name: un,
-              station: us,
-              role: ur,
-              salt: salt,
-              hash: hh,
-              createdAt: nowIso(),
-            },
-            extra,
-          ),
-        );
+        var rec = { name: un, station: us, role: ur, salt: salt, hash: hh, createdAt: nowIso() };
+        return store.set("users", uc, Object.assign(rec, extra));
       }, "کاربر ذخیره شد");
     })
     .then(function () {
@@ -40506,6 +40845,13 @@ function submitAddUser() {
         if (e) e.value = "";
       });
     });
+}
+
+function bulkUsersMessage(savedCount, rejected) {
+  var rejectedPart = rejected.length
+    ? " ردشده (کد، نام، ایستگاه یا رمز درست نیست یا کد تکراری است): " + rejected.join("، ")
+    : "";
+  return faDigits(savedCount) + " کاربر ذخیره شد." + rejectedPart;
 }
 
 function submitBulkUsers() {
@@ -40563,12 +40909,7 @@ function submitBulkUsers() {
       }),
     })
       .then(function () {
-        S.bulkMsg =
-          faDigits(ok.length) +
-          " کاربر ذخیره شد." +
-          (bad.length
-            ? " ردشده (کد، نام، ایستگاه یا رمز درست نیست یا کد تکراری است): " + bad.join("، ")
-            : "");
+        S.bulkMsg = bulkUsersMessage(ok.length, bad);
         render();
       })
       .catch(function (e) {
@@ -40624,6 +40965,18 @@ function lsPid(sh, sec, i) {
   return "lsl_" + (S.lsProd || "padra") + "_" + sh + "_" + sec + "_" + i;
 }
 
+function lsProdButton(x) {
+  return (
+    '<button type="button" class="pick" data-act="lsprod" data-id="' +
+    x[0] +
+    '" aria-pressed="' +
+    ((S.lsProd || "padra") === x[0]) +
+    '">' +
+    x[1] +
+    "</button>"
+  );
+}
+
 function lsPick(withProd) {
   var sh = S.lsSheet && SHEETS[S.lsSheet] ? S.lsSheet : "chassis",
     h = "";
@@ -40635,17 +40988,7 @@ function lsPick(withProd) {
         ["ex", "اکستند"],
         ["both", "هر دو"],
       ]
-        .map(function (x) {
-          return (
-            '<button type="button" class="pick" data-act="lsprod" data-id="' +
-            x[0] +
-            '" aria-pressed="' +
-            ((S.lsProd || "padra") === x[0]) +
-            '">' +
-            x[1] +
-            "</button>"
-          );
-        })
+        .map(lsProdButton)
         .join("") +
       '</div><p class="hint" style="margin-top:8px">' +
       (S.lsProd === "both"
@@ -41268,6 +41611,12 @@ function lsSettingEdit_lswin(a, el) {
 
 /* ── ویرایش یک مورد ── */
 
+function findSection(sheet, secId) {
+  return secsOf(sheet, listProduct()).filter(function (x) {
+    return x.id === secId;
+  })[0];
+}
+
 function lsItemCtx(el) {
   var sh = el.getAttribute("data-sh"),
     secId = el.getAttribute("data-sec");
@@ -41277,12 +41626,7 @@ function lsItemCtx(el) {
     i: +el.getAttribute("data-i"),
     el: el,
     shn: sh && SHEETS[sh] ? SHEETS[sh].name : "",
-    secObj:
-      sh && secId && SHEETS[sh]
-        ? secsOf(sh, listProduct()).filter(function (x) {
-            return x.id === secId;
-          })[0]
-        : null,
+    secObj: sh && secId && SHEETS[sh] ? findSection(sh, secId) : null,
   };
 }
 
@@ -41950,6 +42294,18 @@ function settingsCards() {
   );
 }
 
+// سلول حذف: بایگانی‌شده حذف نمی‌شود؛ بقیه با تأیید دومرحله‌ای
+function deleteCell(d) {
+  if (isArchivedCar(d)) return '<span class="hint">بایگانی‌شده؛ حذف نمی‌شود</span>';
+  if (S.confirmDel !== d.id)
+    return '<button class="btn sm" data-act="delask" data-id="' + esc(d.id) + '">حذف</button>';
+  return (
+    '<button class="btn sm" data-act="delyes" data-id="' +
+    esc(d.id) +
+    '">تأیید حذف</button> <button class="btn sm" data-act="delno">انصراف</button>'
+  );
+}
+
 function dataCards() {
   var ds = S.data.insp
     .filter(function (d) {
@@ -41993,13 +42349,7 @@ function dataCards() {
       "</td><td>" +
       esc(when(d.createdAt)) +
       "</td><td>" +
-      (isArchivedCar(d)
-        ? '<span class="hint">بایگانی‌شده؛ حذف نمی‌شود</span>'
-        : S.confirmDel === d.id
-          ? '<button class="btn sm" data-act="delyes" data-id="' +
-            esc(d.id) +
-            '">تأیید حذف</button> <button class="btn sm" data-act="delno">انصراف</button>'
-          : '<button class="btn sm" data-act="delask" data-id="' + esc(d.id) + '">حذف</button>') +
+      deleteCell(d) +
       "</td></tr>";
   });
   return (
