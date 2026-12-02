@@ -11961,7 +11961,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.140";
+var APP_VER = "v167.141";
 
 var AUTH_FN = "";
 
@@ -13655,22 +13655,40 @@ function touchesCar(changed, key) {
   });
 }
 
+// صفحه‌ی بازدید چکمن (نه مدیر) که نباید با تغییر داده‌ی دیگران بازسازی شود
+function quietInspect() {
+  return !!S.user && S.tab === "inspect" && !isOwnerNow();
+}
+
+// کاربر درحال تایپ است؛ بازسازی صفحه کیبورد و مکان‌نما را می‌پراند
+function typingNow() {
+  var a = document.activeElement;
+  return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+}
+
+// بازسازی صفحه با حفظ جای اسکرول
+function renderKeepScroll() {
+  var y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
+
+// صفحه‌ی بازدید چکمن فقط با ثبت‌های همان خودروی باز واکنش نشان می‌دهد؛ ثبت دیگران صفحه را نمی‌پراند
+function inspectChanged(changed) {
+  if (S.key) return touchesCar(changed, S.key) && render();
+  if (!typingNow()) renderKeepScroll();
+}
+
 // با تغییر داده‌ی بازدیدها صفحه را فقط در صورت لزوم دوباره می‌سازد.
 function onInspections(rows) {
   RAW_ROWS.insp = rows;
   var next = visT(overlay(rows, "inspections"));
   var changed = changedRows(S.data.insp, next);
   if (!changed.length) return;
-  if (!inChassisCar()) {
-    PCACHE = {};
-    S.data.insp = next;
-    render();
-    return;
-  }
-  var mine = touchesCar(changed, S.key);
   PCACHE = {};
   S.data.insp = next;
-  if (mine) render();
+  if (quietInspect()) return inspectChanged(changed);
+  render();
 }
 
 // اتصال اولیه، بارگذاری داده‌ها و شروع به‌روزرسانی دوره‌ای.
@@ -13720,15 +13738,16 @@ function connect() {
       S.offStart = false;
       ucacheSave(rows);
       RAW_ROWS.users = rows;
+      var first = !S.usersReady;
       S.usersReady = true;
       feedUsers(rows);
-      render();
+      if (first || !quietInspect()) render();
     });
     setTimeout(sessRestore, 0);
     st.sub("archives", function (rows) {
       RAW_ROWS.arch = rows;
       S.data.arch = visT(overlay(rows, "archives"));
-      if (!inChassisCar()) render();
+      if (!quietInspect()) render();
     });
     render();
   }
@@ -15397,8 +15416,16 @@ function tcFillAll() {
 /* ── دسترسی به برگه‌ها ── */
 
 // بررسی می‌کند خودرو باید اول کدام ایستگاه قبلی را بگذراند.
+// نهایی پایین تا وقتی نهایی بالا شماره‌ی سریال را ثبت نکرده باز نمی‌شود
+function final2Waits(key) {
+  return !carRecords(key).recs.some(function (d) {
+    return d.sheet === "final1";
+  });
+}
+
 function blockedBy(sheet, key) {
   if (isTestMode()) return null;
+  if (sheet === "final2" && key && final2Waits(key)) return "final1";
   var i = CHAIN.indexOf(sheet);
   if (i < 1 || !key) return null;
   var prev = CHAIN[i - 1],
@@ -16026,7 +16053,9 @@ function html0() {
   var credit = '<p class="hint" style="text-align:center;margin-top:8px">A.B</p>';
   if (!S.user) return h + loginView() + credit;
   h += tabsBar() + cpfReminderBar();
-  if (S.tab === "inspect" && S.user.station !== "owner") h += scopeBar(S.user);
+  // مدیر در حالت آزمایشی بخش را از «حالت آزمایشی» می‌زند؛ نوار تکراری بالا لازم نیست
+  if (S.tab === "inspect" && S.user.station !== "owner" && S.user.id !== "owner")
+    h += scopeBar(S.user);
   var mg = S.isOwner && MGMT_VIEWS.indexOf(S.tab) >= 0;
   if (mg) h += '<div class="mgpage">' + mgmtBar();
   if (S.user && S.user.id === "owner") h += testBar();
@@ -17689,6 +17718,7 @@ function autoOpen() {
   var sheet = S.sheet,
     sh = SHEETS[sheet];
   if (!sh || sheet === "chassis" || insp(sheet, S.key) || !canEdit(sheet, S.key)) return false;
+  if (sheet === "trim") return false; // تزیینات همیشه محصول و سوخت را با تأیید چکمن می‌گیرد
   if (sheet === "gas" && stagesFor(carRecords(S.key).recs).indexOf("gas") < 0) return false;
   var kk = sh.keyKind,
     I = identity(S.key),
@@ -17841,6 +17871,44 @@ function stepDone(st) {
   );
 }
 
+// ایستگاه‌های نهایی بالا و تست گاز: شاسی+موتور و اتاق با یک لمس از فهرست انتخاب می‌شوند
+function pickModeOn(form, steps) {
+  return (
+    OLDEST_FIRST_SHEETS.indexOf(S.sheet) >= 0 &&
+    S.lkManual !== S.sheet + "|" + S.key &&
+    !!document.querySelector(".lkpick") &&
+    steps.every(function (st) {
+      return /شماره (شاسی|اتاق)/.test(st.label);
+    })
+  );
+}
+
+// فقط فهرست انتخاب و دکمه‌ی «شروع بازدید» (بعد از انتخاب هر دو) دیده می‌شود
+function showPickMode(form, steps) {
+  S.cstep = steps.length - 1; // دکمه‌ی «شروع بازدید» مستقیم ثبت می‌کند
+  steps.forEach(function (st) {
+    st.els.forEach(function (e) {
+      e.hidden = true;
+    });
+  });
+  Array.prototype.forEach.call(form.querySelectorAll(".csteps,.cnav"), function (e) {
+    e.remove();
+  });
+  var sc = document.querySelector("form[data-form=search]");
+  if (sc && sc.closest(".card")) sc.closest(".card").hidden = true;
+  document.querySelector(".lkpick").hidden = false;
+  var chosen = ["c_chassisNo", "c_room"].map(function (id) {
+    var e = document.getElementById(id);
+    return e ? e.value.trim() : "";
+  });
+  document.querySelectorAll("[data-act=pickfill]").forEach(function (b) {
+    var e = document.getElementById(b.getAttribute("data-f"));
+    b.setAttribute("aria-pressed", e && e.value === b.getAttribute("data-v") ? "true" : "false");
+  });
+  var go = steps[steps.length - 1].submit;
+  if (go) go.hidden = !(chosen[0] && chosen[1]);
+}
+
 // بعد از هر رندر، مرحله‌ی جاری فرم مرحله‌ای را نشان می‌دهد و بقیه را پنهان می‌کند.
 function stepCreate() {
   var form = stepForms();
@@ -17868,6 +17936,7 @@ function stepCreate() {
   }
   var cur = Math.min(S.cstep || 0, n - 1),
     last = steps[n - 1];
+  if (isC && pickModeOn(form, steps)) return showPickMode(form, steps);
   steps.forEach(function (st, k) {
     st.els.forEach(function (e) {
       e.hidden = k !== cur;
@@ -18131,6 +18200,12 @@ function clickFormPickers(ev, el, a, id, d) {
   }
   if (a === "fuelpick") return formPickers_fuelpick(ev, el, a, id, d);
   if (a === "pickfill") return formPickers_pickfill(ev, el, a, id, d);
+  if (a === "lkmanual") {
+    S.lkManual = S.sheet + "|" + S.key;
+    S.cstepFor = "";
+    render();
+    return true;
+  }
   if (a === "sugg") return formPickers_sugg(ev, el, a, id, d);
   return false;
 }
@@ -18177,7 +18252,7 @@ function formPickers_pickfill(ev, el, a, id, d) {
       b.setAttribute("aria-pressed", b === el ? "true" : "false");
     },
   );
-
+  stepCreate();
   return true;
 }
 
@@ -18247,6 +18322,18 @@ function submitSearch() {
 
 /* ── ساخت رکورد جدید ── */
 
+// سوخت انتخاب‌شده در تزیینات باید با سوخت ثبت‌شده‌ی شاسی همین خودرو بخواند
+function trimFuelError(rec, tmc) {
+  if (tmc || S.sheet !== "trim") return "";
+  var chassisFuel = fuelRaw({ sheet: "trim", key: S.key });
+  if (!chassisFuel || chassisFuel === rec.fuel) return "";
+  return (
+    "نوع سوخت با ثبت شاسی (" +
+    fuelTxt(chassisFuel) +
+    ") نمی‌خواند. اگر ثبت شاسی اشتباه است، درخواست اصلاح بدهید."
+  );
+}
+
 /* اولین خطای شماره‌های فرم باز کردن برگه؛ اگر خطایی نبود رشته‌ی خالی */
 function createFormError(rec, tmc) {
   var vKey = tmc
@@ -18261,6 +18348,8 @@ function createFormError(rec, tmc) {
         return typedErr(S.sheet, rec);
       });
   if (vTyped) return vTyped;
+  var vFuel = trimFuelError(rec, tmc);
+  if (vFuel) return vFuel;
   var vDup = conflictFor(S.sheet, S.key, rec);
   return vDup ? vDup + " اگر اشتباه ثبت شده، با کیفیت یا مدیر برنامه تماس بگیرید." : "";
 }
@@ -18282,7 +18371,7 @@ function openNewRecord(rec, tmc) {
     isCh ? "برگه باز شد · " + fuelTxt(rec.fuel) : "برگه باز شد",
   ).then(function (ok) {
     if (!ok) return;
-    if (isCh) fuelRemember(rec.fuel);
+    if (isCh || (S.sheet === "trim" && rec.fuel)) fuelRemember(rec.fuel);
     if (!tmc && rec.product) productRemember(rec.product);
     var engId = S.sheet === "chassis" ? createEngineSheet(rec) : "";
     if (isCh) {
@@ -23015,7 +23104,7 @@ function engineHoldCard(d) {
     esc(engineGate(d)) +
     "</p>" +
     (pr
-      ? '<button type="button" class="btn primary" data-act="wizgo" data-k="eng">رفتن به بازدید موتور</button>'
+      ? '<p class="hint">بعد از تأیید موتور، خودکار به مرحله‌ی بعد برمی‌گردید.</p><button type="button" class="btn primary" data-act="wizgo" data-k="eng">بازدید موتور و ادامه</button>'
       : '<button type="button" class="btn primary" data-act="engretry">تلاش دوباره</button>') +
     "</div>"
   );
@@ -24381,7 +24470,11 @@ function unlinkedChassisRooms(sheet) {
         return !lc[x.key] && wanted(x) && !(sheet === "gas" && x.fuel === "single");
       })
       .sort(order)
-      .slice(0, PICK_LIMIT),
+      .slice(0, PICK_LIMIT)
+      .map(function (x) {
+        var wait = sheet === "gas" ? cngShortParts(x).open : [];
+        return wait.length ? Object.assign({}, x, { waitGas: wait }) : x;
+      }),
     rm: rms
       .filter(function (x) {
         return !lr[x.key] && wanted(x);
@@ -24426,17 +24519,27 @@ function pickColumn(title, list, emptyText, btn) {
   );
 }
 
+// شاسی دارای کسری قطعه‌ی گاز در تست گاز قابل انتخاب نیست و منتظر رفع کسری می‌ماند
+function waitOrPick(x) {
+  if (!x.waitGas) return pickButton("c_chassisNo", x.key, chassisPickNotes(x, true));
+  return (
+    '<button type="button" class="pk num" disabled>' +
+    esc(x.key) +
+    "<small>در انتظار رفع کسری: " +
+    esc(x.waitGas.join("، ")) +
+    "</small></button>"
+  );
+}
+
 // فهرست دو ستونه، قدیمی‌ترین ثبت اول (ترتیب رسیدن خودروها از خط)
 function pickColumns(u) {
   return (
-    '<div class="card lkpick first"><h2>انتخاب شاسی و اتاق این خودرو</h2><p class="hint">سریال خوانده شد. قدیمی‌ترین ثبت‌شده اول است. شاسی و اتاق را از روی برچسب شیشه لمس کنید؛ اگر در فهرست نبود، پایین تایپ کنید.</p><div class="pickcols">' +
-    pickColumn("شاسی و موتور", u.ch, "شاسی وصل‌نشده‌ای نیست.", function (x) {
-      return pickButton("c_chassisNo", x.key, chassisPickNotes(x, true));
-    }) +
-    pickColumn("اتاق", u.rm, "اتاق وصل‌نشده‌ای نیست.", function (x) {
+    '<div class="card lkpick first"><div class="pickcols">' +
+    pickColumn("شماره شاسی و موتور", u.ch, "شاسی وصل‌نشده‌ای نیست.", waitOrPick) +
+    pickColumn("شماره اتاق", u.rm, "اتاق وصل‌نشده‌ای نیست.", function (x) {
       return pickButton("c_room", x.key, ["ثبت " + timeHM(x.createdAt)]);
     }) +
-    "</div></div>"
+    '</div><button type="button" class="btn sm" data-act="lkmanual">در فهرست نبود؟ تایپ دستی</button></div>'
   );
 }
 
@@ -24576,6 +24679,15 @@ function serialLinkStep(rec, I3) {
       render();
       return true;
     }
+    var waitGas = S.sheet === "gas" ? cngShortParts({ key: ch }).open : [];
+    if (waitGas.length) {
+      S.formErr =
+        "این خودرو کسری قطعه‌ی گاز دارد (" +
+        waitGas.join("، ") +
+        "). تست ۱۰ و ۲۰۰ بار بعد از رفع کسری باز می‌شود.";
+      render();
+      return true;
+    }
     if (ce && te && prodOf(ce) !== prodOf(te)) {
       S.formErr =
         "محصول شاسی (" +
@@ -24692,7 +24804,9 @@ function gasTestState(d) {
   };
 }
 
+// کارت تست گاز فقط در ایستگاه تست گاز و نهایی تجاری دیده می‌شود، نه در شاسی و موتور و تزیینات
 function gasCard(d) {
+  if (d.sheet !== "gas" && d.sheet !== GAS_FINAL_SHEET) return "";
   if (fuelOf(d) === "single") return "";
   var g = gasTestState(d);
   if (g.done && !g.blockers.length) return "";
@@ -25141,6 +25255,12 @@ function closePermGroup(kind, title) {
 
 function blockCard(sheet, key) {
   var b = blockedBy(sheet, key);
+  if (b === "final1")
+    return (
+      '<div class="card"><h2>نهایی بالا هنوز ثبت نکرده است</h2><p class="hint">برگه‌ی نهایی پایین برای شماره <span class="num">' +
+      esc(key) +
+      "</span> بعد از ثبت شماره‌ی سریال در نهایی بالا باز می‌شود.</p></div>"
+    );
   return (
     '<div class="card"><h2>مرحله قبل هنوز تأیید نشده است</h2><p class="hint">این برگه برای شماره <span class="num">' +
     esc(key) +
@@ -26213,7 +26333,8 @@ function idFields(sheet, pre, d) {
   var kind = SHEETS[sheet].keyKind,
     L = sheet === "chassis" ? [] : [["color", "رنگ", d.color, 0]];
   if (sheet !== "chassis" && kind !== "serial") L.unshift(["serial", "شماره سریال", d.serial, 0]);
-  if (sheet === "chassis") L.push(["fuel", "نوع سوخت", d.fuel, 0]);
+  if (sheet === "chassis" || (sheet === "trim" && pre === "c_"))
+    L.push(["fuel", "نوع سوخت", d.fuel, 0]);
   if (sheet === "chassis") {
     if (pre !== "c_") L.push(["engine", "شماره موتور", d.engine, 1]);
   } else {
@@ -26225,7 +26346,10 @@ function idFields(sheet, pre, d) {
   L = L.filter(function (f) {
     return hid.indexOf(f[0]) < 0;
   });
-  var prodPre = pre === "c_" && PSHEETS.indexOf(sheet) >= 0 && !d.product ? lastProduct() : "";
+  var prodPre =
+    pre === "c_" && PSHEETS.indexOf(sheet) >= 0 && !d.product
+      ? (sheet === "trim" && carProd(S.key)) || lastProduct()
+      : "";
   if (pre === "c_" && PSHEETS.indexOf(sheet) >= 0)
     out += prodPicker(
       pre + "product",
@@ -26234,7 +26358,7 @@ function idFields(sheet, pre, d) {
     );
   L.forEach(function (f) {
     if (f[0] === "fuel") {
-      var pf = pre === "c_" && !f[2] ? lastFuel() : "",
+      var pf = pre === "c_" && !f[2] ? defaultFuel(sheet) : "",
         curFuel = f[2] || pf;
       out += fuelPicker(pre + "fuel", curFuel, "تک‌سوز است یا دوگانه‌سوز؟ (الزامی)");
       if (pre === "c_")
@@ -26286,6 +26410,11 @@ function idVals(sheet, pre) {
   return o;
 }
 
+// پیش‌فرض نوع سوخت: برای تزیینات سوخت ثبت‌شده‌ی شاسی همین خودرو، وگرنه آخرین انتخاب چکمن
+function defaultFuel(sheet) {
+  return (sheet === "trim" && fuelRaw({ sheet: sheet, key: S.key })) || lastFuel();
+}
+
 function idVals0(sheet, pre) {
   var px =
     pre === "c_" && PSHEETS.indexOf(sheet) >= 0 ? { product: fieldValue(pre + "product") } : {};
@@ -26295,6 +26424,7 @@ function idVals0(sheet, pre) {
       px,
     );
   var o = Object.assign({ color: fieldValue(pre + "color") }, px);
+  if (sheet === "trim" && pre === "c_") o.fuel = fieldValue(pre + "fuel");
   if (SHEETS[sheet].keyKind !== "serial") o.serial = fieldValue(pre + "serial");
   if (SHEETS[sheet].keyKind !== "chassis") o.chassisNo = digits(fieldValue(pre + "chassisNo"));
   if (SHEETS[sheet].keyKind !== "room") o.room = digits(fieldValue(pre + "room"));
