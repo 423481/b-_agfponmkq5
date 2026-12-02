@@ -11961,7 +11961,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.141";
+var APP_VER = "v167.142";
 
 var AUTH_FN = "";
 
@@ -25411,16 +25411,23 @@ function closedItemRow(x) {
   );
 }
 
+// چکمن خط فقط ایراد و کسری بخش خودش را می‌بیند؛ کیفیت، تجاری و مدیران همه را
 function allOpenCard(d) {
-  var L = openOnCar(d);
+  var restricted = alertRestricted(),
+    L = openOnCar(d).filter(function (x) {
+      return !restricted || ownsItemSheet(x.r.sheet);
+    });
   if (!L.length) return "";
   var can = L.some(function (x) {
     return canCloseItem(x.it.r, x.r.sheet);
   });
   return (
-    '<div class="card" style="border:2px solid #c0392b"><h2>ایرادها و کسری‌های باز این خودرو (' +
+    '<div class="card" style="border:2px solid #c0392b"><h2>ایرادها و کسری‌های باز ' +
+    (restricted ? "این بخش" : "این خودرو") +
+    " (" +
     faDigits(L.length) +
-    ')</h2><p class="hint" style="margin-bottom:8px">از همه‌ی ایستگاه‌ها' +
+    ')</h2><p class="hint" style="margin-bottom:8px">' +
+    (restricted ? "فقط مربوط به بخش شما" : "از همه‌ی ایستگاه‌ها") +
     (can ? ". برای بستن هر مورد، اقدام انجام‌شده را بنویسید." : ". فقط برای اطلاع است.") +
     '</p><div class="items">' +
     L.map(function (x, i) {
