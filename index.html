@@ -549,7 +549,7 @@ textarea {
   height: 84px;
 }
 body:has(.botbar) .toast {
-  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--toast-lift, 88px) + env(safe-area-inset-bottom, 0px));
 }
 .smpcard {
   margin-top: 14px;
@@ -618,6 +618,11 @@ body:has(.botbar) .toast {
 .dcard.dsm {
   background: rgba(255, 255, 255, 0.2);
   border-inline-start: 7px solid #7db4ff;
+}
+
+/* مرحله‌ی قفل: بعد از تأیید مرحله‌ی جاری باز می‌شود */
+.wst.lock {
+  opacity: 0.5;
 }
 
 /* فصل 3 — ویزارد ایستگاه: نوار مراحل، کاشی‌ها، صفحه‌ی سبز تأیید، اطلاعات خودرو
@@ -5173,7 +5178,7 @@ html[data-glove="1"] .row {
     bottom: 86px;
   }
   .toast {
-    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--toast-lift, 88px) + env(safe-area-inset-bottom, 0px));
   }
 }
 .lkpick {
@@ -11940,6 +11945,787 @@ body:has(.mohr-cmd) .wrap {
   padding: 6px 14px;
 }
 
+/* برگه‌های ویزارد (تزیینات و بقیه‌ی ایستگاه‌ها): طراحی صنعتی — فولاد/گرافیت، نارنجی ایمنی (کسری)، قرمز سیگنال (ایراد)، سبز (سالم).
+   رنگ‌های توپر در هر دو تم ثابت‌اند تا متن سفید روی آن‌ها همیشه خوانا بماند. */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) {
+  --tr-steel: #26323f;
+  --tr-steel-2: #35465a;
+  --tr-ok: #1b8a4f;
+  --tr-ng: #c9302c;
+  --tr-warn: #d9690a;
+  --tr-white: #fff;
+}
+/* ردیف بندها: کاشی بزرگ با نوار وضعیت */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .irow {
+  min-height: 60px;
+  font-size: 16px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  border-inline-start: 6px solid #8593a6;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .irow.ok {
+  background: var(--surface-2);
+  border-color: var(--line);
+  border-inline-start-color: var(--tr-ok);
+  color: var(--ink);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .irow.ok b {
+  color: var(--tr-ok);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .irow.ng {
+  background: var(--tr-ng);
+  border-color: var(--tr-ng);
+  border-inline-start-color: #7d1512;
+  color: var(--tr-white);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .irow.wip {
+  background: var(--tr-warn);
+  border-color: var(--tr-warn);
+  border-inline-start-color: #8a3f00;
+  color: var(--tr-white);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .irow b {
+  color: inherit;
+}
+/* نوار پایین: دکمه‌ها همیشه توپر با متن سفید */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .botbar.withadd .btn.addng {
+  background: var(--tr-ng);
+  border: 2px solid #7d1512;
+  color: var(--tr-white);
+  min-height: 56px;
+  font-weight: 900;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .botbar .btn.confirm {
+  background: var(--tr-ok);
+  border-color: #0f5c34;
+  color: var(--tr-white);
+  min-height: 52px;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .botbar .btn.back {
+  background: var(--tr-steel);
+  border-color: var(--tr-steel-2);
+  color: var(--tr-white);
+}
+/* شمارنده‌ی ایرادها و کسری‌ها */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .regchip.ng {
+  background: var(--tr-ng);
+  border-color: #7d1512;
+  color: var(--tr-white);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .regchip.short {
+  background: var(--tr-warn);
+  border-color: #8a3f00;
+  color: var(--tr-white);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .regchip.ng *,
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .regchip.short * {
+  color: inherit;
+}
+/* انتخاب نوع ایراد: گزینه‌ی انتخاب‌شده توپر و واضح */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .editbox .pick {
+  min-height: 52px;
+  font-weight: 700;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .editbox .pick[aria-pressed="true"] {
+  background: var(--tr-ng);
+  border-color: #7d1512;
+  color: var(--tr-white);
+}
+/* عنوان «بخش‌هایی که خودم بازدید می‌کنم» از کادر بیرون نزند */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .pickbar,
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .scopebar {
+  flex-wrap: wrap;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .pickbar > :first-child,
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .scopebar > :first-child {
+  flex: 1 1 100%;
+  white-space: normal;
+}
+/* شمارنده‌ها و دکمه‌ی «بندهای این بخش» همیشه خوانا */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .regchip b {
+  border-color: transparent;
+  background: var(--tr-steel);
+  color: var(--tr-white);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .stepitemsbtn,
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .stepitemsbtn[aria-expanded] {
+  opacity: 1;
+  background: var(--tr-steel-2);
+  border-color: var(--tr-steel);
+  min-height: 52px;
+}
+
+/* نوار پیشرفت بندها */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .itprog {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .itprog i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .itprog i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  inline-size: var(--p);
+  background: var(--tr-ok);
+}
+/* هدر خودرو: شماره‌ی اتاق درشت‌تر */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .carinfo .cnum b {
+  font-size: 40px;
+  letter-spacing: 1px;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .carinfo .cfuel {
+  background: var(--tr-warn);
+  color: var(--tr-white);
+  font-weight: 800;
+}
+/* عنوان‌ها و دکمه‌های فرم ثبت ایراد */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .editbox .btn {
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 800;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .editbox .btn.primary {
+  background: var(--tr-ng);
+  border-color: #7d1512;
+  color: var(--tr-white);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .editbox > b {
+  font-size: 15px !important;
+  font-weight: 800;
+}
+
+/* ═══ صفحه‌ی «تأیید نهایی شد» تزیینات: گواهی بازرسی صنعتی ═══ */
+.donescr.inddone {
+  --tz-green: #0f6a3d;
+  --tz-green-2: #1b9b5a;
+  --tz-red: #c9302c;
+  --tz-amber: #d9690a;
+  --tz-card: #ffffff;
+  --tz-ink: #14212e;
+  --tz-mute: #5b6b7b;
+  font-variant-numeric: tabular-nums;
+}
+/* هدر: سبز عمیق با بافت شبکه‌ای ظریف و نوار هشدار پایین */
+.donescr.inddone .dtop {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "ring t" "ring k" "chips chips";
+  align-items: center;
+  gap: 2px 14px;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 18px 22px;
+  text-align: start;
+  color: #fff;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px),
+    linear-gradient(135deg, var(--tz-green) 0%, var(--tz-green-2) 100%);
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 10px 28px rgba(5, 40, 22, 0.35);
+}
+.donescr.inddone .dtop::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 7px;
+  border-radius: 0 0 26px 26px;
+  background: repeating-linear-gradient(-45deg, #f2b705 0 10px, #26323f 10px 20px);
+  opacity: 0.9;
+}
+.donescr.inddone .dtop * {
+  color: #fff;
+}
+.donescr.inddone .dtop .dchk {
+  grid-area: ring;
+  inline-size: 54px;
+  block-size: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  font-size: 30px !important;
+  font-weight: 900;
+  line-height: 1;
+}
+.donescr.inddone .dtop .dt {
+  grid-area: t;
+  font-size: 17px !important;
+  font-weight: 800;
+  opacity: 0.92;
+}
+.donescr.inddone .dtop .dk {
+  grid-area: k;
+  font-size: 36px !important;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 2px;
+}
+.donescr.inddone .dtop .dm {
+  grid-area: chips;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.donescr.inddone .dtop .chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  font-size: 14px;
+  font-weight: 700;
+}
+.donescr.inddone .dscroll {
+  padding-top: 0;
+}
+/* شمارنده‌های سه‌گانه که روی لبه‌ی هدر می‌نشینند */
+.donescr.inddone .dstats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 520px;
+  margin: 16px auto 14px;
+  position: relative;
+  z-index: 1;
+}
+.donescr.inddone .dstats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 16px;
+  background: var(--tz-card);
+  color: var(--tz-ink);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  border-top: 5px solid var(--c);
+}
+.donescr.inddone .dstats .ng { --c: var(--tz-red); }
+.donescr.inddone .dstats .sh { --c: var(--tz-amber); }
+.donescr.inddone .dstats .ok { --c: var(--tz-green-2); }
+.donescr.inddone .dstats b {
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--c);
+}
+.donescr.inddone .dstats span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tz-mute);
+}
+/* کارت بخش‌ها */
+.donescr.inddone .dscroll .dcard {
+  max-width: 520px;
+  margin-inline: auto;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  background: var(--tz-card);
+  color: var(--tz-ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.donescr.inddone .dcard .drow.fold {
+  min-height: 64px;
+  padding: 12px 16px;
+}
+.donescr.inddone .dcard .drow.fold b {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--tz-ink);
+}
+.donescr.inddone .dcard .drow.fold span {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--tz-green-2);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+.donescr.inddone .dcard.dng .drow.fold span { background: var(--tz-red); }
+.donescr.inddone .dcard.dsh .drow.fold span { background: var(--tz-amber); }
+.donescr.inddone .dcard .dbody {
+  padding: 0 14px 14px;
+}
+/* مهر بازدید: دایره‌ی حرف اول نام + نام + تاریخ و ساعت */
+.donescr.inddone .shead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #eef4f0;
+  border: 1px dashed #8fb9a1;
+}
+.donescr.inddone .shead .seal {
+  flex: none;
+  inline-size: 46px;
+  block-size: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px double var(--tz-green);
+  color: var(--tz-green);
+  font-size: 22px;
+  font-weight: 900;
+  transform: rotate(-8deg);
+}
+.donescr.inddone .shead .who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.donescr.inddone .shead .when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: end;
+}
+.donescr.inddone .shead small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tz-mute);
+}
+.donescr.inddone .shead b {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tz-ink);
+}
+/* ایرادها: ردیف‌های هم‌اندازه با نشان شماره */
+.donescr.inddone .ngrows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  counter-reset: ng;
+}
+.donescr.inddone .ngrows li {
+  counter-increment: ng;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 9px 56px 9px 12px;
+  border-radius: 14px;
+  background: #fdeceb;
+  border: 1px solid #f3c4c1;
+  border-inline-start: 6px solid var(--tz-red);
+}
+.donescr.inddone .ngrows li::before {
+  content: counter(ng, persian);
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 10px;
+  background: var(--tz-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.donescr.inddone .ngrows li b {
+  font-size: 17px;
+  font-weight: 800;
+  color: #5c1411;
+}
+.donescr.inddone .ngrows li span {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #6b3a38;
+}
+.donescr.inddone .dcard ul li,
+.donescr.inddone .dcard .hint {
+  font-size: 16px;
+  color: var(--tz-ink);
+}
+.donescr.inddone .dtop .dchk {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+.donescr.inddone .dscroll .dcard {
+  border: 0 !important;
+  --rail: var(--tz-green-2);
+  box-shadow: inset -7px 0 0 var(--rail), 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+.donescr.inddone .dscroll .dcard::before,
+.donescr.inddone .dscroll .dcard::after {
+  display: none;
+}
+.donescr.inddone .dscroll .dcard.dng { --rail: var(--tz-red); }
+.donescr.inddone .dscroll .dcard.dsh { --rail: var(--tz-amber); }
+.donescr.inddone .dcard .hint,
+.donescr.inddone .dcard li {
+  color: var(--tz-ink) !important;
+  opacity: 1 !important;
+}
+
+/* ═══ تایپوگرافی فارسی استاندارد موبایل: وزیرمتن‌ی که داخل برنامه جاسازی شده (بدون نیاز به اینترنت) ═══ */
+#app[data-ind="1"],
+#app[data-ind="1"] :is(button, input, textarea, select),
+.donescr.inddone,
+.donescr.inddone :is(button, input, textarea, select) {
+  font-family: MOHRCEExport, Vazirmatn, Tahoma, system-ui, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+#app[data-ind="1"] .irow b,
+#app[data-ind="1"] .num,
+.donescr.inddone .num,
+.donescr.inddone .dstats b {
+  font-variant-numeric: tabular-nums;
+}
+/* دکمه‌های خروجی PDF و Excel: بزرگ و واضح */
+.donescr.inddone .dexp {
+  padding: 14px;
+}
+.donescr.inddone .dexp > b {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.donescr.inddone .dexp .btn {
+  min-height: 56px;
+  border-radius: 14px;
+  background: var(--tr-steel);
+  border: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* نوار مرحله‌ها: مرحله‌ی جاری فولادی با خط نارنجی، انجام‌شده سبز، قفل‌شده کم‌رنگ */
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .wst {
+  min-height: 64px;
+  font-weight: 800;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .wst.cur {
+  background: var(--tr-steel-2);
+  border-color: var(--tr-steel-2);
+  color: #fff;
+  box-shadow: inset 0 -5px 0 #f2b705;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .wst.cur * {
+  color: #fff;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .wst.cur :is(.n, i, b) {
+  background: #f2b705;
+  color: #26323f;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .wst.done {
+  border-color: var(--tr-ok);
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) :is(.pickbar, .scopebar) > :first-child {
+  padding-inline: 14px;
+  font-weight: 800;
+}
+
+/* خروجی PDF و Excel در صفحه‌ی تأیید نهایی: دکمه‌های توپر و خوانا */
+.donescr.inddone .exportbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.donescr.inddone .exportbar .btn {
+  min-height: 56px;
+  border-radius: 14px;
+  border: 0;
+  background: #35465a;
+  color: #fff !important;
+  font-size: 17px;
+  font-weight: 800;
+  opacity: 1;
+}
+.donescr.inddone .exportbar .btn[data-act="pdf"] {
+  background: #c9302c;
+}
+.donescr.inddone .exportbar .btn[data-act="xlsx"] {
+  background: #1b8a4f;
+}
+/* نام چکمن در مهر کوچک‌تر؛ نوارهای بخش پیش‌فرض بسته‌اند */
+.donescr.inddone .shead .who b {
+  font-size: 15px;
+  font-weight: 700;
+}
+.donescr.inddone .shead .when b {
+  font-size: 14px;
+  font-weight: 700;
+}
+.donescr.inddone .shead .seal {
+  inline-size: 40px;
+  block-size: 40px;
+  font-size: 19px;
+}
+.donescr.inddone .dcard .drow.fold {
+  cursor: pointer;
+}
+.donescr.inddone .dcard .drow.fold > i,
+.donescr.inddone .dcard .drow.fold .arr {
+  font-size: 20px;
+  color: var(--tz-mute);
+}
+#app .donescr.inddone .exportbar .btn,
+.donescr.inddone .exportbar .btn {
+  background: #35465a !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+#app .donescr.inddone .exportbar .btn[data-act="pdf"] {
+  background: #c9302c !important;
+}
+#app .donescr.inddone .exportbar .btn[data-act="xlsx"] {
+  background: #1b8a4f !important;
+}
+
+/* ═══ v153: شمارنده‌ی کوچک، سوابق آبی-فولادی، لینک نمونه ═══ */
+#app[data-ind="1"] .regchips.mini {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+#app[data-ind="1"] .regchips.mini .regchip {
+  min-height: 40px;
+  padding: 4px 12px;
+  font-size: 15px;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+/* نشان سابقه‌ی باز در هدر خودرو */
+#app[data-ind="1"] .histbadge {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #f2b705;
+  color: #26323f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+}
+/* کارت سوابق خودرو در تأیید نهایی: آبی-فولادی تا با سبز/قرمز/نارنجی وضعیت قاطی نشود */
+#app[data-ind="1"] .histbar.indhist {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: #3b5b8c;
+  box-shadow: inset -7px 0 0 #8fb0e0;
+  color: #fff;
+  font: inherit;
+  text-align: start;
+}
+#app[data-ind="1"] .histbar.indhist b {
+  font-size: 18px;
+  font-weight: 800;
+  flex: none;
+}
+#app[data-ind="1"] .histbar.indhist span {
+  flex: 1;
+  font-size: 14px;
+  opacity: 0.92;
+}
+#app[data-ind="1"] .histbar.indhist.hot span {
+  color: #ffd979;
+  opacity: 1;
+  font-weight: 800;
+}
+#app[data-ind="1"] .histbar.indhist i {
+  font-style: normal;
+  font-size: 18px;
+}
+#app[data-ind="1"] .hint.allclear {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(27, 138, 79, 0.14);
+  color: var(--tr-ok);
+  font-size: 16px;
+  font-weight: 800;
+}
+#app[data-ind="1"] .linkbtn {
+  display: block;
+  margin: 2px auto 8px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--tr-steel-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ═══ v154: فشرده‌سازی صفحه‌ی تأیید نهایی تا با ایرادهای زیاد اسکرول کم شود ═══ */
+.donescr.inddone .dtop {
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 16px;
+  gap: 0 12px;
+}
+.donescr.inddone .dtop .dchk {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 24px !important;
+  border-width: 2px;
+}
+.donescr.inddone .dtop .dk {
+  font-size: 30px !important;
+}
+.donescr.inddone .dtop .dm {
+  margin-top: 4px;
+  gap: 6px;
+}
+.donescr.inddone .dtop .chip {
+  padding: 2px 10px;
+  font-size: 13px;
+}
+.donescr.inddone .dstats {
+  gap: 8px;
+  margin: 10px auto 10px;
+}
+.donescr.inddone .dstats > div {
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border-top-width: 4px;
+}
+.donescr.inddone .dstats b {
+  font-size: 22px;
+}
+.donescr.inddone .dstats span {
+  font-size: 12px;
+}
+.donescr.inddone .dscroll .dcard {
+  margin-bottom: 8px;
+  border-radius: 16px;
+}
+.donescr.inddone .dcard .drow.fold {
+  min-height: 50px;
+  padding: 6px 14px;
+}
+.donescr.inddone .dcard .drow.fold b {
+  font-size: 18px;
+}
+.donescr.inddone .dcard .drow.fold span {
+  padding: 2px 12px;
+  font-size: 14px;
+}
+.donescr.inddone .dcard .dbody {
+  padding: 0 10px 10px;
+}
+/* مهر بازدید: یک ردیف باریک؛ نام، تاریخ و ساعت هر کدام جدا ولی کوچک */
+.donescr.inddone .shead {
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.donescr.inddone .shead .seal {
+  inline-size: 30px;
+  block-size: 30px;
+  border-width: 2px;
+  font-size: 15px;
+}
+.donescr.inddone .shead .who small {
+  display: none;
+}
+.donescr.inddone .shead .who b {
+  font-size: 14px;
+  font-weight: 700;
+}
+.donescr.inddone .shead .when b {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.donescr.inddone .shead .when small {
+  font-size: 11px;
+  line-height: 1.3;
+}
+/* ردیف ایراد: کم‌ارتفاع‌تر */
+.donescr.inddone .ngrows {
+  gap: 6px;
+}
+.donescr.inddone .ngrows li {
+  min-height: 46px;
+  padding: 5px 44px 5px 10px;
+  border-radius: 10px;
+}
+.donescr.inddone .ngrows li::before {
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.donescr.inddone .ngrows li b {
+  font-size: 15px;
+}
+.donescr.inddone .ngrows li span {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.donescr.inddone .exportbar .btn {
+  min-height: 48px;
+}
+
+/* دکمه‌ی متنی «نمونه» در مرحله‌هایی که پنل ثبت ایراد ندارند */
+#app[data-ce-design]:not([data-ce-design=""]) .botbar .btn.smpbtn.smptxt {
+  flex: 0 0 auto !important;
+  width: auto;
+  min-width: 0;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ممیزی تم تاریک: متن روی سطوح فولادی همیشه سفید (قاعده‌های تم تاریک رنگ تیره می‌دادند) */
+#app[data-ind="1"] .wst.cur,
+#app[data-ind="1"] .wst.cur * {
+  color: #fff !important;
+}
+#app[data-ind="1"] .wst.cur :is(.n, i, b) {
+  color: #26323f !important;
+}
+#app[data-ind="1"] .stepitemsbtn,
+#app[data-ind="1"] .stepitemsbtn * {
+  color: #fff !important;
+}
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .btn.stepitemsbtn,
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .btn.stepitemsbtn * {
+  color: #fff !important;
+}
+:root[data-theme="dark"] #app[data-ind="1"] .hint.allclear { color:#7ee2a8 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #app[data-ind="1"] .hint.allclear { color:#7ee2a8 !important; } }
+
 </style>
 </head>
 <body>
@@ -11961,7 +12747,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.143";
+var APP_VER = "v167.157";
 
 var AUTH_FN = "";
 
@@ -12243,8 +13029,16 @@ function timeOnly(i) {
 var toastTimer;
 
 // یک پیام کوتاه موقت پایین صفحه نشان می‌دهد.
+// ارتفاع نوار پایین را می‌سنجد تا پیام بالای آن بنشیند و زیرش گم نشود
+function placeToast() {
+  var bar = document.querySelector(".botbar"),
+    h = bar ? bar.offsetHeight : 0;
+  document.documentElement.style.setProperty("--toast-lift", h ? h + 12 + "px" : "88px");
+}
+
 function toast(m) {
   S.toast = m;
+  placeToast();
   render();
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () {
@@ -16055,7 +16849,7 @@ function html0() {
   if (!S.user) return h + loginView() + credit;
   h += tabsBar() + cpfReminderBar();
   // مدیر در حالت آزمایشی بخش را از «حالت آزمایشی» می‌زند؛ نوار تکراری بالا لازم نیست
-  if (S.tab === "inspect" && S.user.station !== "owner" && S.user.id !== "owner")
+  if (S.tab === "inspect" && S.user.station !== "owner" && S.user.id !== "owner" && !scopeLocked())
     h += scopeBar(S.user);
   var mg = S.isOwner && MGMT_VIEWS.indexOf(S.tab) >= 0;
   if (mg) h += '<div class="mgpage">' + mgmtBar();
@@ -16123,6 +16917,7 @@ function render() {
   root.innerHTML = out;
   root.setAttribute("data-ce-design", ceDesignName());
   root.setAttribute("data-ce-ui", ceUiOn() ? "1" : "");
+  root.setAttribute("data-ind", S.sheet && isChs(S.sheet) ? "1" : "");
   // فرم حفاظت از مشتری بعد از ثبت/ویرایش خالی یا با مقدار تازه شروع می‌شود (cpfFresh)
   Object.keys(keep).forEach(function (id) {
     var e = document.getElementById(id);
@@ -17280,9 +18075,9 @@ var PICKS = [
 
 // تزیینات همان انتخاب را با برچسب خودش دارد
 var PICKS_TRIM = [
-  ["e1", "EWT1", "ewt1"],
-  ["e2", "EWT2", "ewt2"],
-  ["all", "هر دو", ""],
+  ["all", "هر دو بخش", ""],
+  ["e1", "فقط EWT1", "ewt1"],
+  ["e2", "فقط EWT2", "ewt2"],
 ];
 
 var HIDE = {
@@ -18612,6 +19407,16 @@ function stepIcon(state, i, d) {
 }
 
 // نوار مراحل بالای ویزارد.
+// در تزیینات، مرحله‌ی بعدی تا تأیید مرحله‌ی جاری قفل است
+function stepLocked(d, x) {
+  return !!d && d.sheet === "trim" && x.state === "todo";
+}
+
+// انتخاب بخش (EWT1/EWT2/هر دو) فقط پیش از بازشدن برگه‌ی تزیینات تغییر می‌کند
+function scopeLocked() {
+  return S.sheet === "trim" && !!S.key && !!insp("trim", S.key);
+}
+
 function wizBar(d) {
   var st = wizSteps(d);
   return (
@@ -18625,6 +19430,7 @@ function wizBar(d) {
           (S.wizView === x.k || (x.k === "eng" && S.sheet === "engine" && S.wizView === "ewt1")
             ? " view"
             : "") +
+          (stepLocked(d, x) ? " lock" : "") +
           '" role="listitem" data-act="wizgo" data-k="' +
           esc(x.k) +
           '"' +
@@ -18751,7 +19557,7 @@ function botBar(d) {
       '">' +
       addNg +
       '<button class="btn back" data-act="wizprev">▶ برگشت</button>' +
-      (d ? sampleBtn(d) : "") +
+      (d ? sampleBtn(d, !!addNg) : "") +
       (c
         ? '<button class="btn ok confirm" data-act="' +
           c.act +
@@ -19156,10 +19962,20 @@ function doneFuelLabel(v, d) {
   return v.fuel === "single" ? "تک‌سوز" : v.fuel === "dual" ? "دوگانه‌سوز" : "";
 }
 
-function doneHeader(v, fu, nb) {
+function doneChips(fu, d) {
+  return [fu, productShort(d)]
+    .filter(Boolean)
+    .map(function (t) {
+      return '<span class="chip">' + esc(t) + "</span>";
+    })
+    .join("");
+}
+
+function doneHeader(v, fu, nb, d) {
   return (
     '<div class="donescr' +
     (nb ? " nobtn" : "") +
+    (isChs(v.sheet) ? " inddone" : "") +
     '" role="dialog"' +
     (nb ? ' data-act="donecl"' : "") +
     '><div class="dtop"><div class="dchk">✓</div><div class="dt">' +
@@ -19167,7 +19983,7 @@ function doneHeader(v, fu, nb) {
     '</div><div class="dk num">' +
     esc(v.key) +
     '</div><div class="dm">' +
-    esc(fu) +
+    (isChs(v.sheet) && d ? doneChips(fu, d) : esc(fu)) +
     "</div>" +
     (v.wait ? '<div class="dm">منتظر تأیید ' + esc(v.wait) + "</div>" : "") +
     '</div><div class="dscroll">'
@@ -19175,6 +19991,7 @@ function doneHeader(v, fu, nb) {
 }
 
 function doneIdentCard(d) {
+  if (d.sheet === "trim") return "";
   var mm = mergedFor(d.sheet, d.key, d),
     dt = "";
   try {
@@ -19189,15 +20006,22 @@ function doneIdentCard(d) {
       : "") +
     '<div class="drow"><span>محصول</span><b>' +
     esc(productShort(d)) +
-    '</b></div><div class="drow"><span>تاریخ ثبت</span><b>' +
-    esc(dt) +
-    "</b></div></div>"
+    "</b></div>" +
+    (d.sheet === "trim"
+      ? ""
+      : '<div class="drow"><span>تاریخ ثبت</span><b>' + esc(dt) + "</b></div>") +
+    "</div>"
   );
 }
 
 // کارت تاشو: ردیف بزرگ (عنوان + وضعیت)؛ با لمس، نام/تاریخ/ساعت و فهرست باز می‌شود
+function foldOpen(key) {
+  var v = S.fgOpen && S.fgOpen[key];
+  return !!v;
+}
+
 function doneFold(key, cls, title, status, body) {
-  var open = !!(S.fgOpen && S.fgOpen[key]);
+  var open = foldOpen(key);
   return (
     '<div class="dcard ' +
     cls +
@@ -19223,6 +20047,72 @@ function doneSectionStatus(nOpen, nShort) {
   return nShort ? "⚠ " + faDigits(nShort) + " کسری" : "✓ سالم";
 }
 
+// سربرگ هر بخش (تزیینات): مهر با حرف اول نام، نام چکمن، شماره‌ی خودرو، تاریخ و ساعت
+function doneSectionHead(d, sg) {
+  if (!isChs(d.sheet) || !sg) return "";
+  var by = sg.by || "—";
+  return (
+    '<div class="shead"><div class="seal">' +
+    esc(by.charAt(0)) +
+    '</div><div class="who"><small>بازدید و تأیید توسط</small><b>' +
+    esc(by) +
+    "</b></div><div class=\"when\"><b>" +
+    esc(dateOnly(sg.at)) +
+    "</b><small>ساعت " +
+    esc(timeHM(sg.at)) +
+    "</small></div></div>"
+  );
+}
+
+// سه شمارنده‌ی بالای صفحه: ایراد باز، کسری باز، بند سالم (تزیینات)
+function doneStatStrip(d) {
+  if (!isChs(d.sheet)) return "";
+  var items = Object.keys(d.items || {}).map(function (k) {
+    return d.items[k];
+  }),
+    ng = items.filter(function (t) {
+      return t && t.r === "ng" && !t.closedAt;
+    }).length,
+    ok = items.filter(function (t) {
+      return t && t.r === "ok";
+    }).length,
+    sh = openShortSample(d).shl.length;
+  function tile(cls, n, label) {
+    return '<div class="' + cls + '"><b>' + faDigits(n) + "</b><span>" + label + "</span></div>";
+  }
+  return (
+    '<div class="dstats">' +
+    tile("ng", ng, "ایراد باز") +
+    tile("sh", sh, "کسری باز") +
+    tile("ok", ok, "بند سالم") +
+    "</div>"
+  );
+}
+
+// ایراد به‌صورت ردیف جدا: نام بند پررنگ، توضیح زیرش (تزیینات)؛ بقیه‌ی برگه‌ها همان فهرست قبلی
+function doneDefectList(d, df) {
+  if (!isChs(d.sheet))
+    return (
+      "<ul>" +
+      df
+        .map(function (e) {
+          return "<li>" + entryTxt(e) + "</li>";
+        })
+        .join("") +
+      "</ul>"
+    );
+  return (
+    '<ol class="ngrows">' +
+    df
+      .map(function (e) {
+        var note = e.bare || e.it.custom ? "" : e.it.note;
+        return "<li><b>" + esc(e.l) + "</b>" + (note ? "<span>" + esc(note) + "</span>" : "") + "</li>";
+      })
+      .join("") +
+    "</ol>"
+  );
+}
+
 function doneSectionCard(d, sc) {
   var sg = d.signs && d.signs[sc.id],
     df = secDefects(d, sc),
@@ -19232,21 +20122,15 @@ function doneSectionCard(d, sc) {
       df.filter(function (e) {
         return !e.it.closedAt;
       }).length,
-    list = df.length
-      ? "<ul>" +
-        df
-          .map(function (e) {
-            return "<li>" + entryTxt(e) + "</li>";
-          })
-          .join("") +
-        "</ul>"
-      : "";
+    list = df.length ? doneDefectList(d, df) : "";
   return doneFold(
     "sec:" + sc.id,
-    nOpen ? "dng" : "",
+    nOpen ? "dng" : eng.sh ? "dsh" : "",
     "بخش " + esc(sc.name),
     doneSectionStatus(nOpen, eng.sh),
-    (sg ? dsub(d, sg.by, sg.at) : "") + list + eng.html,
+    (isChs(d.sheet) ? doneSectionHead(d, sg) : sg ? dsub(d, sg.by, sg.at) : "") +
+      list +
+      eng.html,
   );
 }
 
@@ -19349,6 +20233,7 @@ function doneCpfCard(d) {
 
 function doneCards(d) {
   return (
+    doneStatStrip(d) +
     doneIdentCard(d) +
     doneCpfCard(d) +
     doneSectionCards(d) +
@@ -19356,7 +20241,7 @@ function doneCards(d) {
     doneShortSampleCards(d) +
     (d.final
       ? '<div class="dcard"><div class="drow"><b>تأیید نهایی</b></div>' +
-        dsub(d, d.final.by, d.final.at) +
+        (isChs(d.sheet) ? doneSectionHead(d, d.final) : dsub(d, d.final.by, d.final.at)) +
         "</div>"
       : "")
   );
@@ -19373,7 +20258,7 @@ function doneOv() {
     d = insp(v.sheet || "chassis", v.key),
     nb = v.sheet === "trim" || isChs(v.sheet);
   return (
-    doneHeader(v, doneFuelLabel(v, d), nb) +
+    doneHeader(v, doneFuelLabel(v, d), nb, d) +
     (d ? doneCards(d) + doneExportCard(d) : "") +
     "</div>" +
     (nb
@@ -19712,6 +20597,13 @@ function clickWizardNav(ev, el, a, id, d) {
 function wizardNav_wizgo(ev, el, a, id, d) {
   var wk = el.getAttribute("data-k"),
     pr = chassisPair(d);
+  var target = wizSteps(d).filter(function (x) {
+    return x.k === wk;
+  })[0];
+  if (target && stepLocked(d, target)) {
+    toast("اول مرحله‌ی جاری را تأیید کنید.");
+    return true;
+  }
   if (d.sheet === "chassis" && wk === "eng" && engineNumberNeeded(d)) {
     S.wizView = S.wizView === "eng" ? "" : "eng";
     S.engErr = "";
@@ -20233,6 +21125,22 @@ function editBox(d, id, it, p) {
   );
 }
 
+// «نمونه» کم‌استفاده است؛ به‌صورت لینک متنی کوچک داخل پنل ثبت ایراد
+function sxSampleLink(secKey, type) {
+  if (!isChs(S.sheet) || type === "shortage") return "";
+  var toSample = type !== "sample",
+    n = S.sheet && S.key ? sampleCount(insp(S.sheet, S.key) || { items: {} }) : 0;
+  return (
+    '<button type="button" class="linkbtn" data-act="sxopen" data-t="' +
+    (toSample ? "sample" : "ng") +
+    '" data-sec="' +
+    esc(secKey) +
+    '">' +
+    (toSample ? "ثبت نمونه (به‌جای ایراد)" + (n ? " · " + faDigits(n) + " ثبت‌شده" : "") : "بازگشت به ثبت ایراد") +
+    "</button>"
+  );
+}
+
 function sxEditBox(secKey) {
   var T = S.sxType === "shortage" ? "shortage" : S.sxType === "sample" ? "sample" : "ng";
   var lab = T === "shortage" ? "قطعه‌ی کسری" : T === "sample" ? "قطعه‌ی نمونه" : "ایراد";
@@ -20265,7 +21173,9 @@ function sxEditBox(secKey) {
     esc(secKey) +
     '">' +
     (T === "shortage" ? "ثبت کسری" : T === "sample" ? "ثبت نمونه" : "ثبت ایراد") +
-    '</button><button class="btn" data-act="sxcancel">انصراف</button></div><p class="hint" style="margin:0 0 6px">هر مورد در یک خط، یا با 🎤 بگویید و بین موارد «بعدی» بگویید.</p>' +
+    '</button><button class="btn" data-act="sxcancel">انصراف</button></div>' +
+    sxSampleLink(secKey, T) +
+    '<p class="hint" style="margin:0 0 6px">هر مورد در یک خط، یا با 🎤 بگویید و بین موارد «بعدی» بگویید.</p>' +
     sugBox("sx") +
     "</div>"
   );
@@ -20759,11 +21669,16 @@ function finalConfirmCard(d, chipsHtml) {
   return (
     '<div class="stepcur"><div class="steplb">تأیید نهایی</div>' +
     chipsHtml +
-    '<p class="hint" style="margin:8px 0">' +
+    '<p class="hint' +
+    (isChs(d.sheet) && !openCount ? " allclear" : "") +
+    '" style="margin:8px 0">' +
     (openCount
       ? faDigits(openCount) + " مورد باز در پرونده هست و همراه تأیید ثبت می‌شود."
-      : "ایرادی ثبت نشده است.") +
+      : isChs(d.sheet)
+        ? "✓ ایرادی ثبت نشده است."
+        : "ایرادی ثبت نشده است.") +
     "</p>" +
+    carHistoryBlock(d, "final") +
     acButton(d) +
     waitNote(d) +
     "</div>"
@@ -20823,7 +21738,7 @@ function stepCurOpen(cur, d, vi, df2) {
         " بند · " +
         (open.length ? faDigits(open.length) + " ایراد ثبت‌شده" : "ایرادی ثبت نشده") +
         "</div>" +
-        regChips(d, df2))
+        regChips(d, df2, false, true))
   );
 }
 
@@ -20883,8 +21798,38 @@ function finalChips(d) {
   return regChips(d, allDefects(d));
 }
 
-function regChips(d, df2, ngOnly) {
+// برگه‌های ویزارد: در مرحله‌های کار فقط شمارنده‌ی کوچکِ موردهای غیرصفر؛ در تأیید نهایی دو نوار کامل و وقتی هر دو صفرند هیچ
+function indRegChips(d, df2, ngOnly, mini) {
+  var parts = [
+    ["ng", df2, "ایرادات"],
+    ["short", ngOnly || !hasShortStep(d.sheet) ? [] : shortageEntries(d), "کسری‌ها"],
+  ].filter(function (p) {
+    return p[0] === "ng" || (!ngOnly && hasShortStep(d.sheet));
+  });
+  var any = parts.some(function (p) {
+    return openOnly(p[1]).length;
+  });
+  if (!any) return "";
+  if (mini)
+    parts = parts.filter(function (p) {
+      return openOnly(p[1]).length;
+    });
+  return (
+    '<div class="regchips' +
+    (mini ? " mini" : "") +
+    '">' +
+    parts
+      .map(function (p) {
+        return regChip(p[0], p[1], p[2]);
+      })
+      .join("") +
+    "</div>"
+  );
+}
+
+function regChips(d, df2, ngOnly, mini) {
   if (!regOn(d)) return "";
+  if (isChs(d.sheet)) return indRegChips(d, df2, ngOnly, mini);
   return (
     '<div class="regchips">' +
     regChip("ng", df2, "ایرادات") +
@@ -20981,9 +21926,27 @@ function itemPickHtml(d, cur, vi) {
   );
 }
 
+// نوار پیشرفت بندهای بخش
+function itemProgressHtml(d, cur, vi) {
+  var done = vi.filter(function (x) {
+    var t = (d.items || {})[secItemId(cur, x.i)];
+    return t && t.r;
+  }).length;
+  return (
+    '<div class="itprog"><span>' +
+    faDigits(done) +
+    " از " +
+    faDigits(vi.length) +
+    ' بند بازدید شد</span><i style="--p:' +
+    Math.round((done / Math.max(vi.length, 1)) * 100) +
+    '%"></i></div>'
+  );
+}
+
 function itemListHtml(d, cur, vi) {
   return (
     '<div class="itemlist">' +
+    (isChs(d.sheet) ? itemProgressHtml(d, cur, vi) : "") +
     vi
       .map(function (x) {
         var iid = secItemId(cur, x.i),
@@ -20997,7 +21960,7 @@ function itemListHtml(d, cur, vi) {
           '"><span>' +
           esc(x.l) +
           "</span><b>" +
-          (r === "ng" ? "✗ ایراد" : r === "sample" ? "نمونه" : r === "ok" ? "✓ سالم" : "") +
+          (r === "ng" ? "✕ ایراد" : r === "sample" ? "◇ نمونه" : r === "ok" ? "✓ سالم" : "") +
           "</b></button>"
         );
       })
@@ -21782,7 +22745,7 @@ function itemPanels_sitem(ev, el, a, id, d) {
 function toggleFoldGroup(el) {
   var g = el.getAttribute("data-g");
   S.fgOpen = S.fgOpen || {};
-  S.fgOpen[g] = !S.fgOpen[g];
+  S.fgOpen[g] = !foldOpen(g);
   render();
 }
 
@@ -22351,11 +23314,22 @@ function sampleCount(d) {
   }).length;
 }
 
-function sampleBtn(d) {
-  if (!isChs(d.sheet) || S.sxOpen || S.acOpen || !canEdit(d.sheet, d.key)) return "";
+// برگه‌های ویزارد: نشان کوچک «سابقه‌ی باز» کنار شماره‌ی خودرو؛ با لمس، سوابق باز می‌شود
+function histBadge(d) {
+  if (!isChs(d.sheet)) return "";
+  var n = carHistoryData(d).open.length;
+  return n
+    ? '<button type="button" class="histbadge" data-act="histtoggle">سابقه‌ی باز ' + faDigits(n) + "</button>"
+    : "";
+}
+
+// «نمونه» کم‌استفاده است: در مرحله‌ی بخش‌ها (که «ایراد ＋» دارد) لینک متنی داخل پنل ثبت ایراد است؛
+// در مرحله‌های بدون آن پنل، دکمه‌ی متنی «نمونه» در نوار پایین می‌ماند تا ثبت نمونه از دست نرود
+function sampleBtn(d, hasPanel) {
+  if (!isChs(d.sheet) || hasPanel || S.sxOpen || S.acOpen || !canEdit(d.sheet, d.key)) return "";
   var n = sampleCount(d);
   return (
-    '<button type="button" class="btn smpbtn" data-act="sxopen" data-t="sample" data-sec="sample" aria-label="نمونه">◇' +
+    '<button type="button" class="btn smpbtn smptxt" data-act="sxopen" data-t="sample" data-sec="sample">◇ نمونه' +
     (n ? '<span class="cnt">' + faDigits(n) + "</span>" : "") +
     "</button>"
   );
@@ -22399,6 +23373,7 @@ function carInfo(d) {
       esc(d.key) +
       '</b></div><div class="cside">' +
       (fu ? '<span class="cfuel">' + esc(fu) + "</span>" : "") +
+      histBadge(d) +
       (d.test && !isChs(d.sheet) ? '<span class="tchip">TEST</span>' : "") +
       (canEdit(d.sheet, d.key) && !isChs(d.sheet)
         ? '<button type="button" class="smppill" data-act="sxopen" data-t="sample" data-sec="sample">◇ نمونه' +
@@ -22717,6 +23692,7 @@ function activeSec() {
 function pickBar(u) {
   var cur = pickOf(u);
   return (
+    (u.station === "trim" ? '<p class="hint" style="margin:0 0 6px">بخش‌هایی که خودم بازدید می‌کنم:</p>' : "") +
     '<div class="pickgrp" role="group" aria-label="بخش‌هایی که بازدید می‌کنید">' +
     (u.station === "trim" ? PICKS_TRIM : PICKS)
       .map(function (p) {
@@ -23624,6 +24600,41 @@ function xlsxColXml(w, i) {
 function xlsxTableColumnXml(h, j) {
   return '<tableColumn id="' + (j + 1) + '" name="' + xmlEsc(h) + '"/>';
 }
+// برگه‌های ویزارد با امضای بخش: خروجی هر بخش جدا با ردیف مهر بازدید همان چکمن
+function stampedOn(m) {
+  return isChs(m.sheet) && m.signs && m.signs.length > 0;
+}
+
+// موارد بازی که به هیچ بخش امضاشده‌ای وصل نیستند (تا هیچ موردی از خروجی جا نیفتد)
+function unstampedOpen(m) {
+  var names = m.signs.map(function (sg) {
+    return sg[0];
+  });
+  return m.open.filter(function (r) {
+    return names.indexOf(r.sec) < 0;
+  });
+}
+
+function ceStampedOpenRows(m) {
+  var rows = [];
+  m.signs.forEach(function (sg) {
+    m.open.forEach(function (r) {
+      if (r.sec === sg[0]) rows.push([r.sec, r.item, r.status, r.note, r.by]);
+    });
+    rows.push([
+      sg[0],
+      "مهر بازدید",
+      sg[2] ? "ثبت شد" : "بازدید نشده",
+      "تاریخ: " + (dateOnly(sg[3]) || "—") + "   ساعت: " + (timeHM(sg[3]) || "—"),
+      sg[2] || "—",
+    ]);
+  });
+  unstampedOpen(m).forEach(function (r) {
+    rows.push([r.sec, r.item, r.status, r.note, r.by]);
+  });
+  return rows;
+}
+
 function ceXlsx(m) {
   var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
     NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
@@ -23662,9 +24673,12 @@ function ceXlsx(m) {
     {
       name: "موارد باز",
       headers: ["بخش", "بند / قطعه", "نتیجه", "توضیحات", "بازرس"],
-      rows: m.open.map(function (r) {
-        return [r.sec, r.item, r.status, r.note, r.by];
-      }),
+      rows:
+        stampedOn(m)
+          ? ceStampedOpenRows(m)
+          : m.open.map(function (r) {
+              return [r.sec, r.item, r.status, r.note, r.by];
+            }),
       widths: [16, 44, 22, 52, 22],
       statusCol: 2,
     },
@@ -24156,7 +25170,53 @@ function cePdf(m) {
       return r.map(String);
     }),
   );
-  if (m.open.length) {
+  function stampedSections() {
+    m.signs.forEach(function (sg) {
+      var rows = m.open.filter(function (r) {
+        return r.sec === sg[0];
+      });
+      if (sg[0] !== "تأیید نهایی" && (sg[0] !== "کسری" || rows.length)) heading("بخش " + sg[0] + " (" + faDigits(rows.length) + " مورد باز)");
+      if (rows.length)
+        table(
+          [
+            { t: "ردیف", w: 85 },
+            { t: "بند / قطعه", w: 560 },
+            { t: "نتیجه", w: 255 },
+            { t: "توضیحات", w: 674 },
+          ],
+          rows.map(function (r, i) {
+            return [String(i + 1), r.item, r.status, r.note || "—"];
+          }),
+          2,
+        );
+      table(
+        [
+          { t: "مهر بازدید", w: 300 },
+          { t: "نام چکمن", w: 500 },
+          { t: "تاریخ و ساعت", w: 774 },
+        ],
+        [[sg[0], sg[2] || "بازدید نشده", showDate(sg[3])]],
+      );
+    });
+    var rest = unstampedOpen(m);
+    if (rest.length) {
+      heading("سایر موارد باز (" + faDigits(rest.length) + ")");
+      table(
+        [
+          { t: "ردیف", w: 85 },
+          { t: "بند / قطعه", w: 560 },
+          { t: "نتیجه", w: 255 },
+          { t: "توضیحات", w: 674 },
+        ],
+        rest.map(function (r, i) {
+          return [String(i + 1), r.item, r.status, r.note || "—"];
+        }),
+        2,
+      );
+    }
+  }
+  if (stampedOn(m)) stampedSections();
+  else if (m.open.length) {
     heading("ایراد و کسری باز");
     table(
       [
@@ -24215,19 +25275,21 @@ function cePdf(m) {
     }),
     3,
   );
-  heading("وضعیت تأیید بخش‌ها");
-  table(
-    [
-      { t: "بخش", w: 300 },
-      { t: "وضعیت", w: 310 },
-      { t: "تأییدکننده", w: 350 },
-      { t: "تاریخ و ساعت", w: 614 },
-    ],
-    m.signs.map(function (s) {
-      return [s[0], s[1], s[2], showDate(s[3])];
-    }),
-    1,
-  );
+  if (!stampedOn(m)) {
+    heading("وضعیت تأیید بخش‌ها");
+    table(
+      [
+        { t: "بخش", w: 300 },
+        { t: "وضعیت", w: 310 },
+        { t: "تأییدکننده", w: 350 },
+        { t: "تاریخ و ساعت", w: 614 },
+      ],
+      m.signs.map(function (s) {
+        return [s[0], s[1], s[2], showDate(s[3])];
+      }),
+      1,
+    );
+  }
   if (m.history) {
     heading("سوابق بازگشایی");
     var historyRows = [],
@@ -26693,10 +27755,16 @@ function histPageView(d) {
 
 /* ── تاریخچه‌ی خودرو ── */
 
-function carHistoryBlock(d) {
-  var H = memoFor("hist", d.id, function () {
-      return carHistoryItems(d);
-    }),
+function carHistoryData(d) {
+  return memoFor("hist", d.id, function () {
+    return carHistoryItems(d);
+  });
+}
+
+// برگه‌های ویزارد: نوار سوابق فقط در تأیید نهایی (where === "final")؛ در بقیه‌ی مرحله‌ها فقط نشان کوچک سابقه‌ی باز در هدر
+function carHistoryBlock(d, where) {
+  if (isChs(d.sheet) && where !== "final") return "";
+  var H = carHistoryData(d),
     no = H.open.length,
     nc = H.closed.length;
   var nSh = H.open.filter(function (x) {
@@ -26711,6 +27779,7 @@ function carHistoryBlock(d) {
     : "بدون مورد باز";
   return (
     '<button type="button" class="histbar' +
+    (isChs(d.sheet) ? " indhist" : "") +
     (no ? " hot" : "") +
     '" data-act="histtoggle"><b>سوابق خودرو</b><span>' +
     sum +
