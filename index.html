@@ -8127,6 +8127,8 @@ form[data-form="cpfadd"] .cf-end {
   width: 100%;
   margin-top: 14px;
 }
+.mgugrp { margin: 14px 0 6px; }
+.mgugrp:first-child { margin-top: 4px; }
 
 /* v167.62 — پالت پررنگ‌تر و سلسله‌مراتب فونت (شاسی و موتور؛ یک‌دست برای همه‌ی ایستگاه‌ها) */
 #app[data-ce-design]:not([data-ce-design=""]) {
@@ -12726,6 +12728,453 @@ body:has(.mohr-cmd) .wrap {
 :root[data-theme="dark"] #app[data-ind="1"] .hint.allclear { color:#7ee2a8 !important; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #app[data-ind="1"] .hint.allclear { color:#7ee2a8 !important; } }
 
+/* بازطراحی بخش مدیریت مالک: نوار بازگشت، کاشی‌های مرکز، ردیف‌های جمع‌شده، کلید روشن/خاموش، تک‌ستونه و هم‌تراز */
+
+.mgpage .mgtop {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--mg-navy);
+  box-shadow: 0 6px 16px -10px rgba(10, 20, 40, 0.7);
+}
+.mgpage .mgtop b {
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+.mgpage .mgtop .mgback {
+  flex: none;
+  min-height: 40px;
+  border-color: transparent;
+  background: var(--mg-gold);
+  color: var(--mg-gold-ink);
+  font-weight: 800;
+}
+
+.mgpage .mghero {
+  padding: 16px 18px;
+}
+.mgpage .mgtile {
+  min-width: 0;
+}
+.mgpage .mgtile-st {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mgpage .testbar {
+  padding: 10px 12px;
+}
+
+/* کارت‌ها و فرم‌ها: همه تک‌ستونه، برچسب بالای فیلد */
+.mgpage .mgc {
+  padding: 16px;
+}
+.mgpage .mgch h2 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.mgpage .mgch .hint {
+  line-height: 1.8;
+}
+.mgpage .mgform {
+  gap: 14px;
+}
+.mgpage .mgform .f {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: start;
+}
+.mgpage .mgform .in {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+.mgpage .mgactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.mgpage .mgactions .f {
+  flex: 1 1 100%;
+}
+@media (max-width: 440px) {
+  .mgpage .mgrow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ردیف جمع‌شده‌ی نقش و کاربر */
+.mgpage .mgulist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mgpage .mgroleadd > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  cursor: pointer;
+}
+.mgpage .mgroleadd > summary::-webkit-details-marker {
+  display: none;
+}
+.mgpage .mgroleadd[open] > summary {
+  margin-bottom: 12px;
+}
+.mgpage .mgroleadd {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* کلید روشن/خاموش دسترسی‌ها */
+.mgperms {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.mgperm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.mgperm:last-child {
+  border-bottom: 0;
+}
+.mgperm > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.mgperm b {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.mgperm small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.mgperm input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--line);
+  border: 1px solid var(--muted);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.mgperm input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: inset-inline-start 0.15s;
+}
+.mgperm input[type="checkbox"]:checked {
+  background: var(--mg-gold);
+  border-color: var(--mg-gold);
+}
+.mgperm input[type="checkbox"]:checked::after {
+  inset-inline-start: 23px;
+}
+.mgperm input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--mg-gold);
+  outline-offset: 2px;
+}
+
+/* عرض لپ‌تاپ: محتوای مدیریت کشیده نشود */
+@media (min-width: 900px) {
+  .mgpage {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+}
+
+/* ───── صفحه‌ی کاربران ───── */
+.mgpage .mgstat {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.mgpage .mgbig {
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+  padding-inline-end: 14px;
+  border-inline-end: 1px solid var(--line);
+}
+.mgpage .mgbig b {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.mgpage .mgbig span {
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.mgpage .mgstat .mgchips {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  gap: 6px;
+}
+.mgpage .mgstat .mgpill {
+  padding: 2px 9px;
+  font-size: 12px;
+  background: var(--surface);
+}
+.mgpage .mgtools {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+.mgpage .mgtools .mgsearch {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+}
+.mgpage .mgtools .mgadd {
+  flex: none;
+  width: auto;
+  min-height: 48px;
+  padding: 0 14px;
+  border-color: var(--mg-gold);
+  background: var(--mg-gold);
+  color: var(--mg-gold-ink);
+  font-weight: 800;
+}
+.mgpage .mgtools .mgadd .mgi {
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+.mgpage .mgugrp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 8px;
+}
+.mgpage .mgugrp b {
+  flex: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.mgpage .mgugrp::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.mgpage .mgu {
+  margin-bottom: 8px;
+  border-radius: 14px;
+}
+.mgpage .mgu > summary {
+  min-height: 64px;
+  padding: 10px 14px;
+}
+.mgpage .mgu .mgav {
+  width: 42px;
+  height: 42px;
+  font-size: 17px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.mgpage .mgu .mgav.g-sup {
+  background: var(--mg-gold);
+  color: var(--mg-gold-ink);
+}
+.mgpage .mgu .mgav.g-mgr {
+  background: var(--mg-navy);
+  color: var(--mg-gold);
+}
+.mgpage .mgu-main b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.mgpage .mgu-main small {
+  width: fit-content;
+  font-size: 12.5px;
+  direction: ltr;
+  letter-spacing: 0.04em;
+  text-align: start;
+}
+.mgpage .mgu .mgpill {
+  flex: none;
+  padding: 3px 10px;
+}
+
+/* ───── حالت آزمایشی (نوار باز) ───── */
+.testbar .tblabel {
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.testbar .tbgrid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 0;
+}
+.testbar .tbgrid .btn {
+  min-height: 44px;
+  padding: 4px 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.testbar .tbseg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.testbar .tbseg .btn {
+  flex: 1;
+  min-height: 42px;
+  padding: 4px 6px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13.5px;
+}
+.testbar .tbseg .btn[aria-pressed="true"] {
+  background: var(--mg-gold);
+  border-color: var(--mg-gold);
+  color: var(--mg-gold-ink);
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.25);
+}
+.testbar .tcbox {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.testbar .tchead {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.testbar .tchead b {
+  white-space: normal;
+  font-size: 14.5px;
+}
+.testbar .tcnum {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+.testbar .tcnum span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.testbar .tcnum small {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.testbar .tcnum b {
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  direction: ltr;
+  text-align: start;
+}
+.testbar .tbrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.testbar .tbrow .tblabel {
+  flex: none;
+  width: 52px;
+  margin: 0;
+}
+.testbar .tbrow .tbseg {
+  flex: 1;
+}
+.testbar .tbactions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.testbar .tbactions .btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.testbar .tbactions .wide,
+.testbar .tbactions > .hint {
+  grid-column: 1 / -1;
+}
+.testbar .tbactions [data-act="tcdelask"],
+.testbar .tbactions [data-act="tcdelyes"] {
+  grid-column: 1 / -1;
+  border-color: var(--open);
+  color: var(--open);
+  background: transparent;
+}
+.testbar .tcbox > .hint {
+  margin-top: 12px;
+  line-height: 1.9;
+}
+
 </style>
 </head>
 <body>
@@ -12747,7 +13196,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.157";
+var APP_VER = "v167.161";
 
 var AUTH_FN = "";
 
@@ -16430,7 +16879,7 @@ function testBar() {
   h +=
     '<p class="hint" style="margin-top:8px">کار را به‌جای هر ایستگاه بدون رمز انجام دهید. ثبت‌ها با نام «' +
     esc(S.user.id === "owner" ? "علی بابایی (آزمایشی)" : S.user.name) +
-    '» ذخیره می‌شود.</p><div class="tbgrid">';
+    '» ذخیره می‌شود.</p><div class="tblabel">ایستگاه</div><div class="tbgrid">';
   [
     "chassis",
     "trim",
@@ -16452,7 +16901,7 @@ function testBar() {
       esc(STATION_NAME[k]) +
       "</button>";
   });
-  h += '</div><div class="hint" style="margin-top:10px">بخش چکمن:</div><div class="tbgrid g3">';
+  h += '</div><div class="tblabel">بخش چکمن</div><div class="tbseg">';
   var chs = S.user.station === "chassis",
     curSec = chs ? pickSec(pickOf(S.user)) : S.user.sec || "";
   (chs
@@ -16491,7 +16940,7 @@ function testCarCard() {
   var on = isTestMode(),
     n = testRecordCount();
   var h =
-    '<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><div class="row"><b>خودروی تستی همه‌ی مراحل:</b><button class="btn sm ' +
+    '<div class="tcbox"><div class="row tchead"><b>خودروی تستی همه‌ی مراحل</b><button class="btn sm ' +
     (on ? "ok" : "") +
     '" data-act="tmtoggle" aria-pressed="' +
     on +
@@ -16514,29 +16963,29 @@ function testCarCard() {
   if (!S.tcar) S.tcar = newTestCar();
   var c = S.tcar;
   h +=
-    '<div class="tcnum"><span>سریال <b class="num">' +
+    '<div class="tcnum"><span><small>سریال</small><b class="num">' +
     esc(c.serial) +
-    '</b></span><span>شاسی <b class="num">' +
+    '</b></span><span><small>شاسی</small><b class="num">' +
     esc(c.chassis) +
-    '</b></span><span>اتاق <b class="num">' +
+    '</b></span><span><small>اتاق</small><b class="num">' +
     esc(c.room) +
-    '</b></span><span>موتور <b class="num">' +
+    '</b></span><span><small>موتور</small><b class="num">' +
     esc(c.engine) +
     "</b></span></div>";
   h +=
-    '<div class="row"><span class="hint">سوخت:</span><button class="btn sm" data-act="tcfuel" data-v="dual" aria-pressed="' +
+    '<div class="tbrow"><span class="tblabel">سوخت</span><div class="tbseg"><button class="btn sm" data-act="tcfuel" data-v="dual" aria-pressed="' +
     (c.fuel === "dual") +
     '">دوگانه‌سوز</button><button class="btn sm" data-act="tcfuel" data-v="single" aria-pressed="' +
     (c.fuel === "single") +
-    '">تک‌سوز</button><span class="hint">محصول:</span><button class="btn sm" data-act="tcprod" data-v="padra" aria-pressed="' +
+    '">تک‌سوز</button></div></div><div class="tbrow"><span class="tblabel">محصول</span><div class="tbseg"><button class="btn sm" data-act="tcprod" data-v="padra" aria-pressed="' +
     (c.product === "padra") +
     '">پادرا</button><button class="btn sm" data-act="tcprod" data-v="ex" aria-pressed="' +
     (c.product === "ex") +
-    '">اکستند</button></div>';
+    '">اکستند</button></div></div>';
   h +=
-    '<div class="row" style="margin-top:8px">' +
+    '<div class="tbactions">' +
     (mySheets().length
-      ? '<button class="btn sm primary" data-act="tcopen">باز کردن برگه‌ی این ایستگاه برای خودروی تستی</button>'
+      ? '<button class="btn sm primary wide" data-act="tcopen">باز کردن برگه‌ی این ایستگاه برای خودروی تستی</button>'
       : "") +
     '<button class="btn sm" data-act="tcfill">تأیید خودکار همه‌ی مراحل</button><button class="btn sm" data-act="tccar">پرونده‌ی خودروی تستی</button><button class="btn sm" data-act="tcnew">خودروی تستی جدید</button>' +
     tcDelBtns() +
@@ -16581,7 +17030,7 @@ function shortTab() {
 function tabsBarAll() {
   if (isCustomRole(S.user)) return customTabs();
   var t = tabsBar0();
-  if (!isMgrUser(S.user) && cpfAllowed()) t = t.replace(/<\/div>\s*$/, cpfTab() + "</div>");
+  if (cpfAllowed() && t.indexOf('data-t="cpf"') < 0) t = t.replace(/<\/div>\s*$/, cpfTab() + "</div>");
   if (dashAllowed() && !ownerHome())
     t = t.replace(
       /<\/div>\s*$/,
@@ -17097,6 +17546,10 @@ function clickNavigation(ev, el, a, id, d) {
   if (a === "uadd") return navigation_uadd(ev, el, a, id, d);
   if (a === "uopen") {
     S.uOpen = S.uOpen === id ? "" : id;
+    return true;
+  }
+  if (a === "roleopen") {
+    S.roleOpen = S.roleOpen === id ? "" : id;
     return true;
   }
   if (a === "sheet") {
@@ -41444,45 +41897,17 @@ function mgCur() {
   return S.tab === "admin" ? S.adm || "" : S.tab;
 }
 
-// عنوان کوتاه گزینه‌ها در نوار منو (تا همه در یک ردیف جا شوند)
-var MG_NAV_LABEL = {
+// عنوان هر صفحه در نوار بالای مدیریت
+var MG_TITLES = {
   users: "کاربران",
-  list: "فهرست‌ها",
-  flask: "نمونه‌زنی",
-  sliders: "تنظیمات",
-  shield: "امنیت",
-  database: "داده‌ها",
+  roles: "نقش‌ها",
+  lists: "فهرست‌ها",
+  set: "تنظیمات",
+  sec: "امنیت",
+  data: "داده‌ها و منطقه‌ی خطر",
+  smp: "نمونه‌زنی",
+  archive: "بایگانی",
 };
-
-// دکمه‌ی یک گزینه‌ی نوار منو: نشان + عنوان کوتاه
-function mgNavBtn(target, icon, label, selected) {
-  return (
-    '<button type="button" class="mgnav-btn" data-act="mg" data-t="' +
-    target +
-    '" aria-current="' +
-    (selected ? "page" : "false") +
-    '">' +
-    mgIcon(icon) +
-    "<span>" +
-    label +
-    "</span></button>"
-  );
-}
-
-// نوار منوی ثابت مدیریت: همیشه بالای صفحه و در همان جا؛ فقط گزینه‌ی انتخاب‌شده عوض می‌شود.
-function mgNav(cur) {
-  var items = [mgNavBtn("home", "bolt", "مرکز", !cur)];
-  MG_GROUPS.forEach(function (g) {
-    var on = g[3].some(function (p) {
-      return p[0] === cur;
-    });
-    items.push(mgNavBtn(g[3][0][0], g[0], MG_NAV_LABEL[g[0]], on));
-  });
-  MG_ADV.forEach(function (x) {
-    items.push(mgNavBtn(x[0], x[1], MG_NAV_LABEL[x[1]], x[0] === cur));
-  });
-  return '<nav class="mgnav" aria-label="منوی مدیریت">' + items.join("") + "</nav>";
-}
 
 // زیرتب‌های گروه فعلی (مثلاً کاربران / نقش‌ها)؛ برای گروه تک‌صفحه‌ای خالی است.
 function mgSubTabs(cur) {
@@ -41511,9 +41936,16 @@ function mgSubTabs(cur) {
   );
 }
 
+// نوار باریک بالای هر بخش: بازگشت به مرکز + عنوان؛ در خود مرکز چیزی نمی‌آید
 function mgmtBar() {
   var cur = mgCur();
-  return mgNav(cur) + mgSubTabs(cur);
+  if (!cur) return "";
+  return (
+    '<div class="mgtop"><button type="button" class="mgback" data-act="mg" data-t="home">→ مرکز مدیریت</button><b>' +
+    esc(MG_TITLES[cur] || "") +
+    "</b></div>" +
+    mgSubTabs(cur)
+  );
 }
 
 var MG_TONE = {
@@ -41526,6 +41958,13 @@ var MG_TONE = {
 /* ── صفحه‌ی اصلی مدیریت ── */
 
 // صفحه‌ی اصلی مدیریت با گروه‌ها و کاشی‌ها.
+// وضعیت زنده‌ی هر کاشی مرکز، زیر توضیح کوتاهش
+function mgTileStatus(icon) {
+  if (icon === "users")
+    return faDigits(S.data.users.length) + " کاربر · " + faDigits(activeRoles().length) + " نقش";
+  return "";
+}
+
 function hubView() {
   var h =
     '<div class="mghero"><h1>مرکز مدیریت</h1><p>' +
@@ -41547,7 +41986,9 @@ function hubView() {
         g[1] +
         "</b><small>" +
         g[2] +
-        "</small></button>"
+        "</small>" +
+        (mgTileStatus(g[0]) ? '<span class="mgtile-st">' + mgTileStatus(g[0]) + "</span>" : "") +
+        "</button>"
       );
     }).join("") +
     "</div>";
@@ -41734,6 +42175,21 @@ var SET_PAGES = [
 
 /* ── اجزای نمایش کاربران ── */
 
+// نقش‌های فعال به‌صورت گزینه‌ی «cr:<id>» برای افزودن گروهی سرپرست‌ها
+function bulkRoleOptions() {
+  var roles = activeRoles();
+  if (!roles.length) return "";
+  return (
+    '<optgroup label="نقش (سرپرست و ...)">' +
+    roles
+      .map(function (r) {
+        return '<option value="cr:' + esc(r.id) + '">' + esc(r.name) + "</option>";
+      })
+      .join("") +
+    "</optgroup>"
+  );
+}
+
 function bulkRowHtml(n) {
   var opts = [
       "chassis",
@@ -41756,7 +42212,7 @@ function bulkRowHtml(n) {
           "</option>"
         );
       })
-      .join(""),
+      .join("") + bulkRoleOptions(),
     o = "";
   for (var i = 0; i < n; i++)
     o +=
@@ -41844,7 +42300,9 @@ function userRow(u) {
     esc(u.name + " " + u.id) +
     '"><summary data-act="uopen" data-id="' +
     esc(u.id) +
-    '"><span class="mgav">' +
+    '"><span class="mgav ' +
+    userGroupClass(u) +
+    '">' +
     esc((u.name || "?").trim().charAt(0)) +
     '</span><span class="mgu-main"><b>' +
     esc(u.name) +
@@ -41861,11 +42319,43 @@ function userRow(u) {
   );
 }
 
+// گروه کاربران برای فهرست: سرپرست‌ها (نقش دلخواه)، مدیران و چکمن‌ها
+function userGroupOf(u) {
+  return isCustomRole(u) ? "سرپرست‌ها و نقش‌ها" : isMgrUser(u) ? "مدیران" : "چکمن‌ها و ایستگاه‌ها";
+}
+
+function userGroupClass(u) {
+  return isCustomRole(u) ? "g-sup" : isMgrUser(u) ? "g-mgr" : "";
+}
+
+function usersGrouped(us) {
+  var order = ["سرپرست‌ها و نقش‌ها", "مدیران", "چکمن‌ها و ایستگاه‌ها"],
+    by = {};
+  us.forEach(function (u) {
+    (by[userGroupOf(u)] = by[userGroupOf(u)] || []).push(u);
+  });
+  return order
+    .filter(function (g) {
+      return by[g];
+    })
+    .map(function (g) {
+      return (
+        '<div class="mgugrp"><b class="hint">' +
+        g +
+        " (" +
+        faDigits(by[g].length) +
+        ")</b></div>" +
+        by[g].map(userRow).join("")
+      );
+    })
+    .join("");
+}
+
 function usersList(us) {
   if (!us.length) return "";
   return (
-    '<input class="in mgsearch" id="mguq" placeholder="جست‌وجوی نام یا کد پرسنلی" autocomplete="off"><div id="mgulist">' +
-    us.map(userRow).join("") +
+    '<div id="mgulist">' +
+    usersGrouped(us) +
     "</div>"
   );
 }
@@ -41943,10 +42433,10 @@ function addUserForm() {
 
 function bulkUsersForm() {
   return (
-    '<form data-form="bulkusers" class="mgform"><p class="hint">هر کاربر یک ردیف: کد پرسنلی، نام، ایستگاه و رمز. با «ردیف جدید» ردیف اضافه کنید. کد تکراری، جایگزین کاربر قبلی می‌شود.</p><div id="bulkrows">' +
+    '<form data-form="bulkusers" class="mgform"><p class="hint">هر کاربر یک ردیف: کد پرسنلی، نام، ایستگاه (یا نقش سرپرست) و رمز. با «ردیف جدید» ردیف اضافه کنید. کد تکراری، جایگزین کاربر قبلی می‌شود.</p><div id="bulkrows">' +
     bulkRowHtml(5) +
     '</div><div class="row"><button type="button" class="btn sm" data-act="bulkrow">+ ردیف جدید</button></div>' +
-    '<details><summary class="hint" style="cursor:pointer">یا از اکسل کپی کنید و اینجا بچسبانید</summary><p class="hint" style="margin:8px 0">هر خط: کد پرسنلی، نام، ایستگاه، رمز (با ویرگول یا Tab جدا).</p><textarea class="in" id="bulk" rows="5" dir="rtl" style="unicode-bidi:plaintext;text-align:right" placeholder="1234567, علی رضایی, رول تست, 4821"></textarea></details>' +
+    '<details><summary class="hint" style="cursor:pointer">یا از اکسل کپی کنید و اینجا بچسبانید</summary><p class="hint" style="margin:8px 0">هر خط: کد پرسنلی، نام، ایستگاه یا نام نقش، رمز (با ویرگول یا Tab جدا).</p><textarea class="in" id="bulk" rows="5" dir="rtl" style="unicode-bidi:plaintext;text-align:right" placeholder="1234567, علی رضایی, رول تست, 4821"></textarea></details>' +
     (S.bulkMsg ? '<p class="hint">' + esc(S.bulkMsg) + "</p>" : "") +
     '<button class="btn primary" type="submit">افزودن همه</button></form>'
   );
@@ -41958,14 +42448,15 @@ function usersCard() {
       return a.id < b.id ? -1 : 1;
     }),
     open = S.uAdd || S.formErr || S.bulkMsg;
-  var add =
-    '<button class="btn mgadd" data-act="uadd" aria-expanded="' +
+  var tools =
+    '<div class="mgtools"><input class="in mgsearch" id="mguq" placeholder="جست‌وجو: نام یا کد" autocomplete="off"><button class="btn mgadd" data-act="uadd" aria-expanded="' +
     !!open +
     '">' +
     mgIcon("userplus") +
     "<span>" +
-    (open ? "بستن فرم افزودن" : "افزودن کاربر جدید") +
-    "</span></button>" +
+    (open ? "بستن" : "کاربر جدید") +
+    "</span></button></div>";
+  var add =
     (open
       ? addUserForm() +
         '<details class="mgbulk"' +
@@ -41974,13 +42465,11 @@ function usersCard() {
         bulkUsersForm() +
         "</details>"
       : "");
-  return (
-    mgCard(
-      "users",
-      "کاربران و کد پرسنلی",
-      "هر چکمن با کد پرسنلی و رمز خودش وارد می‌شود. برای تغییر رمز، «رمز تازه» را در جزئیات کاربر بزنید یا همان کد را دوباره با رمز جدید ذخیره کنید.",
-      usersSummary(us) + usersList(us),
-    ) + mgCard("userplus", "افزودن کاربر", "", add)
+  return mgCard(
+    "users",
+    "کاربران و کد پرسنلی",
+    "هر نفر با کد پرسنلی و رمز خودش وارد می‌شود. برای تغییر رمز، «رمز تازه» را در جزئیات کاربر بزنید.",
+    usersSummary(us) + tools + add + usersList(us),
   );
 }
 
@@ -42071,7 +42560,8 @@ function submitBulkUsers() {
     n = String(n || "").trim();
     if (/^[A-Za-z0-9]+$/.test(c) && n && stn && pw && pw.length >= 4 && !seenC[c]) {
       seenC[c] = 1;
-      ok.push({ c: c, n: n, st: stn, pw: pw });
+      var isRole = /^cr:/.test(stn);
+      ok.push({ c: c, n: n, st: isRole ? "planning" : stn, role: isRole ? stn : "", pw: pw });
     } else bad.push(label);
   };
   var byName = {};
@@ -42080,6 +42570,9 @@ function submitBulkUsers() {
       byName[STATION_NAME[k]] = k;
       byName[k] = k;
     }
+  });
+  activeRoles().forEach(function (r) {
+    byName[r.name] = "cr:" + r.id;
   });
   byName["شاسی"] = "chassis";
   byName[STATION_NAME.engine] = "chassis";
@@ -42112,7 +42605,7 @@ function submitBulkUsers() {
   if (srvAdmin()) {
     adminCall("adduser", {
       users: ok.map(function (u) {
-        return { id: u.c, name: u.n, station: u.st, password: u.pw };
+        return { id: u.c, name: u.n, station: u.st, role: u.role, password: u.pw };
       }),
     })
       .then(function () {
@@ -42132,6 +42625,7 @@ function submitBulkUsers() {
         return store.set("users", u.c, {
           name: u.n,
           station: u.st,
+          role: u.role,
           salt: salt,
           hash: hh,
           createdAt: nowIso(),
@@ -43115,6 +43609,11 @@ var ROLE_DEFAULTS = [
     scope: "trim",
     tabs: { dash: true, cpf: true },
   },
+  { id: "sup_gas", name: "سرپرست تست گاز", scope: "gas", tabs: { dash: true, cpf: true } },
+  { id: "sup_mech", name: "سرپرست مکانیکی", scope: "mech", tabs: { dash: true, cpf: true } },
+  { id: "sup_roll", name: "سرپرست رول تست", scope: "roll", tabs: { dash: true, cpf: true } },
+  { id: "sup_road", name: "سرپرست تست جاده", scope: "road", tabs: { dash: true, cpf: true } },
+  { id: "sup_comm", name: "سرپرست تجاری", scope: "comm", tabs: { dash: true, cpf: true } },
   {
     id: "sup_quality",
     name: "سرپرست کیفیت",
@@ -43132,9 +43631,19 @@ function activeRoles() {
   });
 }
 
+// نقش‌های ذخیره‌شده + نقش‌های آماده‌ای که هنوز در فهرست نیستند (نقش هیچ‌وقت حذف نمی‌شود، فقط آرشیو می‌شود)
+var roleDefsMemo = { src: null, out: null };
 function roleDefs() {
   var r = S.lists && S.lists.roles;
-  return Array.isArray(r) ? r : ROLE_DEFAULTS;
+  if (!Array.isArray(r)) return ROLE_DEFAULTS;
+  if (roleDefsMemo.src === r) return roleDefsMemo.out;
+  var missing = ROLE_DEFAULTS.filter(function (d) {
+    return !r.some(function (x) {
+      return x.id === d.id;
+    });
+  });
+  roleDefsMemo = { src: r, out: missing.length ? r.concat(missing) : r };
+  return roleDefsMemo.out;
 }
 
 // شناسه‌ی نقش را از کاربری با نقش ساخته‌شده می‌گیرد
@@ -43197,58 +43706,120 @@ function roleSheetsTxt(u) {
 /* ── فرم‌های نقش ── */
 
 /* ---------- صفحه‌ی مدیریت نقش‌ها ---------- */
-function roleForm(r) {
-  var tabs = rolePermFields()
-    .map(function (p) {
-      return (
-        '<label class="chk"><input type="checkbox" id="rp_' +
-        r.id +
-        "_" +
-        p[0] +
-        '"' +
-        (r.tabs && r.tabs[p[0]] ? " checked" : "") +
-        "> " +
-        p[1] +
-        "</label>"
-      );
-    })
-    .join("");
-  var scope = areaOptions(r.scope),
-    cpfUnit =
-      '<label class="f">واحد در فرم حفاظت از مشتری<select class="in" id="rc_' +
-      r.id +
-      '"><option value="prod">تولید</option><option value="qual"' +
-      (r.cpfUnit === "qual" ? " selected" : "") +
-      ">کیفیت</option></select></label>";
-  var del = r.archived
-    ? '<button type="button" class="btn sm" data-act="rolerestore" data-id="' +
+
+// توضیح کوتاه هر دسترسی زیر عنوانش
+var ROLE_PERM_HINT = {
+  dash: "اتاق فرمان و تحلیل",
+  short: "فهرست کسری‌های باز",
+  smp: "ثبت و دیدن نمونه‌ها",
+  report: "گزارش‌ها و خروجی",
+  car: "پرونده‌ی کامل خودرو",
+  cpf: "دیدن و امضای فرم‌ها",
+};
+
+// ردیف‌های دسترسی با کلید روشن/خاموش؛ شناسه‌ی هر کلید prefix + نام دسترسی است
+function rolePermRows(prefix, tabs) {
+  return (
+    '<div class="mgperms">' +
+    rolePermFields()
+      .map(function (p) {
+        return (
+          '<label class="mgperm"><span><b>' +
+          p[1] +
+          "</b>" +
+          (ROLE_PERM_HINT[p[0]] ? "<small>" + ROLE_PERM_HINT[p[0]] + "</small>" : "") +
+          '</span><input type="checkbox" role="switch" id="' +
+          prefix +
+          p[0] +
+          '"' +
+          (tabs && tabs[p[0]] ? " checked" : "") +
+          "></label>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+
+function roleCpfUnitSelect(id, cur) {
+  return (
+    '<label class="f">واحد در فرم حفاظت از مشتری<select class="in" id="' +
+    id +
+    '"><option value="prod">تولید</option><option value="qual"' +
+    (cur === "qual" ? " selected" : "") +
+    ">کیفیت</option></select></label>"
+  );
+}
+
+function roleArchiveButtons(r) {
+  if (r.archived)
+    return (
+      '<button type="button" class="btn sm" data-act="rolerestore" data-id="' +
       esc(r.id) +
       '">بازگردانی از آرشیو</button>'
-    : S.roleDel === r.id
-      ? '<label class="f">دلیل آرشیو<input class="in" id="ls_letter" maxlength="120"></label><button type="button" class="btn sm danger" data-act="roledelyes" data-id="' +
-        esc(r.id) +
-        '">تأیید آرشیو</button><button type="button" class="btn sm" data-act="roledelno">انصراف</button>'
-      : '<button type="button" class="btn sm danger" data-act="roledelask" data-id="' +
-        esc(r.id) +
-        '">آرشیو نقش</button>';
+    );
+  if (S.roleDel === r.id)
+    return (
+      '<label class="f">دلیل آرشیو<input class="in" id="ls_letter" maxlength="120"></label><button type="button" class="btn sm danger" data-act="roledelyes" data-id="' +
+      esc(r.id) +
+      '">تأیید آرشیو</button><button type="button" class="btn sm" data-act="roledelno">انصراف</button>'
+    );
+  return (
+    '<button type="button" class="btn sm danger" data-act="roledelask" data-id="' +
+    esc(r.id) +
+    '">آرشیو نقش</button>'
+  );
+}
+
+function roleForm(r) {
   return (
     '<form data-form="rolesave" data-id="' +
     esc(r.id) +
-    '" class="mgform" style="border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px"><label class="f">نام نقش<input class="in" id="rn_' +
+    '" class="mgform"><label class="f">نام نقش<input class="in" id="rn_' +
     r.id +
     '" value="' +
     esc(r.name) +
-    '" maxlength="40"></label><label class="f">محدود به حوزه<select class="in" id="rs_' +
+    '" maxlength="40"></label><div class="mgrow"><label class="f">محدود به حوزه<select class="in" id="rs_' +
     r.id +
     '">' +
-    scope +
+    areaOptions(r.scope) +
     "</select></label>" +
-    cpfUnit +
-    '<div class="row">' +
-    tabs +
-    '</div><div class="row"><button class="btn primary" type="submit">ذخیره</button>' +
-    del +
+    roleCpfUnitSelect("rc_" + r.id, r.cpfUnit) +
+    "</div>" +
+    rolePermRows("rp_" + r.id + "_", r.tabs) +
+    '<div class="mgactions"><button class="btn primary" type="submit">ذخیره</button>' +
+    roleArchiveButtons(r) +
     "</div></form>"
+  );
+}
+
+// ردیف جمع‌شده‌ی یک نقش: نام، حوزه، تعداد دسترسی و تعداد کاربران؛ با لمس فرمش باز می‌شود
+function roleRow(r) {
+  var perms = rolePermFields().filter(function (p) {
+      return r.tabs && r.tabs[p[0]];
+    }).length,
+    users = (S.data.users || []).filter(function (u) {
+      return customRoleId(u) === r.id;
+    }).length,
+    area = AREAS[r.scope] ? AREAS[r.scope].label : "";
+  return (
+    '<details class="mgu mgrole"' +
+    (S.roleOpen === r.id ? " open" : "") +
+    '><summary data-act="roleopen" data-id="' +
+    esc(r.id) +
+    '"><span class="mgav">' +
+    esc((r.name || "?").trim().charAt(0)) +
+    '</span><span class="mgu-main"><b>' +
+    esc(r.name) +
+    "</b><small>" +
+    esc(area) +
+    " · " +
+    faDigits(perms) +
+    ' دسترسی</small></span><span class="mgpill">' +
+    (r.archived ? "آرشیو" : faDigits(users) + " نفر") +
+    '</span></summary><div class="mgu-body">' +
+    roleForm(r) +
+    "</div></details>"
   );
 }
 
@@ -43274,19 +43845,28 @@ function restoreBtns() {
     : '<button type="button" class="btn sm" data-act="rolerestoreask">برگرداندن نقش‌های آماده</button>';
 }
 
+// فرم افزودن نقش تازه (جمع‌شده زیر یک دکمه)
+function roleAddBox() {
+  return (
+    '<details class="mgbulk mgroleadd"><summary class="btn mgadd">＋ نقش تازه</summary><form data-form="roleadd" class="mgform"><label class="f">نام نقش (مثلاً مدیر نقاشی)<input class="in" id="rnew" autocomplete="off" maxlength="40"></label><div class="mgrow"><label class="f">حوزه<select class="in" id="rnew_sc">' +
+    areaOptions("all") +
+    "</select></label>" +
+    roleCpfUnitSelect("rnew_cu", "prod") +
+    "</div>" +
+    rolePermRows("rnp_", { dash: true, cpf: true }) +
+    '<button class="btn primary" type="submit">افزودن نقش</button></form></details>'
+  );
+}
+
 // نقش‌های ساخته‌شده و دسترسی هر نقش.
 function rolesCards() {
-  var add =
-    '<form data-form="roleadd" class="mgform"><label class="f">نقش تازه (مثلاً مدیر نقاشی)<input class="in" id="rnew" autocomplete="off" maxlength="40"></label><label class="f">حوزه<select class="in" id="rnew_sc">' +
-    areaOptions("all") +
-    '</select></label><button class="btn" type="submit">افزودن نقش</button></form><div class="row" style="margin-top:12px">' +
-    restoreBtns() +
-    "</div>";
-  return mgCard(
-    "shield",
-    "نقش‌ها و دسترسی‌ها",
-    "برای هر نقش مشخص کنید کدام تب‌ها را ببیند و به کدام حوزه محدود باشد. حساب این نقش‌ها بازدید ثبت نمی‌کند و فقط تب‌های انتخاب‌شده را دارد. دسترسی فعلاً فقط در ظاهر برنامه اعمال می‌شود.",
-    roleDefs().map(roleForm).join("") + add,
+  return (
+    mgCard(
+      "shield",
+      "نقش‌ها و دسترسی‌ها",
+      "هر نقش فقط تب‌های روشن‌شده و حوزه‌ی خودش را می‌بیند. دسترسی فعلاً فقط در ظاهر برنامه اعمال می‌شود.",
+      roleAddBox() + '<div class="mgulist">' + roleDefs().map(roleRow).join("") + "</div>",
+    ) + '<div class="row" style="margin-top:12px">' + restoreBtns() + "</div>"
   );
 }
 
@@ -43338,6 +43918,15 @@ function roleSaveForm(id) {
   );
 }
 
+function newRoleTabs() {
+  var tabs = {};
+  rolePermFields().forEach(function (p) {
+    var e = document.getElementById("rnp_" + p[0]);
+    if (e && e.checked) tabs[p[0]] = true;
+  });
+  return tabs;
+}
+
 function roleAddForm() {
   var name = fieldValue("rnew");
   if (!name) {
@@ -43350,7 +43939,8 @@ function roleAddForm() {
         id: "r" + Date.now().toString(36),
         name: name,
         scope: fieldValue("rnew_sc") || "all",
-        tabs: { dash: true, cpf: true },
+        cpfUnit: fieldValue("rnew_cu") === "qual" ? "qual" : "prod",
+        tabs: newRoleTabs(),
       },
     ]),
     "افزودن نقش " + name,
