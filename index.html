@@ -13632,7 +13632,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.167";
+var APP_VER = "v167.171";
 
 var AUTH_FN = "";
 
@@ -20883,33 +20883,34 @@ function doneHeader(v, fu, nb, d) {
     '</div><div class="dm">' +
     (isChs(v.sheet) && d ? doneChips(fu, d) : esc(fu)) +
     "</div>" +
-    (v.wait ? '<div class="dm">منتظر تأیید ' + esc(v.wait) + "</div>" : "") +
     '</div><div class="dscroll">'
   );
 }
 
+// ردیف‌های شناسایی یکسان برای همه‌ی برگه‌ها؛ شماره‌ی خودِ برگه در سربرگ است و نیازی به تکرار ندارد
+function doneIdentRows(d, mm, dt) {
+  return [
+    ["شماره شاسی", d.sheet !== "chassis" && mm.chassisNo, true],
+    ["شماره موتور", d.sheet !== "engine" && mm.engine, true],
+    ["شماره اتاق", d.sheet !== "trim" && mm.room, true],
+    ["محصول", productShort(d), false],
+    ["تاریخ ثبت", dt, false],
+  ]
+    .filter(function (r) {
+      return r[1];
+    })
+    .map(function (r) {
+      return '<div class="drow"><span>' + r[0] + "</span><b" + (r[2] ? ' class="num"' : "") + ">" + esc(r[1]) + "</b></div>";
+    })
+    .join("");
+}
+
 function doneIdentCard(d) {
-  if (d.sheet === "trim") return "";
-  var mm = mergedFor(d.sheet, d.key, d),
-    dt = "";
+  var dt = "";
   try {
     dt = d.createdAt ? fmtD.format(new Date(d.createdAt)) : "";
   } catch (e) {}
-  return (
-    '<div class="dcard">' +
-    (d.sheet === "chassis"
-      ? '<div class="drow"><span>شماره موتور</span><b class="num">' +
-        esc(mm.engine || "—") +
-        "</b></div>"
-      : "") +
-    '<div class="drow"><span>محصول</span><b>' +
-    esc(productShort(d)) +
-    "</b></div>" +
-    (d.sheet === "trim"
-      ? ""
-      : '<div class="drow"><span>تاریخ ثبت</span><b>' + esc(dt) + "</b></div>") +
-    "</div>"
-  );
+  return '<div class="dcard">' + doneIdentRows(d, mergedFor(d.sheet, d.key, d), dt) + "</div>";
 }
 
 // کارت تاشو: ردیف بزرگ (عنوان + وضعیت)؛ با لمس، نام/تاریخ/ساعت و فهرست باز می‌شود
@@ -20974,7 +20975,10 @@ function doneStatStrip(d) {
     ok = items.filter(function (t) {
       return t && t.r === "ok";
     }).length,
-    sh = openShortSample(d).shl.length;
+    sh = openShortSample(d).shl.length,
+    en = engineDoneBlock(d);
+  ng += en.ng;
+  sh += en.sh;
   function tile(cls, n, label) {
     return '<div class="' + cls + '"><b>' + faDigits(n) + "</b><span>" + label + "</span></div>";
   }
@@ -21014,22 +21018,26 @@ function doneDefectList(d, df) {
 function doneSectionCard(d, sc) {
   var sg = d.signs && d.signs[sc.id],
     df = secDefects(d, sc),
-    eng = sc.id === "ewt2" ? engineDoneBlock(d) : { html: "", ng: 0, sh: 0 },
     nOpen =
-      eng.ng +
       df.filter(function (e) {
         return !e.it.closedAt;
       }).length,
     list = df.length ? doneDefectList(d, df) : "";
   return doneFold(
     "sec:" + sc.id,
-    nOpen ? "dng" : eng.sh ? "dsh" : "",
+    nOpen ? "dng" : "",
     "بخش " + esc(sc.name),
-    doneSectionStatus(nOpen, eng.sh),
+    doneSectionStatus(nOpen, 0),
     (isChs(d.sheet) ? doneSectionHead(d, sg) : sg ? dsub(d, sg.by, sg.at) : "") +
-      list +
-      eng.html,
+      list,
   );
+}
+
+// موتور (پیش‌مونتاژ) کارت جدا و هم‌شکل بخش‌ها
+function doneEngineCard(d) {
+  var eng = engineDoneBlock(d);
+  if (!eng.html) return "";
+  return doneFold("eng", eng.ng ? "dng" : "dsh", "موتور (پیش‌مونتاژ)", doneSectionStatus(eng.ng, eng.sh), eng.html);
 }
 
 function doneSectionCards(d) {
@@ -21135,6 +21143,7 @@ function doneCards(d) {
     doneIdentCard(d) +
     doneCpfCard(d) +
     doneSectionCards(d) +
+    doneEngineCard(d) +
     doneAcCard(d) +
     doneShortSampleCards(d) +
     (d.final
@@ -24921,16 +24930,20 @@ function engineOpenItems(d) {
     });
 }
 
-function engineOpenRow(x) {
-  var t = x.it,
-    label = t.custom
-      ? t.note || ""
-      : labelOf(x.doc.sheet, x.id, x.doc) + (t.note ? " — " + t.note : ""),
-    txt = t.r === "shortage" ? "⚠ " + (t.part || t.note || "") : label;
-  return "<li>" + esc(txt) + whoWhen(t.by, t.at) + "</li>";
+function engineOpenLabel(x) {
+  var t = x.it;
+  if (t.r === "shortage") return t.part || t.note || "";
+  return t.custom ? t.note || "" : labelOf(x.doc.sheet, x.id, x.doc);
 }
 
-// بلوک «پیش‌مونتاژ موتور» برای بخش EWT2 در صفحه‌ی «تأیید نهایی شد»: ایراد و کسری باز موتور
+// ردیف ایراد/کسری موتور هم‌شکل ردیف‌های بخش‌های دیگر (عنوان پررنگ، توضیح زیرش)
+function engineOpenRow(x) {
+  var t = x.it,
+    note = t.r !== "shortage" && !t.custom ? t.note : "";
+  return "<li><b>" + (t.r === "shortage" ? "⚠ " : "") + esc(engineOpenLabel(x)) + "</b>" + (note ? "<span>" + esc(note) + "</span>" : "") + "</li>";
+}
+
+// کارت جدای «موتور (پیش‌مونتاژ)» در صفحه‌ی تأیید: ایراد و کسری باز موتورِ این خودرو
 function engineDoneBlock(d) {
   var list = engineOpenItems(d),
     ng = list.filter(function (x) {
@@ -24938,10 +24951,7 @@ function engineDoneBlock(d) {
     }).length;
   if (!list.length) return { html: "", ng: 0, sh: 0 };
   return {
-    html:
-      '<div class="dpre"><p><b>پیش‌مونتاژ موتور</b></p><ul>' +
-      list.map(engineOpenRow).join("") +
-      "</ul></div>",
+    html: '<ol class="ngrows">' + list.map(engineOpenRow).join("") + "</ol>",
     ng: ng,
     sh: list.length - ng,
   };
@@ -42757,11 +42767,7 @@ function userRow(u) {
     esc(u.name + " " + u.id) +
     '"><summary data-act="uopen" data-id="' +
     esc(u.id) +
-    '"><span class="mgav ' +
-    userGroupClass(u) +
-    '">' +
-    esc((u.name || "?").trim().charAt(0)) +
-    '</span><span class="mgu-main"><b>' +
+    '"><span class="mgu-main"><b>' +
     esc(u.name) +
     '</b><small class="num">' +
     esc(u.id) +
@@ -44324,9 +44330,7 @@ function roleRow(r) {
     (S.roleOpen === r.id ? " open" : "") +
     '><summary data-act="roleopen" data-id="' +
     esc(r.id) +
-    '"><span class="mgav">' +
-    esc((r.name || "?").trim().charAt(0)) +
-    '</span><span class="mgu-main"><b>' +
+    '"><span class="mgu-main"><b>' +
     esc(r.name) +
     "</b><small>" +
     esc(area) +
