@@ -13611,6 +13611,464 @@ body:has(.mohr-cmd) .wrap {
   flex: 1 1 100%;
 }
 
+/* v168: تنظیمات مرکزی */
+.mgperm small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.sysh {
+  align-items: center;
+}
+.sysh .btn {
+  flex: 0 0 auto;
+}
+.sysh small {
+  display: block;
+  color: var(--muted);
+}
+
+/* ===== v169: ناوبری و زیرتب‌های داشبورد مدیریت — گزینه‌ی فعال همیشه روشن و پررنگ ===== */
+.mohr-cmd .cmd-modes {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+}
+.mohr-cmd .cmd-mode {
+  position: relative;
+  min-height: 60px;
+  border: 1px solid var(--mc-line);
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s,
+    transform 0.08s;
+}
+.mohr-cmd .cmd-mode:hover {
+  border-color: #d9b45f;
+  color: var(--mc-text, inherit);
+}
+.mohr-cmd .cmd-mode:active {
+  transform: scale(0.97);
+}
+.mohr-cmd .cmd-mode:focus-visible,
+.mohr-cmd .subtab:focus-visible {
+  outline: 3px solid #e1b66d;
+  outline-offset: 2px;
+}
+.mohr-cmd .cmd-mode[aria-pressed="true"] {
+  background: linear-gradient(135deg, #0f2f50, #164a78);
+  border-color: #d9b45f;
+  color: #fff !important;
+  box-shadow: inset 0 -4px 0 #e1b66d;
+}
+.mohr-cmd .cmd-mode[aria-pressed="true"] > span {
+  color: #e1b66d;
+  opacity: 1;
+}
+.mohr-cmd .cmd-mode[aria-pressed="true"] > b,
+.mohr-cmd .cmd-mode[aria-pressed="true"] > small {
+  color: #fff !important;
+}
+.mohr-cmd .cmd-mode[data-v="legacy"][aria-pressed="false"] > span {
+  color: var(--mg-steel);
+}
+@media (max-width: 560px) {
+  .mohr-cmd .cmd-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mohr-cmd .cmd-mode {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    min-height: 56px;
+  }
+  .mohr-cmd .cmd-mode > span {
+    font-size: 11px;
+  }
+  .mohr-cmd .cmd-mode > b {
+    font-size: 11px;
+  }
+}
+.mohr-cmd .subtabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+}
+.mohr-cmd .subtab {
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s,
+    transform 0.08s;
+}
+.mohr-cmd .subtab:active {
+  transform: scale(0.97);
+}
+.mohr-cmd .subtab[aria-selected="true"] {
+  background: linear-gradient(135deg, #0f2f50, #164a78);
+  border-color: #d9b45f;
+  color: #fff;
+  box-shadow: inset 0 -3px 0 #e1b66d;
+}
+.mohr-cmd .subtab[aria-selected="true"] .cnt {
+  background: #e1b66d;
+  color: #2a1d05;
+}
+
+/* ===== v170: چیدمان دسکتاپ مدیریت — عریض و چندستونه (گوشی دست‌نخورده) ===== */
+@media (min-width: 900px) {
+  body:has(.mgpage) .wrap {
+    max-width: 1240px;
+  }
+  .mgpage {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+  .mgpage .mghub {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .mgpage .mghub > .mghero,
+  .mgpage .mghub > .mgmore {
+    grid-column: 1 / -1;
+  }
+  .mgpage .mgrows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .mgpage .mgrows > .mgrow2 {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .mgpage .mgulist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mgpage .mgulist > .mgugrp {
+    grid-column: 1 / -1;
+  }
+  .mgtags {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mgopts,
+  .lspanel .lsgrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mgopts .pick:last-child:nth-child(odd),
+  .lspanel .lsgrid .pick:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .mgpage .mgform {
+    max-width: 640px;
+  }
+  .mgpage .mgperms {
+    max-width: 760px;
+  }
+}
+@media (min-width: 1200px) {
+  .mgtags {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ── v167.175 — داشبورد: گزینه‌های مستطیلی، کرکره‌ها، جداسازی ایراد/کسری ── */
+.mohr-cmd .cmd-presets,
+.mohr-cmd .cmd-ainav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.mohr-cmd .cmd-ainav {
+  display: none;
+}
+button.cmd-chip,
+.mohr-cmd button.cmd-chip {
+  border-radius: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  border: 1.5px solid var(--mc-line);
+  background: var(--mc-subtle);
+  color: var(--mc-ink);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.mohr-cmd button.cmd-chip:hover {
+  border-color: #b8923c;
+}
+.mohr-cmd button.cmd-chip:active,
+.mohr-cmd button.cmd-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, #0f2f50, #164a78);
+  color: #fff;
+  border-color: #d9b45f;
+  box-shadow: inset 0 -4px 0 #e1b66d;
+}
+.mohr-cmd span.cmd-chip {
+  border-radius: 6px;
+}
+@media (min-width: 1000px) {
+  .mohr-cmd .cmd-ainav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mohr-cmd .cmd-presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* مدال ایستگاه: مربع گرد به‌جای دایره */
+.mohr-cmd .cmd-sicon {
+  border-radius: 12px;
+}
+/* گروه‌های ایراد / کسری */
+.mohr-cmd .cmd-kg {
+  margin: 0 0 12px;
+  padding: 10px 10px 12px;
+  border: 1px solid var(--mc-line);
+  border-inline-start: 5px solid var(--mc-muted, #6b7785);
+  border-radius: 10px;
+  background: var(--mc-surface, transparent);
+}
+.mohr-cmd .cmd-kg-ng {
+  border-inline-start-color: #c9302c;
+}
+.mohr-cmd .cmd-kg-sh {
+  border-inline-start-color: #d9690a;
+}
+.mohr-cmd .cmd-kgt {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--mc-ink);
+}
+.mohr-cmd .cmd-kg .cmd-dkpis {
+  margin: 0;
+}
+.mohr-cmd .cmd-grp th {
+  text-align: start;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--mc-subtle);
+  color: var(--mc-ink);
+  border-inline-start: 4px solid var(--mc-muted, #6b7785);
+}
+.mohr-cmd .cmd-grp-ng th {
+  border-inline-start-color: #c9302c;
+}
+.mohr-cmd .cmd-grp-sh th {
+  border-inline-start-color: #d9690a;
+}
+/* کرکره */
+.mohr-cmd .cmd-acc {
+  margin: 0 0 10px;
+  border: 1.5px solid var(--mc-line);
+  border-radius: 10px;
+  background: var(--mc-surface, transparent);
+  overflow: hidden;
+}
+.mohr-cmd .cmd-acc > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--mc-ink);
+  background: var(--mc-subtle);
+}
+.mohr-cmd .cmd-acc > summary::-webkit-details-marker {
+  display: none;
+}
+.mohr-cmd .cmd-acc > summary > span {
+  flex: 1;
+  min-width: 0;
+}
+.mohr-cmd .cmd-acc > summary::after {
+  content: "▾";
+  transition: transform 0.15s;
+}
+.mohr-cmd .cmd-acc[open] > summary {
+  background: linear-gradient(135deg, #0f2f50, #164a78);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 #e1b66d;
+}
+.mohr-cmd .cmd-acc[open] > summary::after {
+  transform: rotate(180deg);
+}
+.mohr-cmd .cmd-acc-n {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 12px;
+  background: #e1b66d;
+  color: #2a1d05;
+}
+.mohr-cmd .cmd-acc-b {
+  padding: 12px;
+}
+.mohr-cmd .cmd-acc-b > h3:first-child {
+  margin-top: 0;
+}
+
+/* ── v167.176 — مرجع‌های فارسی و بازگشت به گزینهٔ قبلی ── */
+.mohr-cmd .cmd-source-list {
+  display: grid;
+  gap: 6px;
+  max-height: 320px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  direction: rtl;
+}
+.mohr-cmd .cmd-source-list .cmd-src {
+  display: block;
+  padding: 7px 10px;
+  border: 1px solid var(--mc-line);
+  border-inline-start: 4px solid var(--mg-steel, #3b5b8c);
+  border-radius: 8px;
+  background: var(--mc-subtle);
+  color: var(--mc-ink);
+  overflow-wrap: anywhere;
+}
+.mohr-cmd .cmd-last {
+  outline: 2.5px solid #e1b66d;
+  outline-offset: 2px;
+  border-radius: 10px;
+  background: var(--mc-subtle);
+}
+
+/* ── v167.177 — پرونده‌های باز بر اساس مدت ── */
+.mohr-cmd .cmd-agetabs,
+.mohr-cmd .cmd-agest {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.mohr-cmd .cmd-agest {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mohr-cmd .cmd-agest .cmd-chip {
+  min-height: 40px;
+  font-size: 12px;
+}
+.mohr-cmd .cmd-agecar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  margin: 0 0 8px;
+  border: 1px solid var(--mc-line);
+  border-inline-start: 4px solid var(--mg-steel, #3b5b8c);
+  border-radius: 8px;
+  background: var(--mc-subtle);
+}
+.mohr-cmd .cmd-agecar > div {
+  min-width: 0;
+}
+.mohr-cmd .cmd-agecar p {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+@media (min-width: 900px) {
+  .mohr-cmd .cmd-agest {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* ── v167.178 — گزینه‌های فضای داشبورد: فقط فارسی، بدون شماره ── */
+.mohr-cmd .cmd-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.mohr-cmd .cmd-mode > b {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.mohr-cmd .cmd-mode > small {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.85;
+}
+@media (max-width: 560px) {
+  .mohr-cmd .cmd-mode {
+    flex-direction: column;
+  }
+}
+
+/* ── v167.178 — چیدمان عریض (دسکتاپ و حالت دسکتاپ مرورگر گوشی) ── */
+.mohr-cmd .cmd-age {
+  grid-column: 1 / -1;
+}
+@media (min-width: 900px) {
+  .mohr-cmd .cmd-executive {
+    align-items: stretch;
+  }
+  /* بازه‌های سنی کنار هم، بدون جای خالی */
+  .mohr-cmd .cmd-age {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 14px;
+    align-items: start;
+  }
+  .mohr-cmd .cmd-age > .cmd-title,
+  .mohr-cmd .cmd-age > .cmd-agetabs,
+  .mohr-cmd .cmd-age > .cmd-agest,
+  .mohr-cmd .cmd-age > .cmd-note {
+    grid-column: 1 / -1;
+  }
+  .mohr-cmd .cmd-age > .cmd-acc {
+    margin: 0;
+  }
+}
+
+/* ردیف آخر ایستگاه‌ها همیشه پر می‌شود (بدون خانهٔ خالی) */
+.mohr-cmd .cmd-rail > .cmd-stage:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@media (min-width: 560px) {
+  .mohr-cmd .cmd-rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .mohr-cmd .cmd-rail > .cmd-stage {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -13632,7 +14090,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.171";
+var APP_VER = "v167.178";
 
 var AUTH_FN = "";
 
@@ -14824,6 +15282,7 @@ function feedUsers(rows0) {
     rows.filter(function (r) {
       return r.id === "__lists";
     })[0] || null;
+  if (typeof applySysNames === "function") applySysNames();
   S.hid =
     (
       rows.filter(function (r) {
@@ -15974,7 +16433,8 @@ function viewRestore(v) {
 /* ── دکمه‌ی برگشت گوشی ── */
 
 function navOK() {
-  return !!S.user && SESS_ST.indexOf(S.user.station) >= 0;
+  // مدیر هم دکمه‌ی برگشت گوشی را دارد (داشبورد و صفحه‌های مدیریت)
+  return !!S.user && (SESS_ST.indexOf(S.user.station) >= 0 || dashAllowed());
 }
 
 // دکمه‌ی برگشت گوشی را فعال می‌کند.
@@ -16012,6 +16472,10 @@ function navBack() {
     var tx = document.getElementById("sx");
     if (tx && tx.value.trim() && !window.confirm("این مورد هنوز ثبت نشده است. رها شود؟"))
       return true;
+    c.click();
+    return true;
+  }
+  if ((c = document.querySelector('.mohr-cmd [data-act="cmdback"]'))) {
     c.click();
     return true;
   }
@@ -17411,9 +17875,9 @@ function testCarCard() {
   h +=
     '<div class="tbrow"><span class="tblabel">سوخت</span><div class="tbseg"><button class="btn sm" data-act="tcfuel" data-v="dual" aria-pressed="' +
     (c.fuel === "dual") +
-    '">دوگانه‌سوز</button><button class="btn sm" data-act="tcfuel" data-v="single" aria-pressed="' +
+    '">' + esc(fuelName("dual")) + '</button><button class="btn sm" data-act="tcfuel" data-v="single" aria-pressed="' +
     (c.fuel === "single") +
-    '">تک‌سوز</button></div></div><div class="tbrow"><span class="tblabel">محصول</span><div class="tbseg"><button class="btn sm" data-act="tcprod" data-v="padra" aria-pressed="' +
+    '">' + esc(fuelName("single")) + '</button></div></div><div class="tbrow"><span class="tblabel">محصول</span><div class="tbseg"><button class="btn sm" data-act="tcprod" data-v="padra" aria-pressed="' +
     (c.product === "padra") +
     '">پادرا</button><button class="btn sm" data-act="tcprod" data-v="ex" aria-pressed="' +
     (c.product === "ex") +
@@ -20857,7 +21321,7 @@ function sxPage(d) {
 // صفحه‌ی سبز پایان بازدید.
 function doneFuelLabel(v, d) {
   if ((v.sheet === "trim" || v.sheet === "engine") && !(d && fuelRaw(d))) return "";
-  return v.fuel === "single" ? "تک‌سوز" : v.fuel === "dual" ? "دوگانه‌سوز" : "";
+  return fuelName(v.fuel);
 }
 
 function doneChips(fu, d) {
@@ -25138,11 +25602,11 @@ function fuelPicker(id, cur, label) {
     id +
     '" data-v="single" aria-pressed="' +
     (cur === "single") +
-    '">تک‌سوز</button><button type="button" class="fbtn dual" data-act="fuelpick" data-f="' +
+    '">' + esc(fuelName("single")) + '</button><button type="button" class="fbtn dual" data-act="fuelpick" data-f="' +
     id +
     '" data-v="dual" aria-pressed="' +
     (cur === "dual") +
-    '">دوگانه‌سوز</button></div><input type="hidden" id="' +
+    '">' + esc(fuelName("dual")) + '</button></div><input type="hidden" id="' +
     id +
     '" value="' +
     esc(cur || "") +
@@ -25151,7 +25615,7 @@ function fuelPicker(id, cur, label) {
 }
 
 function fuelTxt(v) {
-  return v === "single" ? "تک‌سوز" : v === "dual" ? "دوگانه‌سوز" : "ثبت نشده";
+  return fuelName(v) || "ثبت نشده";
 }
 
 /* انتخابگر در صفحه‌ی جست‌وجو است (وقتی خودرویی باز است نوار بالا دیده نمی‌شود)؛ برای خودروهای بعدی و خودروهای در جریان اعمال می‌شود */
@@ -29804,7 +30268,7 @@ function smpCanWrite() {
 }
 
 function smpCanView() {
-  return isQual() || isCom() || rolePerm("smp");
+  return sysOn("smp") && (isQual() || isCom() || rolePerm("smp"));
 }
 
 function smpWizOn() {
@@ -31959,10 +32423,11 @@ function canCpfCreate() {
 
 function cpfAllowed() {
   var u = S.user;
-  return !!u && (u.id === "owner" || u.station === "quality" || isMgrUser(u) || canCpfCreate());
+  return sysOn("cpf") && !!u && (u.id === "owner" || u.station === "quality" || isMgrUser(u) || canCpfCreate());
 }
 
 function cpfTab() {
+  if (!sysOn("cpf")) return "";
   var n = cpfWaiting().length;
   return (
     '<button class="tab" role="tab" data-act="tab" data-t="cpf" aria-selected="' +
@@ -32805,6 +33270,7 @@ var DASH_DEF = {
   status: "",
   q: "",
   sort: "old",
+  ft: "",
   more: DASH_PAGE,
   car: "",
 };
@@ -32988,6 +33454,10 @@ function countCars(recs) {
   return Object.keys(s).length;
 }
 
+function dashIsNg(x) {
+  return x.it.r === "ng";
+}
+
 function dashStations(recs, defs) {
   var out = {};
   STAGES.forEach(function (k) {
@@ -33079,7 +33549,8 @@ function dashCompute(F, now) {
     defsIn = D.defs.filter(inP);
   var recs = recsIn.filter(f.shiftOk),
     defsShift = defsIn.filter(f.shiftOk),
-    defs = defsShift.filter(f.statusOk);
+    // ایراد، کسری و قطعه‌ی نمونه جدا هستند؛ آمار ایستگاه، پارتو و روند فقط ایراد (ng) را می‌شمارد
+    defs = defsShift.filter(f.statusOk).filter(dashIsNg);
   var st = dashStations(recs, defs),
     keys = F.station ? [F.station] : userSheets() || STAGES;
   return {
@@ -33104,11 +33575,11 @@ function dashCompute(F, now) {
     daily: dashDaily(
       D.defs,
       function (x) {
-        return f.base(x) && f.shiftOk(x) && f.statusOk(x);
+        return f.base(x) && f.shiftOk(x) && f.statusOk(x) && dashIsNg(x);
       },
       now,
     ),
-    shifts: cfg ? dashShifts(recsIn, defsIn.filter(f.statusOk), cfg) : null,
+    shifts: cfg ? dashShifts(recsIn, defsIn.filter(f.statusOk).filter(dashIsNg), cfg) : null,
   };
 }
 
@@ -33175,7 +33646,7 @@ function dashNote() {
     err +
     '<details class="dnote"><summary class="hint">توضیح اعداد و محدودیت‌ها</summary><p class="hint">این صفحه فقط برای مشاهده است. اعداد از داده‌ی بارگذاری‌شده‌ی همین دستگاه (' +
     faDigits(winDays()) +
-    " روز اخیر) محاسبه می‌شود و ساعت هر ثبت، ساعت دستگاه ثبت‌کننده است (تقریبی). «ایراد» در این صفحه شامل ایراد، کسری و قطعه نمونه است. شمار خودرو بر اساس شماره‌ی ثبت‌شده در هر برگه است.</p>" +
+    " روز اخیر) محاسبه می‌شود و ساعت هر ثبت، ساعت دستگاه ثبت‌کننده است (تقریبی). آمار ایستگاه‌ها و ایرادهای پرتکرار فقط «ایراد» را می‌شمارد؛ کسری و قطعه‌ی نمونه جدا هستند و در فهرست پیگیری با نوعشان دیده می‌شوند. شمار خودرو بر اساس شماره‌ی ثبت‌شده در هر برگه است.</p>" +
     winNoteBody() +
     "</details>"
   );
@@ -33319,8 +33790,33 @@ function dashFollowRow(x, now) {
   );
 }
 
+// «همه / ایرادها / کسری‌ها / نمونه» با شمار هر نوع؛ نوعی که مورد باز ندارد نمایش داده نمی‌شود
+function dashFollowKinds(R) {
+  var n = { ng: 0, shortage: 0, sample: 0 };
+  R.openList.forEach(function (x) {
+    n[x.it.r]++;
+  });
+  return [["", "همه (" + faDigits(R.openList.length) + ")"]].concat(
+    [
+      ["ng", "ایرادها"],
+      ["shortage", "کسری‌ها"],
+      ["sample", "قطعه‌ی نمونه"],
+    ]
+      .filter(function (k) {
+        return n[k[0]] > 0;
+      })
+      .map(function (k) {
+        return [k[0], k[1] + " (" + faDigits(n[k[0]]) + ")"];
+      }),
+  );
+}
+
 function dashFollowRows(R, F) {
-  var rows = R.openList,
+  var rows = F.ft
+      ? R.openList.filter(function (x) {
+          return x.it.r === F.ft;
+        })
+      : R.openList,
     q = digits(F.q);
   if (q)
     rows = rows.filter(function (x) {
@@ -33339,6 +33835,7 @@ function dashFollowCard(F, R, now) {
     '<form data-form="dashq" class="row"><label class="f grow">جست‌وجوی شماره خودرو<input class="in num ltr" id="dq" inputmode="numeric" autocomplete="off" value="' +
     esc(F.q) +
     '"></label><button class="btn" type="submit">جست‌وجو</button></form>' +
+    dashChips("ft", dashFollowKinds(R), F.ft) +
     dashChips(
       "sort",
       [
@@ -33817,7 +34314,7 @@ function dashFilterRows(F, R, now) {
     ["محصول", F.prod ? PRODN[F.prod] : "همه"],
     ["وضعیت ایراد (تحلیل‌ها)", status],
     ["خودروهای ثبت‌شده", String(R.cars)],
-    ["ایرادهای باز", String(R.openList.length)],
+    ["موارد باز (ایراد، کسری و نمونه)", String(R.openList.length)],
     ["ایستگاه‌های دارای ثبت", R.withRecords + " از " + R.keys.length],
     ["منتظر تأیید", DASH_NA],
     ["توضیح", "داده‌ی بارگذاری‌شده‌ی همین دستگاه؛ ساعت ثبت، ساعت دستگاه ثبت‌کننده است (تقریبی)."],
@@ -36354,18 +36851,23 @@ function cmdSelectRows(ctx, D) {
   var cohort = all.filter(function (x) {
     return ctx.inPeriod(x.ms) && ctx.pred.shiftOk(x);
   });
-  var open = cohort.filter(function (x) {
-    return x.open;
-  });
+  // ایراد، کسری و قطعه‌ی نمونه سه چیز جدا هستند؛ شمارش ایراد فقط ng است
+  var isNg = function (x) {
+    return x.it.r === "ng";
+  };
+  var ngCohort = cohort.filter(isNg);
   return {
     recs: recs,
     all: all,
     cohort: cohort,
-    defs: cohort.filter(ctx.pred.statusOk),
-    open: open,
-    closed: cmdClosedItems(ctx, all),
-    short: open.filter(function (x) {
-      return x.it.r === "shortage";
+    ngCohort: ngCohort,
+    defs: ngCohort.filter(ctx.pred.statusOk),
+    open: ngCohort.filter(function (x) {
+      return x.open;
+    }),
+    closed: cmdClosedItems(ctx, all).filter(isNg),
+    short: cohort.filter(function (x) {
+      return x.open && x.it.r === "shortage";
     }),
   };
 }
@@ -36577,7 +37079,7 @@ function cmdBuildMetrics(F, now, analysisPeriod) {
   var D = dashData(),
     ctx = cmdContext(F, now, analysisPeriod),
     rows = cmdSelectRows(ctx, D),
-    products = cmdProductModels(rows.recs, rows.cohort),
+    products = cmdProductModels(rows.recs, rows.ngCohort),
     closure = cmdClosureHours(rows.closed),
     daily = cmdDailySeries(ctx.period, rows.recs, rows.defs);
   var M = {
@@ -36919,7 +37421,7 @@ function cmdAnswerStation(q, M) {
       ? SHEETS[top].name +
         " دارای " +
         cmdNum(M.stations[top].open) +
-        " مورد باز در نمودار فیلترشده است. ترتیب بر اساس تعداد ثبت است؛ مقایسه شدت یا عملکرد کارکنان نیست."
+        " ایراد باز در نمودار فیلترشده است. ترتیب بر اساس تعداد ثبت است؛ مقایسه شدت یا عملکرد کارکنان نیست."
       : "ایستگاهی در محدوده مجاز نیست.",
     metric: "M06",
     sources: M.defs
@@ -36960,9 +37462,9 @@ function cmdAnswerOpen(q, M) {
   return {
     text:
       cmdNum(M.open.length) +
-      " مورد از گروه ثبت‌های بازه اکنون باز است؛ " +
+      " ایراد و " +
       cmdNum(M.short.length) +
-      " مورد از آن کسری است. داده بارگذاری‌شده برای اعلام سلامت کامل کارخانه کافی نیست.",
+      " کسری از گروه ثبت‌های بازه اکنون باز است (این دو جدا شمرده می‌شوند). داده بارگذاری‌شده برای اعلام سلامت کامل کارخانه کافی نیست.",
     metric: "M02",
     sources: M.open.map(cmdSource),
   };
@@ -37257,7 +37759,7 @@ function ai90Answer(question, M) {
       question,
       "واقعیت مشاهده‌شده: " +
         cmdNum(M.open.length) +
-        " مورد باز و " +
+        " ایراد باز و " +
         cmdNum(M.short.length) +
         " کسری باز در گروه بازه. تمرکز یا هم‌زمانی فقط فرضیه بررسی است؛ علت قطعی، اثر اقدام اصلاحی و ارتباط کسری با توقف بدون شناسه اقدام و رخداد توقف قابل محاسبه نیست.",
     );
@@ -37355,7 +37857,7 @@ function ai90Panel(M) {
   ai90EnsureContext();
   var stats = ai90Stats(M);
   return (
-    '<section class="ai90-panel"><header><small>MOHR AI / LOCAL ANALYST · 167.90</small><h3>مرکز تحلیل و دانش</h3><p>تحلیل قطعی مستقل از مدل؛ بدون ارسال اطلاعات به سرویس خارجی</p></header><div class="ai90-grid"><article><h4>زمان رفع و تکرار واقعی</h4><dl><dt>میانگین زمان رفع</dt><dd>' +
+    '<section class="ai90-panel"><header><small>مُهر · تحلیلگر محلی · 167.90</small><h3>مرکز تحلیل و دانش</h3><p>تحلیل قطعی مستقل از مدل؛ بدون ارسال اطلاعات به سرویس خارجی</p></header><div class="ai90-grid"><article><h4>زمان رفع و تکرار واقعی</h4><dl><dt>میانگین زمان رفع</dt><dd>' +
     cmdHours(stats.meanHours) +
     " ساعت</dd><dt>میانه زمان رفع</dt><dd>" +
     cmdHours(stats.medianHours) +
@@ -37456,9 +37958,10 @@ var CMD_MODE_NAMES = {
 };
 // [نام حالت، شماره، عنوان انگلیسی، عنوان فارسی] برای نوار سه‌تایی بالای صفحه
 var CMD_NAV = [
-  ["executive", "01", "EXECUTIVE", "اتاق فرمان"],
-  ["analytics", "02", "ANALYTICS", "مرکز تحلیل"],
-  ["ai", "03", "AI", "مشاور مدیریت"],
+  ["executive", "اتاق فرمان", "وضعیت و تصمیم"],
+  ["analytics", "مرکز تحلیل", "روند و مقایسه"],
+  ["ai", "مشاور مدیریت", "پرسش و پاسخ"],
+  ["legacy", "گزارش‌ها و ابزارها", "فهرست و خروجی"],
 ];
 // ردیف‌های ماتریس محصولات؛ کد خالی یعنی محصول در سامانه نگاشت ندارد
 var CMD_PRODUCT_ROWS = [
@@ -37712,7 +38215,7 @@ function cmdHeroArt(mode) {
 
 function cmdHeader(F) {
   return (
-    '<header class="cmd-brand"><div class="cmd-logo" aria-hidden="true">M<span>•</span></div><div><small>MOHR / EXECUTIVE COMMAND CENTER · ' +
+    '<header class="cmd-brand"><div class="cmd-logo" aria-hidden="true">M<span>•</span></div><div><small>مُهر · مرکز فرماندهی · ' +
     APP_VER +
     "</small><h1>" +
     CMD_MODE_NAMES[F.mode] +
@@ -37731,7 +38234,7 @@ function cmdModeNav(F) {
     return n[0] !== "ai" || aiEnabled();
   }).map(function (n) {
     return cmdAct(
-      "<span>" + n[1] + "</span><b><bdi>" + n[2] + "</bdi></b><small>" + n[3] + "</small>",
+      "<b>" + n[1] + "</b><small>" + n[2] + "</small>",
       "cmdmode",
       n[0],
       "cmd-mode",
@@ -37739,9 +38242,10 @@ function cmdModeNav(F) {
     );
   });
   return (
-    '<nav class="cmd-modes" aria-label="فضاهای مدیریتی">' +
+    '<nav class="cmd-modes" aria-label="فضاهای مدیریتی" style="--n:' +
+    buttons.length +
+    '">' +
     buttons.join("") +
-    cmdAct("گزارش‌ها و ابزارهای موجود ↗", "cmdmode", "legacy", "cmd-legacy-link") +
     "</nav>"
   );
 }
@@ -37783,9 +38287,9 @@ function cmdRibbonCell(F, M, c) {
 function cmdRibbon(F, M) {
   var cells = [
     ["شناسه‌های ثبت‌شده", M.cars, "cars", "M01"],
-    ["موارد بازِ گروه بازه", M.open.length, "open", "M02"],
-    ["رفع‌شده در بازه", M.closed.length, "closed", "M03"],
-    ["کسری بازِ گروه بازه", M.short.length, "shortage", "M04"],
+    ["ایراد باز", M.open.length, "open", "M02"],
+    ["ایراد رفع‌شده", M.closed.length, "closed", "M03"],
+    ["کسری باز", M.short.length, "shortage", "M04"],
   ];
   return (
     '<div class="cmd-ribbon">' +
@@ -37840,6 +38344,7 @@ function cmdExecutive(F, M, L) {
     cmdFactoryCard(M, L, focus) +
     cmdDecisionCard(M) +
     cmdOperationsCard(L) +
+    cmdAgeCard(F, M) +
     cmdFlowCard(M) +
     cmdBacklogCard(M) +
     "</div>"
@@ -37848,7 +38353,7 @@ function cmdExecutive(F, M, L) {
 
 function cmdFactoryCard(M, L, focus) {
   return (
-    '<section class="cmd-factory"><div class="cmd-factory-head"><div><small>FACTORY SIGNAL MAP</small><h2>نبض ثبت‌های کارخانه</h2><p>نقشه شماتیک ایستگاه‌ها؛ موقعیت زنده خودرو یا مسیر فیزیکی خط نیست.</p></div><span class="cmd-outline-tag">مشاهده و پیگیری</span></div>' +
+    '<section class="cmd-factory"><div class="cmd-factory-head"><div><small>نقشهٔ کارخانه</small><h2>نبض ثبت‌های کارخانه</h2><p>نقشه شماتیک ایستگاه‌ها؛ موقعیت زنده خودرو یا مسیر فیزیکی خط نیست.</p></div><span class="cmd-outline-tag">مشاهده و پیگیری</span></div>' +
     cmdProductionStrip(L) +
     '<div class="cmd-factory-workspace">' +
     cmdStationRail(M, focus) +
@@ -37881,8 +38386,17 @@ function cmdProductionStrip(L) {
   );
 }
 
-function cmdStageText(s) {
-  if (s.open) return cmdNum(s.open) + " مورد باز";
+function cmdShortCount(M, station) {
+  return M.short.filter(function (x) {
+    return x.r.sheet === station;
+  }).length;
+}
+
+function cmdStageText(s, shorts) {
+  if (s.open || shorts)
+    return [s.open ? cmdNum(s.open) + " ایراد باز" : "", shorts ? cmdNum(shorts) + " کسری باز" : ""]
+      .filter(Boolean)
+      .join(" · ");
   return s.cars ? "فاقد مورد باز در فیلتر" : "بدون ثبت در بازه";
 }
 
@@ -37900,12 +38414,12 @@ function cmdStationRail(M, focus) {
         "</b><strong>" +
         cmdNum(s.cars) +
         ' <small>شناسه</small></strong><span class="cmd-stage-state">' +
-        cmdStageText(s) +
+        cmdStageText(s, cmdShortCount(M, k)) +
         "</span>",
       "cmdfocus",
       k,
       "cmd-stage" +
-        (s.open ? " cmd-attention" : "") +
+        (s.open || cmdShortCount(M, k) ? " cmd-attention" : "") +
         (s.cars ? " cmd-registered" : " cmd-stage-quiet"),
       'aria-pressed="' + (focus === k) + '"',
     );
@@ -37924,13 +38438,14 @@ function cmdStationDossier(M, focus) {
     ? esc(dateOnly(st.last.createdAt)) + " · " + esc(timeHM(st.last.createdAt))
     : "بدون ثبت";
   return (
-    "<small>STATION DOSSIER</small><h3>" +
+    "<small>پروندهٔ ایستگاه</small><h3>" +
     esc(SHEETS[focus].name) +
     "</h3><dl>" +
     cmdTermRows([
       ["شناسه‌های ثبت‌شده", cmdNum(st.cars)],
-      ["موارد کیفیتِ فیلترشده", cmdNum(st.defects)],
-      ["موارد بازِ فیلترشده", cmdNum(st.open)],
+      ["ایرادهای فیلترشده", cmdNum(st.defects)],
+      ["ایرادهای باز", cmdNum(st.open)],
+      ["کسری‌های باز", cmdNum(cmdShortCount(M, focus))],
     ]) +
     "</dl><p>آخرین ثبت در بازه: " +
     lastText +
@@ -37940,14 +38455,17 @@ function cmdStationDossier(M, focus) {
 }
 
 // سه ایستگاهی که بیشترین مورد باز را دارند
+// ایستگاه‌هایی که بیشترین مورد باز (ایراد + کسری) را دارند؛ ایراد و کسری در نمایش جدا می‌مانند
 function cmdTopOpenStations(M) {
+  var total = function (k) {
+    return M.stations[k].open + cmdShortCount(M, k);
+  };
   return M.keys
-    .slice()
-    .sort(function (a, b) {
-      return M.stations[b].open - M.stations[a].open;
-    })
     .filter(function (k) {
-      return M.stations[k].open > 0;
+      return total(k) > 0;
+    })
+    .sort(function (a, b) {
+      return total(b) - total(a);
     })
     .slice(0, 3);
 }
@@ -37957,8 +38475,8 @@ function cmdDecisionLine(M, k) {
     '<div class="cmd-decision-line"><span>◈</span><div><b>' +
     esc(SHEETS[k].name) +
     "</b><p>" +
-    cmdNum(M.stations[k].open) +
-    " مورد باز در نمودار فیلترشده؛ اولویت بر مبنای تعداد ثبت است، نه شدت ایمنی.</p></div>" +
+    cmdStageText(M.stations[k], cmdShortCount(M, k)) +
+    " در نمودار فیلترشده؛ اولویت بر مبنای تعداد ثبت است، نه شدت ایمنی.</p></div>" +
     cmdDrill("جزئیات", "station", k) +
     "</div>"
   );
@@ -37968,7 +38486,7 @@ function cmdDecisionCard(M) {
   var top = cmdTopOpenStations(M);
   return (
     '<section class="cmd-decision">' +
-    cmdCardTitle("DECISION DESK", "میز تصمیم و پیگیری", cmdDrill("شواهد موارد باز ←", "open", "")) +
+    cmdCardTitle("اولویت‌های امروز", "میز تصمیم و پیگیری", cmdDrill("شواهد ایرادهای باز ←", "open", "")) +
     (top.length
       ? top.map(cmdDecisionLine.bind(null, M)).join("")
       : '<p class="cmd-empty">در فیلتر فعلی مورد بازی برای رتبه‌بندی ثبت نشده است؛ این نتیجه تأیید سلامت خط نیست.</p>') +
@@ -38078,13 +38596,13 @@ function cmdLineListHtml(L) {
 function cmdOperationsCard(L) {
   return (
     '<section class="cmd-operations">' +
-    cmdCardTitle("RECORDED OPERATIONS / TODAY", "وضعیت ثبت‌شده خطوط", cmdMetricTag("M12 / M13")) +
+    cmdCardTitle("ثبت‌های امروز", "وضعیت ثبت‌شده خطوط", cmdMetricTag("M12 / M13")) +
     '<div class="cmd-operation-values"><div><small>توقف خاتمه‌یافته معتبر</small><b>' +
     cmdNum(L.stopMin) +
     " <small>دقیقه‌ـ‌خط</small></b></div><div><small>دسترس‌پذیری زمانی</small><b>" +
     cmdNum(L.eff) +
     '<small> ٪</small></b></div></div><details class="cmd-line-help"><summary>توضیح این بخش</summary><p class="cmd-note">جمع دقیقه‌ـ‌خط با زمان توقف کل کارخانه یکسان نیست. فقط بازه‌های خاتمه‌یافته معتبر در این شاخص وارد می‌شوند.</p>' +
-    '<p class="cmd-note">وضعیت جاری خطوط احراز نشده است؛ نبود توقف، اثبات فعالیت نیست. توقف باز فقط به‌صورت «تأییدنشده» نشان داده می‌شود و وارد مجموع و راندمان نمی‌شود. منبع: S.stops · آخرین دریافت: نامشخص.</p></details>' +
+    '<p class="cmd-note">وضعیت جاری خطوط احراز نشده است؛ نبود توقف، اثبات فعالیت نیست. توقف باز فقط به‌صورت «تأییدنشده» نشان داده می‌شود و وارد مجموع و راندمان نمی‌شود. منبع: توقف‌های ثبت‌شده · آخرین دریافت: نامشخص.</p></details>' +
     cmdLineValidationHtml(L) +
     cmdLineListHtml(L) +
     '<div class="cmd-data-gap"><b>خودروهای متوقف‌شده</b><p>منبع موقعیت و توقفِ خودرو در قرارداد فعلی داشبورد وجود ندارد. سن ایراد باز جایگزین توقف فیزیکی خودرو نمی‌شود.</p></div></section>'
@@ -38097,7 +38615,7 @@ function cmdOperationsCard(L) {
 
 function cmdAnalytics(F, M) {
   return (
-    '<section class="cmd-analysis-intro"><div><small>QUALITY INTELLIGENCE</small><h2>از رخداد تا الگو، با شواهد قابل مشاهده</h2></div><p>هر نمودار به رخدادهای همان دامنه باز می‌شود؛ شمار خام عیب، نرخ مردودی یا داوری درباره کارکنان نیست.</p></section><div class="cmd-analytics">' +
+    '<section class="cmd-analysis-intro"><div><small>هوش کیفیت</small><h2>از رخداد تا الگو، با شواهد قابل مشاهده</h2></div><p>هر نمودار به رخدادهای همان دامنه باز می‌شود؛ شمار خام عیب، نرخ مردودی یا داوری درباره کارکنان نیست.</p></section><div class="cmd-analytics">' +
     cmdProductMatrix(F, M) +
     cmdPatternsCard(M) +
     cmdTrendCard(M) +
@@ -38145,7 +38663,7 @@ function cmdProductRow(F, M, row) {
 function cmdProductMatrix(F, M) {
   return (
     '<section class="cmd-model-matrix">' +
-    cmdCardTitle("PRODUCT COMPARISON", "ماتریس کیفیت محصولات", cmdMetricTag("M05")) +
+    cmdCardTitle("مقایسهٔ محصولات", "ماتریس کیفیت محصولات", cmdMetricTag("M05")) +
     '<div class="cmd-matrix-header"><span>محصول</span><span>شناسه</span><span>موارد کیفیت</span><span>مورد / ۱۰۰ شناسه</span></div>' +
     CMD_PRODUCT_ROWS.map(function (row) {
       return cmdProductRow(F, M, row);
@@ -38183,7 +38701,7 @@ function cmdPatternsCard(M) {
   var top = M.repeated.slice(0, 8);
   return (
     '<section class="cmd-patterns">' +
-    cmdCardTitle("DEFECT FINGERPRINT", "اثر انگشت موارد پرتکرار", cmdMetricTag("M08")) +
+    cmdCardTitle("ایرادهای تکراری", "اثر انگشت موارد پرتکرار", cmdMetricTag("M08")) +
     (top.length
       ? top
           .map(function (g, i) {
@@ -38233,7 +38751,7 @@ function cmdTrendCard(M) {
   return (
     '<section class="cmd-trend">' +
     cmdCardTitle(
-      "TIME LENS",
+      "بازهٔ زمانی",
       "روند روزانه در بازه انتخابی",
       "<strong>" + cmdNum(M.defs.length) + " <small>مورد</small></strong>",
     ) +
@@ -38254,7 +38772,7 @@ function cmdTrendCard(M) {
 function cmdResolutionCard(M) {
   return (
     '<section class="cmd-resolution">' +
-    cmdCardTitle("RESOLUTION / EXPOSURE", "رفع عیب و مواجهه بازرسی") +
+    cmdCardTitle("رفع و پوشش بازرسی", "رفع عیب و مواجهه بازرسی") +
     "<dl>" +
     cmdTermRows([
       ["رفع‌شده با زمان بسته‌شدن در بازه", cmdNum(M.closed.length)],
@@ -38292,7 +38810,7 @@ function cmdShiftBars(shifts) {
 function cmdShiftsCard(M) {
   return (
     '<section class="cmd-shifts">' +
-    cmdCardTitle("SHIFT COMPARISON", "مقایسه شیفت‌ها و ایستگاه‌ها") +
+    cmdCardTitle("شیفت و ایستگاه", "مقایسه شیفت‌ها و ایستگاه‌ها") +
     (M.shifts
       ? cmdShiftBars(M.shifts)
       : '<p class="cmd-empty">شیفت‌ها در تنظیمات سامانه تعریف نشده‌اند.</p>') +
@@ -38314,8 +38832,41 @@ function cmdHourlySection(F, M) {
 
 /* ---------- مشاور مدیریت ---------- */
 
+// نگاشت مرجع خام ← ردیف تحلیل، برای نمایش فارسی؛ فقط وقتی تحلیل تازه عوض شده دوباره ساخته می‌شود
+var CMD_SRC_MAP = { m: null, map: {} };
+
+function cmdSourceRow(src) {
+  var M = typeof CMD_CACHE !== "undefined" && CMD_CACHE && CMD_CACHE.value;
+  if (!M || !M.all) return null;
+  if (CMD_SRC_MAP.m !== M) {
+    CMD_SRC_MAP = { m: M, map: {} };
+    M.all.forEach(function (x) {
+      CMD_SRC_MAP.map[cmdSource(x)] = x;
+    });
+  }
+  return CMD_SRC_MAP.map[src] || null;
+}
+
+// «خودرو … — ایستگاه — شرح مورد — مدت باز» برای مدیر؛ کلید خام فقط در خروجی فنی می‌ماند
+function cmdSourceLabel(src) {
+  var x = cmdSourceRow(src);
+  if (x && x.r && SHEETS[x.r.sheet]) {
+    var parts = ["خودرو " + x.car, SHEETS[x.r.sheet].name];
+    if (x.it) parts.push((x.it.r === "shortage" ? "کسری: " : "ایراد: ") + dashDesc(x));
+    if (x.it && x.open) parts.push(elapsedTxt(Date.now() - x.ms) + " باز");
+    return parts.join(" — ");
+  }
+  var sheet = String(src).split("_")[0];
+  return (SHEETS[sheet] ? SHEETS[sheet].name + " — " : "") + "برگه‌ی ثبت‌شده";
+}
+
 function cmdSourceList(sources, limit) {
-  return sources.slice(0, limit).map(esc).join("<br>");
+  return sources
+    .slice(0, limit)
+    .map(function (src) {
+      return '<span class="cmd-src">' + esc(cmdSourceLabel(src)) + "</span>";
+    })
+    .join("");
 }
 
 function cmdSuggestionCard(s) {
@@ -38328,7 +38879,7 @@ function cmdSuggestionCard(s) {
     esc(s.title) +
     "</h3><p>" +
     esc(s.text) +
-    '</p><details><summary>مشاهده ارجاع‌ها</summary><p class="cmd-source-list" dir="ltr">' +
+    '</p><details><summary>مشاهده ارجاع‌ها</summary><p class="cmd-source-list">' +
     cmdSourceList(s.sources, CMD_SOURCES_SHOWN) +
     "</p>" +
     (s.sources.length > CMD_SOURCES_SHOWN
@@ -38347,7 +38898,7 @@ function cmdSuggestionsHtml(M) {
 
 function cmdAdvisor(F, M) {
   return (
-    '<div class="cmd-ai-status"><span>MOHR AI</span><b>موتور تحلیل محلی فعال</b><small>' +
+    '<div class="cmd-ai-status"><span>مشاور مُهر</span><b>موتور تحلیل محلی فعال</b><small>' +
     esc(CMD_GATEWAY_STATE.text) +
     ' · اطلاعات به سرویس خارجی ارسال نمی‌شود.</small></div><div class="cmd-ai-layout">' +
     cmdHandoverSection(F, M) +
@@ -38366,15 +38917,17 @@ function cmdBriefSection(M) {
   return (
     '<section class="cmd-ai-brief">' +
     cmdCardTitle(
-      "MANAGEMENT BRIEF",
+      "خلاصهٔ مدیریتی",
       "خوانش مستند داده‌های همین دامنه",
       cmdAct("تحلیل امروز", "cmdtoday", "", "cmd-secondary"),
     ) +
     '<div class="cmd-evidence-chain"><span>داده مجاز</span><i>←</i><span>محاسبه قطعی</span><i>←</i><span>پیشنهاد قابل بازبینی</span></div><p class="cmd-ai-summary">' +
     cmdNum(M.open.length) +
-    " مورد باز در گروه بازه و " +
+    " ایراد باز، " +
+    cmdNum(M.short.length) +
+    " کسری باز و " +
     cmdNum(M.closed.length) +
-    ' رویداد رفع در بازه ثبت شده است.</p><p class="cmd-note">این متن از قواعد محلی تولید شده است؛ نتیجه مدل زبانی یا تحلیل کامل کارخانه نیست.</p><div class="cmd-suggestions">' +
+    ' ایراد رفع‌شده در بازه ثبت شده است.</p><p class="cmd-note">این متن از قواعد محلی تولید شده است؛ نتیجه مدل زبانی یا تحلیل کامل کارخانه نیست.</p><div class="cmd-suggestions">' +
     cmdSuggestionsHtml(M) +
     '</div><div class="cmd-ai-actions">' +
     cmdAct("دریافت گزارش و شواهد JSON", "cmdbrief", "", "cmd-primary") +
@@ -38391,7 +38944,7 @@ function cmdAnomalyLabel(anomaly) {
 
 function cmdAssuranceAside(M) {
   return (
-    '<aside class="cmd-ai-assurance"><small>ANALYTICAL ASSURANCE</small><h3>مرز تحلیل و پیش‌بینی</h3><dl>' +
+    '<aside class="cmd-ai-assurance"><small>اطمینان تحلیلی</small><h3>مرز تحلیل و پیش‌بینی</h3><dl>' +
     cmdTermRows([
       ["کفایت تاریخچه", "احراز نشده"],
       ["کشف ناهنجاری توصیفی", cmdAnomalyLabel(M.anomaly)],
@@ -38421,7 +38974,7 @@ function cmdAnswerCard(answer) {
     esc(answer.text) +
     "</p><details><summary>ارجاع‌های پاسخ (" +
     cmdNum(answer.sources.length) +
-    ')</summary><p class="cmd-source-list" dir="ltr">' +
+    ')</summary><p class="cmd-source-list">' +
     cmdSourceList(answer.sources, CMD_ANSWER_SOURCES_SHOWN) +
     "</p></details></article>"
   );
@@ -38431,7 +38984,7 @@ function cmdQuestionSection(F) {
   var answer = cmdCurrentAnswer(F);
   return (
     '<section class="cmd-question">' +
-    cmdCardTitle("ASK YOUR DATA", "پرسش مدیریتی با پاسخ قابل ردگیری") +
+    cmdCardTitle("پرسش از داده", "پرسش مدیریتی با پاسخ قابل ردگیری") +
     cmdPresetButtons() +
     '<label for="cmd_question">پرسش درباره دامنه مجاز و بازه انتخابی</label><textarea id="cmd_question" rows="3" maxlength="600" placeholder="مثلاً: کدام موارد بیشتر تکرار شده‌اند؟">' +
     esc(F.aiQuestion || "") +
@@ -38456,9 +39009,9 @@ function cmdQuestionSection(F) {
 function cmdDetailRows(F, M) {
   var kind = F.detail;
   if (kind === "cars") return { rows: M.recs, title: "برگه‌های ثبت‌شده در دامنه" };
-  if (kind === "open") return { rows: M.open, title: "موارد بازِ گروه ثبت‌های بازه" };
-  if (kind === "closed") return { rows: M.closed, title: "رویدادهای بسته‌شدن در بازه" };
-  if (kind === "shortage") return { rows: M.short, title: "کسری‌های بازِ گروه ثبت‌های بازه" };
+  if (kind === "open") return { rows: M.open, title: "ایرادهای باز در بازه" };
+  if (kind === "closed") return { rows: M.closed, title: "ایرادهای رفع‌شده در بازه" };
+  if (kind === "shortage") return { rows: M.short, title: "کسری‌های باز در بازه" };
   if (kind === "day") {
     return {
       rows: M.defs.filter(function (x) {
@@ -38475,6 +39028,7 @@ function cmdDetailRows(F, M) {
       title: "موارد کیفیت ایستگاه " + (SHEETS[F.detailKey] ? SHEETS[F.detailKey].name : ""),
     };
   }
+  if (kind === "agecar") return cmdAgeCarDetail(M, F.detailKey);
   if (kind === "repeat") {
     var group = M.repeated.filter(function (x) {
       return x.id === F.detailKey;
@@ -38517,9 +39071,7 @@ function cmdEvidenceBody(x) {
     "</p>" +
     (it && it.closedAt ? "<p>بسته‌شدن: " + whoWhen(it.closedBy, it.closedAt) + "</p>" : "") +
     (it && it.closedNote ? "<p>" + esc(it.closedNote) + "</p>" : "") +
-    '<small>مرجع داده</small><code dir="ltr">' +
-    esc(cmdSource(x)) +
-    "</code></div>"
+"</div>"
   );
 }
 
@@ -38554,11 +39106,11 @@ function cmdDetails(F, M) {
 
 // هر عنصر یک بند از متن «تعریف شاخص‌ها»ست؛ برای تغییر متن همین‌جا را ویرایش کنید
 var CMD_DEFINITIONS = [
-  "<b>M01</b> تعداد شناسه یکتای carIdOf در برگه‌های بازه؛ نه شمار قطعی خودروهای فیزیکی. <b>M02</b> موارد ثبت‌شده در بازه که اکنون closedAt ندارند؛ نه کل موجودی تاریخی موارد باز. <b>M03</b> موارد دارای closedAt در بازه؛ مستقل از زمان ایجاد و با شیفت زمان بسته‌شدن. <b>M04</b> زیرمجموعه M02 با نوع shortage.",
-  "<b>M05</b> تعداد موارد کیفیت محصول / تعداد شناسه محصول × ۱۰۰؛ شامل باز و بسته. <b>M06</b> شمار برگه و مورد به تفکیک ایستگاه مجاز. <b>M07</b> شمار رخدادها به تفکیک روز بر مبنای زمان ثبت مورد؛ روز بدون ثبت، تأیید سلامت نیست. <b>M08</b> شمار تکرار گروه ایستگاه، محصول و آیتم؛ نه علت‌یابی. <b>M09</b> اکنون منهای زمان ثبت مورد باز؛ سن انتظار، نه تأخیر تعهد. <b>M10</b> شمار خام به تفکیک ساعت شیفت تنظیم‌شده.",
-  "<b>M11</b> تعریف تولید فعلی: شناسه دارای ثبت نهایی بالا در امروز. <b>M12</b> مجموع اجتماع بازه‌های توقف هر خط؛ هم‌پوشانی در یک خط دوباره شمرده نمی‌شود. <b>M13</b> میانگین درصد دسترس‌پذیری زمانی خطوط با برنامه شیفت؛ OEE نیست. منبع توقف: رکوردهای stop_ در داده تنظیمات موجود؛ نه حسگر زنده.",
-  "<b>M14</b> نامزد ناهنجاری توصیفی: حداقل ۱۴ روز پایه و یک روز مقایسه کامل با حداقل ۵ شناسه در هر روز؛ نرخ موارد/۱۰۰ شناسه بیش از median + max(۳ × ۱٫۴۸۲۶ × MAD، ۱۰) باشد. روز جاری مقایسه نمی‌شود. این آستانه آزمایشی و فاقد تضمین آماری است. <b>M15</b> پیش‌بینی تا تأمین تاریخچه کامل، تقویم تولید و ارزیابی زمانی غیرفعال است. <b>M16</b> موعد و مسئول اقدام اصلاحی در قرارداد فعلی داشبورد موجود نیست.",
-  "مبنای محاسبات، S.data.insp مجاز با حذف test، S.stops و S.lists است. مقایسه تاریخی کامل، ثبت رویدادهای تغییر وضعیت و اتصال هویت خودرو نیازمند قرارداد داده معتبرند. بازخورد محلی، اطلاعات عملیاتی را تغییر نمی‌دهد. خروجی‌های قدیمی در بخش ابزارهای موجود حفظ شده‌اند.",
+  "<b>M01</b> تعداد شناسه‌های یکتای ثبت‌شده در برگه‌های بازه؛ شمار قطعی خودروهای فیزیکی نیست. <b>M02</b> ایرادهای ثبت‌شده در بازه که اکنون باز هستند؛ کسری و قطعه‌ی نمونه در آن نیست و کل موجودی تاریخی ایرادهای باز را نشان نمی‌دهد. <b>M03</b> ایرادهایی که در بازه رفع شده‌اند؛ مستقل از زمان ثبت و با شیفتِ زمان رفع. <b>M04</b> کسری‌های بازِ ثبت‌شده در بازه؛ جدا از ایراد شمرده می‌شود.",
+  "<b>M05</b> تعداد ایراد هر محصول ÷ تعداد شناسه آن محصول × ۱۰۰؛ شامل ایرادهای باز و رفع‌شده (کسری و نمونه نیست). <b>M06</b> شمار برگه و ایراد به تفکیک ایستگاه مجاز. <b>M07</b> شمار ایرادها در هر روز بر اساس زمان ثبت؛ روز بدون ثبت، تأیید سلامت نیست. <b>M08</b> شمار تکرار یک ایراد در یک ایستگاه و محصول؛ علت‌یابی نیست. <b>M09</b> زمان اکنون منهای زمان ثبت مورد باز؛ سن انتظار است، نه تأخیر نسبت به تعهد. <b>M10</b> شمار خام ایرادها به تفکیک ساعت شیفت تنظیم‌شده.",
+  "<b>M11</b> تولید ثبت‌شده: شناسه‌هایی که امروز ثبت نهایی بالا دارند. <b>M12</b> مجموع زمان توقف هر خط؛ هم‌پوشانی در یک خط دوباره شمرده نمی‌شود. <b>M13</b> میانگین درصد دسترس‌پذیری زمانی خطوط دارای برنامه شیفت؛ OEE نیست. منبع توقف، رکوردهای ثبت‌شده در تنظیمات است، نه حسگر زنده.",
+  "<b>M14</b> نامزد ناهنجاری: دست‌کم ۱۴ روز سابقه و یک روز کامل مقایسه، با حداقل ۵ شناسه در هر روز؛ نرخ ایراد به ازای ۱۰۰ شناسه از حد آماری مرکز تا پراکندگی (میانه و MAD) بیشتر باشد. روز جاری مقایسه نمی‌شود. این حد آزمایشی است و تضمین آماری ندارد. <b>M15</b> پیش‌بینی تا تأمین تاریخچه کامل و تقویم تولید غیرفعال است. <b>M16</b> مسئول و موعد اقدام اصلاحی در داده‌های فعلی ثبت نمی‌شود.",
+  "مبنای محاسبات، برگه‌های مجاز برای کاربر (بدون ثبت‌های آزمایشی)، توقف‌ها و فهرست‌های تنظیمات است. مقایسهٔ تاریخی کامل و ثبت تغییر وضعیت نیازمند داده‌ی معتبر است. بازخورد محلی اطلاعات عملیاتی را تغییر نمی‌دهد. خروجی‌های قدیمی در بخش «گزارش‌ها و ابزارها» حفظ شده‌اند.",
 ];
 
 function cmdDefinitions() {
@@ -38578,9 +39130,28 @@ function cmdDefinitions() {
    تابع اصلی: cmdClick
    ════════════════════════════════════════════════════════════ */
 
-var CMD_DETAIL_KINDS = ["cars", "open", "closed", "shortage", "day", "station", "repeat"];
+var CMD_DETAIL_KINDS = ["cars", "open", "closed", "shortage", "day", "station", "repeat", "agecar"];
 var CMD_PRODUCT_CODES = ["", "padra", "ex"];
 var CMD_QUESTION_MAX = 600;
+
+/* ── بازگشت از شواهد به همان گزینه و همان جای صفحه ── */
+
+// بعد از رندر: همان دکمه‌ای که شواهدش باز شده بود علامت می‌خورد و وسط صفحه می‌آید؛ وگرنه جای اسکرول قبلی
+function cmdRestorePlace(F) {
+  var kind = F.backKind,
+    key = F.backKey,
+    y = F.backY || 0;
+  setTimeout(function () {
+    var hit = null;
+    document.querySelectorAll('.mohr-cmd [data-act="cmddetail"]').forEach(function (b) {
+      if (!hit && b.getAttribute("data-kind") === kind && b.getAttribute("data-v") === key) hit = b;
+    });
+    var box = hit && (hit.closest(".cmd-decision-line, .cmd-agecar, .cmd-stage, .cmd-rail > *, article") || hit);
+    if (!box) return window.scrollTo(0, y);
+    box.classList.add("cmd-last");
+    box.scrollIntoView({ block: "center" });
+  }, 60);
+}
 
 /* ── کمک‌های کوچک و پرسش‌ها ── */
 
@@ -38591,6 +39162,9 @@ function cmdInputValue(id, maxLength) {
 
 // باز کردن صفحه‌ی شواهد؛ F.more تعداد ردیف‌های نمایش‌داده‌شده است
 function cmdOpenDetail(F, kind, key) {
+  F.backY = window.scrollY || 0;
+  F.backKind = kind;
+  F.backKey = key || "";
   F.detail = kind;
   F.detailKey = key;
   F.more = DASH_PAGE;
@@ -38645,6 +39219,15 @@ var CMD_ACTIONS = {
     F.fo = F.fo ? "" : "1";
     return true;
   },
+  cmdagekind: function (F, el, value) {
+    F.ageKind = value === "shortage" ? "shortage" : "ng";
+    F.ageSt = "";
+    return true;
+  },
+  cmdagest: function (F, el, value) {
+    F.ageSt = value;
+    return true;
+  },
   cmdfocus: function (F, el, value) {
     F.focus = value;
     return true;
@@ -38673,6 +39256,7 @@ var CMD_ACTIONS = {
   },
   cmdback: function (F) {
     F.detail = "";
+    cmdRestorePlace(F);
     return true;
   },
   cmdmore: function (F) {
@@ -38708,6 +39292,10 @@ var CMD_ACTIONS = {
   },
   cmdjump: function (F, el, value) {
     var target = document.querySelector(".mohr-cmd #" + value);
+    if (target && target.tagName === "DETAILS") {
+      target.open = true;
+      CMD_ACC_ON[value] = true;
+    }
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     return false;
   },
@@ -38727,6 +39315,7 @@ var CMD_ACTIONS = {
     var question = CMD_PRESETS[+value];
     if (!question) return false;
     F.aiQuestion = question;
+    CMD_ACC_ON.__q = question;
     return cmdAskLocal(F);
   },
   cmdask: function (F) {
@@ -38749,6 +39338,16 @@ function cmdClick(ev, el, a) {
   if (handler && handler(dashF(), el, el.getAttribute("data-v") || "")) render();
   return true;
 }
+
+// به‌خاطر سپردن کرکره‌های باز/بسته
+document.addEventListener(
+  "toggle",
+  function (e) {
+    var d = e.target;
+    if (d && d.getAttribute && d.getAttribute("data-acc")) CMD_ACC_ON[d.getAttribute("data-acc")] = d.open;
+  },
+  true,
+);
 
 /* ═════════════════════════════════════════════════
    فصل 56 — مشاور داشبورد: گزارش روزانه، هشدار، مقایسه، پارتو، پرسش‌های آماده
@@ -38813,6 +39412,12 @@ function cmdKind(rows, kind) {
 }
 
 // ثبت‌ها، موارد و رفع‌شده‌های یک بازه‌ی زمانی در دامنه‌ی مجاز؛ keep اختیاری است (مثلاً شیفت)
+function cmdClosedIn(D, ctx, okMs, kind) {
+  return D.defs.filter(function (x) {
+    return x.it.r === kind && !x.open && ctx.inScope(x) && okMs(Date.parse(x.it.closedAt));
+  });
+}
+
 function cmdWindow(ctx, D, from, to, keep) {
   var okMs = function (ms) {
     return ms >= from && ms < to && ms <= ctx.now && (!keep || keep(ms));
@@ -38824,9 +39429,9 @@ function cmdWindow(ctx, D, from, to, keep) {
     defs: D.defs.filter(function (x) {
       return ctx.inScope(x) && okMs(x.ms);
     }),
-    closed: D.defs.filter(function (x) {
-      return !x.open && ctx.inScope(x) && okMs(Date.parse(x.it.closedAt));
-    }),
+    // «رفع‌شده» فقط ایراد است؛ تحویل کسری جدا شمرده می‌شود
+    closed: cmdClosedIn(D, ctx, okMs, "ng"),
+    closedShort: cmdClosedIn(D, ctx, okMs, "shortage"),
   };
 }
 
@@ -38840,6 +39445,7 @@ function cmdTally(w) {
     ftt: cars ? (100 * (cars - cmdDistinctCars(ng))) / cars : null,
     shortage: cmdKind(w.defs, "shortage").length,
     closed: w.closed.length,
+    closedShort: w.closedShort.length,
     dpv100: cars ? (100 * ng.length) / cars : null,
     w: w,
   };
@@ -39101,6 +39707,13 @@ var CMD_COMPARE_ROWS = [
   ["خودروی بدون ایراد (FTT) ٪", "ftt", false],
 ];
 
+// گروه‌بندی ردیف‌ها: کلیات / ایراد / کسری (اندیس در CMD_COMPARE_ROWS)
+var CMD_COMPARE_GROUPS = [
+  ["کلیات", [0, 5, 3], "cmd-grp-gen"],
+  ["ایرادها", [1, 4], "cmd-grp-ng"],
+  ["کسری‌ها", [2], "cmd-grp-sh"],
+];
+
 // تفاوت دو عدد و اینکه بدتر شده یا بهتر
 function cmdDelta(a, b, worseWhenUp) {
   if (a == null || b == null) return '<td class="cmd-d0">—</td>';
@@ -39123,20 +39736,19 @@ function cmdCompareTable(set) {
     "</th><th>" +
     esc(set.b[0]) +
     "</th><th>تفاوت</th></tr></thead><tbody>" +
-    CMD_COMPARE_ROWS.map(function (r) {
+    CMD_COMPARE_GROUPS.map(function (g) {
       return (
-        "<tr><th>" +
-        r[0] +
-        "</th><td>" +
-        cmdNum(A[r[1]]) +
-        "</td><td>" +
-        cmdNum(B[r[1]]) +
-        "</td>" +
-        cmdDelta(A[r[1]], B[r[1]], r[2]) +
-        "</tr>"
+        '<tr class="cmd-grp ' + g[2] + '"><th colspan="4">' + g[0] + "</th></tr>" +
+        g[1].map(function (i) { return cmdCmpRow(CMD_COMPARE_ROWS[i], A, B); }).join("")
       );
     }).join("") +
     "</tbody></table></div></div>"
+  );
+}
+function cmdCmpRow(r, A, B) {
+  return (
+    "<tr><th>" + r[0] + "</th><td>" + cmdNum(A[r[1]]) + "</td><td>" +
+    cmdNum(B[r[1]]) + "</td>" + cmdDelta(A[r[1]], B[r[1]], r[2]) + "</tr>"
   );
 }
 
@@ -39399,7 +40011,7 @@ function cmdSummaryText(M, P) {
       " به ازای ۱۰۰ خودرو، دیروز " +
       cmdNum(Y.dpv100) +
       ")",
-    "کسری جدید " + cmdNum(T.shortage) + "؛ رفع‌شده " + cmdNum(T.closed),
+    "کسری جدید " + cmdNum(T.shortage) + "؛ ایراد رفع‌شده " + cmdNum(T.closed) + "؛ کسری تحویل‌شده " + cmdNum(T.closedShort),
     "باز: ایراد " + cmdNum(P.backlog.ng) + "، کسری " + cmdNum(P.backlog.shortage),
   );
   if (T.ng) lines.push("بیشترین ایراد امروز: " + top);
@@ -39494,27 +40106,46 @@ function cmdKpi(label, value, sub) {
   );
 }
 
+function cmdKpiGroup(cls, title, body) {
+  return (
+    '<section class="cmd-kg ' + cls + '"><h4 class="cmd-kgt">' + title +
+    '</h4><div class="cmd-dkpis">' + body + "</div></section>"
+  );
+}
+
 function cmdKpiHtml(F, M, P) {
   var L = P.live,
     T = P.today,
     Y = P.yesterday;
   return (
-    '<div class="cmd-dkpis">' +
-    (L.prodOk
-      ? cmdKpi("تولید امروز (نهایی بالا)", cmdNum(L.prodN), "دیروز: " + cmdNum(L.prodY))
-      : "") +
-    cmdKpi("خودروی بازرسی‌شده امروز", cmdNum(T.cars), "دیروز: " + cmdNum(Y.cars)) +
-    cmdKpi("ایراد جدید امروز", cmdNum(T.ng), "به ازای ۱۰۰ خودرو: " + cmdNum(T.dpv100)) +
-    cmdKpi("خودروی بدون ایراد (FTT) امروز", cmdPercentText(T.ftt), cmdFttRange(T)) +
-    cmdKpi("کسری جدید امروز", cmdNum(T.shortage), "دیروز: " + cmdNum(Y.shortage)) +
-    cmdKpi("رفع‌شده امروز", cmdNum(T.closed), "دیروز: " + cmdNum(Y.closed)) +
-    cmdKpi("ایراد باز (کل)", cmdNum(P.backlog.ng), "کسری باز: " + cmdNum(P.backlog.shortage)) +
-    cmdKpi(
-      "سن کسری‌های باز",
-      cmdNum(P.backlog.shortage),
-      cmdAgeBucketsText(cmdOpenRows(M, "shortage"), M.now),
+    cmdKpiGroup(
+      "cmd-kg-gen",
+      "کلیات امروز",
+      (L.prodOk
+        ? cmdKpi("تولید امروز (نهایی بالا)", cmdNum(L.prodN), "دیروز: " + cmdNum(L.prodY))
+        : "") +
+        cmdKpi("خودروی بازرسی‌شده امروز", cmdNum(T.cars), "دیروز: " + cmdNum(Y.cars)) +
+        cmdKpi("خودروی بدون ایراد (FTT) امروز", cmdPercentText(T.ftt), cmdFttRange(T)) +
+        cmdKpi("ایراد رفع‌شده امروز", cmdNum(T.closed), "دیروز: " + cmdNum(Y.closed)),
     ) +
-    "</div>"
+    cmdKpiGroup(
+      "cmd-kg-ng",
+      "ایرادها",
+      cmdKpi("ایراد جدید امروز", cmdNum(T.ng), "به ازای ۱۰۰ خودرو: " + cmdNum(T.dpv100)) +
+        cmdKpi("ایراد باز (کل)", cmdNum(P.backlog.ng), "باقی‌مانده تا رفع"),
+    ) +
+    cmdKpiGroup(
+      "cmd-kg-sh",
+      "کسری‌ها",
+      cmdKpi("کسری جدید امروز", cmdNum(T.shortage), "دیروز: " + cmdNum(Y.shortage)) +
+        cmdKpi("کسری تحویل‌شده امروز", cmdNum(T.closedShort), "دیروز: " + cmdNum(Y.closedShort)) +
+        cmdKpi("کسری باز (کل)", cmdNum(P.backlog.shortage), "باقی‌مانده تا تحویل") +
+        cmdKpi(
+          "سن کسری‌های باز",
+          cmdNum(P.backlog.shortage),
+          cmdAgeBucketsText(cmdOpenRows(M, "shortage"), M.now),
+        ),
+    )
   );
 }
 
@@ -39528,7 +40159,7 @@ function cmdAlertItem(a, now) {
     esc(a.text) +
     "</p><details><summary>مرجع‌ها (" +
     cmdNum(a.sources.length) +
-    ')</summary><p class="cmd-source-list" dir="ltr">' +
+    ')</summary><p class="cmd-source-list">' +
     cmdSourceList(a.sources, CMD_SOURCES_SHOWN) +
     "</p></details>" +
     cmdFollowBadge(cmdFollowFor(a.key), now) +
@@ -39548,6 +40179,17 @@ function cmdAlertsHtml(P) {
 }
 
 var CMD_MORE_KEEP = 3;
+// وضعیت بازبودن کرکره‌ها (حفظ بین رندرها)؛ __q = آخرین پرسش انتخاب‌شده
+var CMD_ACC_ON = { cmd_sec_alerts: true };
+function cmdAcc(id, title, body, n, defOpen) {
+  var on = CMD_ACC_ON[id] === undefined ? !!defOpen : !!CMD_ACC_ON[id];
+  return (
+    '<details class="cmd-acc" id="' + id + '" data-acc="' + id + '"' + (on ? " open" : "") +
+    "><summary><span>" + title + "</span>" +
+    (n ? '<b class="cmd-acc-n">' + cmdNum(n) + "</b>" : "") +
+    "</summary><div class=\"cmd-acc-b\">" + body + "</div></details>"
+  );
+}
 var CMD_AI_NAV = [
   ["cmd_sec_alerts", "هشدارها"],
   ["cmd_sec_risk", "خودروهای پرریسک"],
@@ -39560,7 +40202,7 @@ function cmdAiNav() {
   return (
     '<nav class="cmd-ainav" aria-label="پرش به بخش">' +
     CMD_AI_NAV.map(function (n) {
-      return cmdAct(n[1], "cmdjump", n[0], "cmd-chip");
+      return cmdAct(n[1], "cmdjump", n[0], "cmd-chip", 'aria-pressed="' + (CMD_ACC_ON[n[0]] !== false && CMD_ACC_ON[n[0]] ? "true" : "false") + '"');
     }).join("") +
     "</nav>"
   );
@@ -39570,24 +40212,36 @@ function cmdDailySection(F, M) {
   var P = cmdDailyPack(F, M);
   return (
     '<section class="cmd-daily">' +
-    cmdCardTitle("DAILY REPORT", "گزارش روزانه — " + esc(dashDayLabel(P.day))) +
+    cmdCardTitle("گزارش روز", "گزارش روزانه — " + esc(dashDayLabel(P.day))) +
     cmdKpiHtml(F, M, P) +
     cmdAiNav() +
-    '<h3 id="cmd_sec_alerts">هشدارها</h3>' +
-    cmdAlertsHtml(P) +
-    '<h3 id="cmd_sec_risk">خودروهای پرریسک</h3>' +
-    cmdRiskHtml(P) +
-    '<h3 id="cmd_sec_cmp">مقایسه‌ها</h3><div class="cmd-cmpgrid">' +
-    P.sets.map(cmdCompareTable).join("") +
-    "</div>" +
-    '<h3 id="cmd_sec_pareto">پرتکرارترین ایرادها در بازه‌ی انتخابی</h3>' +
-    cmdParetoHtml(M) +
-    cmdUiDisclosure("ایرادهای هم‌معنا (پیشنهاد ادغام)", cmdSemanticHtml(M)) +
-    '<h3 id="cmd_sec_summary">خلاصه‌ی امروز برای ارسال</h3>' +
-    '<textarea id="cmd_daily_text" readonly rows="8">' +
-    esc(P.text) +
-    "</textarea>" +
-    cmdAct("کپی خلاصه", "cmdcopy", "", "cmd-primary") +
+    cmdAcc("cmd_sec_alerts", "هشدارها", cmdAlertsHtml(P), P.alerts.length, true) +
+    cmdAcc("cmd_sec_risk", "خودروهای پرریسک", cmdRiskHtml(P), 0, false) +
+    cmdAcc(
+      "cmd_sec_cmp",
+      "مقایسه‌ها",
+      '<div class="cmd-cmpgrid">' + P.sets.map(cmdCompareTable).join("") + "</div>",
+      0,
+      false,
+    ) +
+    cmdAcc(
+      "cmd_sec_pareto",
+      "پرتکرارترین ایرادها در بازه‌ی انتخابی",
+      cmdParetoHtml(M) +
+        cmdUiDisclosure("ایرادهای هم‌معنا (پیشنهاد ادغام)", cmdSemanticHtml(M)),
+      0,
+      false,
+    ) +
+    cmdAcc(
+      "cmd_sec_summary",
+      "خلاصه‌ی امروز برای ارسال",
+      '<textarea id="cmd_daily_text" readonly rows="8">' +
+        esc(P.text) +
+        "</textarea>" +
+        cmdAct("کپی خلاصه", "cmdcopy", "", "cmd-primary"),
+      0,
+      false,
+    ) +
     '<p class="cmd-note">آستانه‌ها: کسری باز بیش از ' +
     cmdNum(CMD_ALERT.shortageHours) +
     " ساعت، ایراد باز بیش از " +
@@ -39604,7 +40258,7 @@ function cmdPresetButtons() {
   return (
     '<div class="cmd-presets">' +
     CMD_PRESETS.map(function (q, i) {
-      return cmdAct(esc(q), "cmdpreset", String(i), "cmd-chip");
+      return cmdAct(esc(q), "cmdpreset", String(i), "cmd-chip", 'aria-pressed="' + (CMD_ACC_ON.__q === q ? "true" : "false") + '"');
     }).join("") +
     "</div>"
   );
@@ -39977,7 +40631,7 @@ function cmdSemCard(cluster, index) {
       .join("") +
     "</ul><details><summary>مرجع‌ها (" +
     cmdNum(rows.length) +
-    ')</summary><p class="cmd-source-list" dir="ltr">' +
+    ')</summary><p class="cmd-source-list">' +
     cmdSourceList(rows.map(cmdSource), CMD_SOURCES_SHOWN) +
     "</p></details>" +
     cmdMergeButtons(index, cluster.merge.state) +
@@ -40543,13 +41197,7 @@ function ai121Tick() {
 }
 function ai121Refs(sources) {
   return (
-    '<p class="cmd-source-list" dir="ltr">' +
-    sources
-      .map(function (x) {
-        return esc(x);
-      })
-      .join(" · ") +
-    "</p>"
+    '<p class="cmd-source-list">' + cmdSourceList(sources, sources.length) + "</p>"
   );
 }
 
@@ -40874,9 +41522,9 @@ function ai121TryAnswer(question, M) {
       cmdNum(defs.length) +
       " ایراد؛ " +
       cmdNum(ctx.open.length) +
-      " مورد کیفیت باز در گروه ثبت؛ " +
+      " ایراد باز در گروه ثبت؛ " +
       cmdNum(ctx.closed.length) +
-      " رویداد رفع. موارد کیفیت شامل انواع مختلف است.\n" +
+      " ایراد رفع‌شده. کسری و قطعهٔ نمونه جدا شمرده می‌شوند.\n" +
       cmdStationCounts(defs) +
       ". مقایسه ماه ناقص با ماه کامل رتبه‌بندی عملکرد نیست.";
     sources = defs.map(cmdSource);
@@ -40967,9 +41615,9 @@ var CMD_TREND_DAYS = 30;
 // هر شاخص: چه چیزی شمرده می‌شود، و کم‌شدنش خوب است یا زیاد شدنش
 var CMD_TREND_KINDS = {
   cars: { label: "خودروی بازرسی‌شده", lowerBetter: null },
-  open: { label: "ایراد جدید", lowerBetter: true },
-  closed: { label: "رفع‌شده", lowerBetter: false },
-  shortage: { label: "کسری جدید", lowerBetter: true },
+  open: { label: "ایراد ثبت‌شده", lowerBetter: true },
+  closed: { label: "ایراد رفع‌شده", lowerBetter: false },
+  shortage: { label: "کسری ثبت‌شده", lowerBetter: true },
 };
 
 function cmdTrendBuckets(t0) {
@@ -41001,7 +41649,7 @@ function cmdTrendSeries(F, M) {
       c = !x.open && buckets.at(Date.parse(x.it.closedAt));
     if (b && x.it.r === "ng") b.ng++;
     if (b && x.it.r === "shortage") b.shortage++;
-    if (c) c.closed++;
+    if (c && x.it.r === "ng") c.closed++;
   });
   var days = buckets.days;
   M.trend = {
@@ -41355,6 +42003,7 @@ function cmdHandoverPack(F, M) {
       created: cmdKind(w.defs, "ng").length,
       createdShort: cmdKind(w.defs, "shortage").length,
       closed: w.closed.length,
+      closedShort: w.closedShort.length,
       ng: ng,
       sh: sh,
       oldNg: cmdOldestOf(ng, M.now),
@@ -41392,8 +42041,10 @@ function cmdHandoverText(M, P) {
         cmdNum(P.created) +
         "، کسری جدید " +
         cmdNum(P.createdShort) +
-        "، رفع‌شده " +
-        cmdNum(P.closed),
+        "، ایراد رفع‌شده " +
+        cmdNum(P.closed) +
+        "، کسری تحویل‌شده " +
+        cmdNum(P.closedShort),
       cmdOldestLine("ایراد باز", P.ng.length, P.oldNg),
       cmdOldestLine("کسری باز", P.sh.length, P.oldSh),
       "سن کسری‌های باز: " + cmdAgeBucketsText(P.sh, M.now),
@@ -41407,7 +42058,7 @@ function cmdHandoverSection(F, M) {
   var P = cmdHandoverPack(F, M);
   return (
     '<section class="cmd-handover">' +
-    cmdCardTitle("SHIFT HANDOVER", "تحویل شیفت — " + esc(P.win.label)) +
+    cmdCardTitle("تحویل شیفت", "تحویل شیفت — " + esc(P.win.label)) +
     '<textarea id="cmd_handover_text" readonly rows="10">' +
     esc(cmdHandoverText(M, P)) +
     "</textarea>" +
@@ -41438,12 +42089,21 @@ function cmdAttentionCars(M) {
     .slice(0, CMD_ATTENTION_TOP);
 }
 
+// «۳ ایراد باز · ۲ کسری باز»؛ ایراد و کسری جدا نوشته می‌شوند
+function cmdAttentionKinds(rows) {
+  var ng = cmdKind(rows, "ng").length,
+    sh = cmdKind(rows, "shortage").length;
+  return [ng ? cmdNum(ng) + " ایراد باز" : "", sh ? cmdNum(sh) + " کسری باز" : ""]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 function cmdAttentionAlert(a) {
   var age = elapsedTxt(a.oldest * 86400000);
   return cmdAlert(
     a.oldest >= 2 ? "high" : "mid",
     "خودرو " + a.g.car + " — قدیمی‌ترین مورد " + age,
-    cmdNum(a.g.rows.length) + " مورد باز؛ " + cmdStationCounts(a.g.rows),
+    cmdAttentionKinds(a.g.rows) + "؛ " + cmdStationCounts(a.g.rows),
     a.g.rows,
     "attn:" + a.g.car,
   );
@@ -41462,6 +42122,156 @@ function cmdAttentionHtml(M) {
     ) +
     "</div>"
   );
+}
+
+/* ══════════════════════════════════════════════════
+   فصل 59ب — پرونده‌های باز بر اساس مدت باز ماندن
+   هر خودرو با قدیمی‌ترین مورد بازِ همان نوع (ایراد یا کسری)
+   در یکی از بازه‌های ماهانه قرار می‌گیرد.
+   ══════════════════════════════════════════════════ */
+
+var CMD_AGE_FRESH_DAYS = 7;
+// [از روز، تا روز، عنوان]
+var CMD_AGE_BANDS = [
+  [7, 30, "۱ هفته تا ۱ ماه"],
+  [30, 60, "۱ تا ۲ ماه"],
+  [60, 90, "۲ تا ۳ ماه"],
+  [90, 120, "۳ تا ۴ ماه"],
+  [120, Infinity, "بیش از ۴ ماه"],
+];
+var CMD_AGE_KINDS = [
+  ["ng", "ایرادهای باز"],
+  ["shortage", "کسری‌های باز"],
+];
+var CMD_AGE_CAP = 50;
+
+// خودروها و قدیمی‌ترین مورد باز هرکدام؛ فیلتر ایستگاه اختیاری است
+function cmdAgeCars(M, kind, station) {
+  var byCar = {};
+  cmdOpenRows(M, kind).forEach(function (x) {
+    if (station && x.r.sheet !== station) return;
+    var c = byCar[x.car] || (byCar[x.car] = { car: x.car, items: 0, oldest: x.ms, st: {} });
+    c.items++;
+    c.oldest = Math.min(c.oldest, x.ms);
+    c.st[x.r.sheet] = (c.st[x.r.sheet] || 0) + 1;
+  });
+  return Object.keys(byCar)
+    .map(function (k) {
+      return byCar[k];
+    })
+    .sort(function (a, b) {
+      return a.oldest - b.oldest;
+    });
+}
+
+// پخش خودروها در بازه‌ها؛ fresh = کمتر از یک هفته (در هشدارها دیده می‌شود)
+function cmdAgeSplit(cars, now) {
+  var out = { fresh: [], bands: CMD_AGE_BANDS.map(function () { return []; }) };
+  cars.forEach(function (c) {
+    var days = (now - c.oldest) / DAY_MS;
+    if (days < CMD_AGE_FRESH_DAYS) return out.fresh.push(c);
+    for (var i = 0; i < CMD_AGE_BANDS.length; i++) {
+      if (days < CMD_AGE_BANDS[i][1]) return out.bands[i].push(c);
+    }
+  });
+  return out;
+}
+
+function cmdAgeItems(cars) {
+  return cars.reduce(function (n, c) {
+    return n + c.items;
+  }, 0);
+}
+
+function cmdAgeCarRow(kind, c, now) {
+  var stations = Object.keys(c.st)
+    .map(function (k) {
+      return (SHEETS[k] ? SHEETS[k].name : k) + " " + cmdNum(c.st[k]);
+    })
+    .join(" · ");
+  return (
+    '<div class="cmd-agecar"><div><b>خودرو ' + esc(c.car) + "</b>" +
+    "<p>ایستگاه‌ها: " + esc(stations) + "</p>" +
+    "<p>قدیمی‌ترین مورد: " + elapsedTxt(now - c.oldest) + " باز · " + cmdNum(c.items) + " مورد</p></div>" +
+    cmdDrill("جزئیات", "agecar", kind + ":" + c.car) +
+    "</div>"
+  );
+}
+
+function cmdAgeBand(kind, i, cars, now) {
+  var band = CMD_AGE_BANDS[i];
+  var shown = cars.slice(0, CMD_AGE_CAP);
+  var title = band[2] + " — " + cmdNum(cars.length) + " خودرو · " + cmdNum(cmdAgeItems(cars)) + " مورد";
+  var firstFull = false;
+  var body = cars.length
+    ? shown.map(function (c) { return cmdAgeCarRow(kind, c, now); }).join("") +
+      (cars.length > shown.length
+        ? '<p class="cmd-note">و ' + cmdNum(cars.length - shown.length) + " خودروی دیگر در این بازه؛ فهرست کامل در «شواهد موارد باز».</p>"
+        : "")
+    : '<p class="cmd-empty">در این بازه خودرویی نیست.</p>';
+  return { id: "cmd_age_" + kind + "_" + i, title: title, body: body, n: cars.length, firstFull: firstFull };
+}
+
+function cmdAgeTabs(F, M, kind) {
+  return (
+    '<div class="cmd-agetabs">' +
+    CMD_AGE_KINDS.map(function (k) {
+      var n = cmdAgeItems(cmdAgeCars(M, k[0], ""));
+      return cmdAct(k[1] + " (" + cmdNum(n) + ")", "cmdagekind", k[0], "cmd-chip",
+        'aria-pressed="' + (k[0] === kind) + '"');
+    }).join("") +
+    "</div>"
+  );
+}
+
+function cmdAgeStations(M, kind, station) {
+  var keys = M.keys.filter(function (k) {
+    return cmdAgeCars(M, kind, k).length > 0;
+  });
+  if (keys.length < 2) return "";
+  return (
+    '<div class="cmd-agest">' +
+    [""].concat(keys).map(function (k) {
+      return cmdAct(k ? SHEETS[k].name : "همه ایستگاه‌ها", "cmdagest", k, "cmd-chip",
+        'aria-pressed="' + (k === station) + '"');
+    }).join("") +
+    "</div>"
+  );
+}
+
+function cmdAgeCard(F, M) {
+  var kind = F.ageKind === "shortage" ? "shortage" : "ng";
+  var station = M.keys.indexOf(F.ageSt) >= 0 ? F.ageSt : "";
+  var cars = cmdAgeCars(M, kind, station);
+  var split = cmdAgeSplit(cars, M.now);
+  var firstOld = -1;
+  split.bands.forEach(function (b, i) {
+    if (b.length) firstOld = i;
+  });
+  return (
+    '<section class="cmd-age">' +
+    cmdCardTitle("مدت باز ماندن", "پرونده‌های باز بر اساس مدت") +
+    cmdAgeTabs(F, M, kind) +
+    cmdAgeStations(M, kind, station) +
+    '<p class="cmd-note">کمتر از ۱ هفته: ' + cmdNum(split.fresh.length) +
+    " خودرو (در بخش هشدارها). سن هر خودرو از قدیمی‌ترین مورد بازِ همین نوع حساب می‌شود.</p>" +
+    split.bands.map(function (cs, i) {
+      var b = cmdAgeBand(kind, i, cs, M.now);
+      return cmdAcc(b.id, b.title, b.body, 0, i === firstOld);
+    }).join("") +
+    "</section>"
+  );
+}
+
+// شواهد یک خودرو برای دکمه‌ی «جزئیات»؛ کلید: «نوع:شماره‌ی خودرو»
+function cmdAgeCarDetail(M, key) {
+  var p = String(key).split(":");
+  return {
+    rows: cmdOpenRows(M, p[0]).filter(function (x) {
+      return String(x.car) === p.slice(1).join(":");
+    }),
+    title: "موارد باز خودرو " + p.slice(1).join(":"),
+  };
 }
 
 /* ═════════════════════════════════════════════════
@@ -41655,7 +42465,7 @@ function cmdFlowCard(M) {
   return (
     '<section class="cmd-flow">' +
     cmdCardTitle(
-      "LINE FLOW",
+      "جریان خط",
       "جریان خودرو بین ایستگاه‌ها",
       '<span class="cmd-outline-tag">' + cmdNum(CMD_FLOW.days) + " روز اخیر</span>",
     ) +
@@ -41840,7 +42650,7 @@ function cmdBacklogCard(M) {
   return (
     '<section class="cmd-backlog">' +
     cmdCardTitle(
-      "OPEN SHORTAGE BACKLOG",
+      "پیگیری کسری",
       "انباشت کسری‌های باز",
       '<span class="cmd-outline-tag">' + cmdNum(CMD_BACKLOG.days) + " روز اخیر</span>",
     ) +
@@ -42115,7 +42925,7 @@ function cmdRepStationCard(R, st, cars) {
   var by = dayByStation(R);
   return (
     '<div class="cmd-rep-card">' +
-    cmdCardTitle("STATIONS", "ایستگاه‌ها: روز و ماه", "") +
+    cmdCardTitle("ایستگاه‌ها", "ایستگاه‌ها: روز و ماه", "") +
     '<div class="cmd-tablewrap"><table class="cmd-rep-table"><thead><tr><th>ایستگاه</th><th>ایراد روز</th><th>نمونه روز</th><th>کسری روز</th><th>ایراد ماه</th><th>DPU ماه</th></tr></thead><tbody>' +
     ASSEMBLY.map(function (k) {
       return cmdRepStationRow(k, by, st, cars);
@@ -42193,7 +43003,7 @@ function cmdRepAcCard(y, m, d) {
   var s = cmdRepAcStats(y, m, d);
   return (
     '<div class="cmd-rep-card">' +
-    cmdCardTitle("AIR CONDITIONING", "گاز کولر (نهایی بالا)", "") +
+    cmdCardTitle("کولر", "گاز کولر (نهایی بالا)", "") +
     '<div class="cmd-tablewrap"><table class="cmd-rep-table"><thead><tr><th>گزینه</th><th>روز</th><th>ماه</th></tr></thead><tbody>' +
     CMD_REP_AC.map(function (row) {
       return (
@@ -42242,7 +43052,7 @@ function cmdReportSection() {
   return (
     '<section class="cmd-report">' +
     cmdCardTitle(
-      "CALENDAR REPORT",
+      "گزارش تقویمی",
       "گزارش تقویمی " + faDigits(d) + " " + JALALI_MONTHS[m - 1] + " " + yearLabel(y),
       "",
     ) +
@@ -42622,6 +43432,9 @@ var SET_PAGES = [
   ["mgr", "users", "سمت‌ها و بخش‌های مدیریتی", "فهرست فرم افزودن کاربر", mgrCard],
   ["mark", "bolt", "نشانه‌ی کسری باز", "بارگذاری سبک", markCard],
   ["ai", "sliders", "هوش مصنوعی داشبورد", "فعال یا غیرفعال", aiCard],
+  ["names", "sliders", "نام‌ها و عنوان‌ها", "ایستگاه‌ها، محصول‌ها، نوع سوخت", sysNamesCards],
+  ["flags", "sliders", "کلیدهای ویژگی‌ها", "حفاظت از مشتری، نمونه‌زنی، هوش مصنوعی", sysFlagsCard],
+  ["backup", "database", "پشتیبان و سابقه‌ی تغییرها", "فایل پشتیبان، بازگرداندن", sysBackupPage],
 ];
 
 /* ════════════════════════════════════════════════════════════
@@ -43696,7 +44509,7 @@ function listK(k) {
 /* ویرایش فهرست‌ها در «فهرست‌ها» (فقط مدیر)؛ هر گروه اگر عمل را رسیدگی کرد true برمی‌گرداند */
 function lsAction(a, el) {
   if (!S.isOwner) return false;
-  return lsListEdit(a, el) || lsSettingEdit(a, el) || lsItemEdit(a, el) || lsShortageEdit(a, el);
+  return sysEdit(a, el) || lsListEdit(a, el) || lsSettingEdit(a, el) || lsItemEdit(a, el) || lsShortageEdit(a, el);
 }
 
 function lsListEdit(a, el) {
@@ -44878,6 +45691,346 @@ function submitNumberLengths() {
   }, "بازه‌ها ذخیره شد");
 }
 
+/* تنظیمات مرکزی (مدیر): نام‌ها، کلیدهای ویژگی، سابقه‌ی تغییر و پشتیبان.
+   همه در رکورد «فهرست‌ها» (__lists) زیر کلیدهای sys / sysHist / sysUndo ذخیره می‌شود. */
+
+var SYS_NAME_DEF = {
+  st: JSON.parse(JSON.stringify(STATION_NAME)),
+  prod: { padra: "پادرا پلاس", ex: "اکستند (ZAMYAD EX)" },
+  fuel: { single: "تک‌سوز", dual: "دوگانه‌سوز" },
+};
+var SYS_PROD_FULL_DEF = PRODF.padra;
+var SYS_NAME_GROUPS = [
+  ["st", "نام ایستگاه‌ها", "این نام‌ها در ورود، گزارش‌ها، فهرست‌ها و داشبورد دیده می‌شوند."],
+  ["prod", "نام محصول‌ها", "نام کوتاه محصول در سربرگ برگه‌ها، پرونده‌ی خودرو و گزارش‌ها."],
+  ["fuel", "نام نوع سوخت", "برچسب سوخت در انتخاب سوخت، سربرگ برگه و صفحه‌ی تأیید."],
+];
+var SYS_FLAGS = [
+  ["cpf", "فرم حفاظت از مشتری", "تب و فرم حفاظت از مشتری برای کاربران؛ داده‌ها می‌ماند."],
+  ["smp", "نمونه‌زنی", "تب نمونه‌زنی و ثبت نمونه برای کاربران؛ مدیر همچنان داده‌ها را می‌بیند."],
+  ["ai", "هوش مصنوعی داشبورد", "مشاور مدیریت و گزارش روزانه‌ی آن."],
+];
+var SYS_HIST_MAX = 10;
+
+function sysData() {
+  return (S.lists && S.lists.sys) || {};
+}
+
+function sysName(group, key) {
+  var o = sysData().names;
+  return (o && o[group] && o[group][key]) || SYS_NAME_DEF[group][key] || "";
+}
+
+function fuelName(v) {
+  return v === "single" || v === "dual" ? sysName("fuel", v) : "";
+}
+
+function sysOn(k) {
+  if (k === "ai") return aiEnabled();
+  var f = sysData().flags;
+  return !(f && f[k] === false);
+}
+
+// نام‌های ذخیره‌شده را روی جدول‌های ثابت برنامه می‌نشاند (با هر بار رسیدن داده)
+function applySysNames() {
+  Object.keys(SYS_NAME_DEF.st).forEach(function (k) {
+    STATION_NAME[k] = sysName("st", k);
+  });
+  PRODF.padra = sysData().names && sysData().names.prod && sysData().names.prod.padra ? sysName("prod", "padra") : SYS_PROD_FULL_DEF;
+  PRODF.ex = sysName("prod", "ex");
+}
+
+function cleanName(v) {
+  return String(v || "")
+    .replace(/[<>&"'`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
+
+/* ── ذخیره با سابقه‌ی قابل‌بازگشت ── */
+
+function sysSnapshot(c) {
+  return JSON.parse(JSON.stringify({ sys: c.sys || {}, ai: c.ai || null }));
+}
+
+function sysSave(mut, what) {
+  return lsSave(function (c) {
+    var snap = sysSnapshot(c),
+      err = mut(c);
+    if (err) return err;
+    c.sysHist = (c.sysHist || [])
+      .concat([{ at: nowIso(), by: S.user ? S.user.name : "", what: what, snap: snap }])
+      .slice(-SYS_HIST_MAX);
+  }, what);
+}
+
+/* ── نام‌ها ── */
+
+function sysNameRows(g) {
+  var def = SYS_NAME_DEF[g[0]];
+  return Object.keys(def)
+    .map(function (k) {
+      var cur = (sysData().names && sysData().names[g[0]] && sysData().names[g[0]][k]) || "";
+      return (
+        '<label class="f sysrow"><span>' + esc(def[k]) + '</span><input class="in" id="sysn_' + g[0] + "_" + k +
+        '" maxlength="40" autocomplete="off" placeholder="' + esc(def[k]) + '" value="' + esc(cur) + '"></label>'
+      );
+    })
+    .join("");
+}
+
+function sysNamesCards() {
+  return SYS_NAME_GROUPS.map(function (g) {
+    return mgCard(
+      "sliders",
+      g[1],
+      g[2] + " خالی‌گذاشتن یعنی نام پیش‌فرض.",
+      '<div class="mgform">' + sysNameRows(g) +
+        '<div class="mgactions"><button class="btn primary" data-act="lssysnames" data-g="' + g[0] + '">ذخیره</button>' +
+        '<button class="btn" data-act="lssysreset" data-g="' + g[0] + '">بازگشت به پیش‌فرض</button></div></div>',
+    );
+  }).join("");
+}
+
+function sysReadNames(g) {
+  var out = {};
+  Object.keys(SYS_NAME_DEF[g]).forEach(function (k) {
+    var v = cleanName(fieldValue("sysn_" + g + "_" + k));
+    if (v && v !== SYS_NAME_DEF[g][k]) out[k] = v;
+  });
+  return out;
+}
+
+// دو مورد هم‌گروه نباید نام یکسان بگیرند
+function sysNamesDuplicate(g, names) {
+  var seen = {},
+    dup = "";
+  Object.keys(SYS_NAME_DEF[g]).forEach(function (k) {
+    var v = names[k] || SYS_NAME_DEF[g][k];
+    if (seen[v]) dup = v;
+    seen[v] = 1;
+  });
+  return dup;
+}
+
+function sysSaveNames(g) {
+  var names = sysReadNames(g),
+    dup = sysNamesDuplicate(g, names);
+  if (dup) {
+    toast("نام «" + dup + "» دوبار آمده؛ نام‌ها باید با هم فرق داشته باشند.");
+    return true;
+  }
+  sysSave(function (c) {
+    c.sys = c.sys || {};
+    c.sys.names = c.sys.names || {};
+    c.sys.names[g] = names;
+  }, "تغییر «" + sysGroupTitle(g) + "»");
+  return true;
+}
+
+function sysResetNames(g) {
+  sysSave(function (c) {
+    c.sys = c.sys || {};
+    c.sys.names = c.sys.names || {};
+    delete c.sys.names[g];
+  }, "بازگشت «" + sysGroupTitle(g) + "» به پیش‌فرض");
+  return true;
+}
+
+function sysGroupTitle(g) {
+  return SYS_NAME_GROUPS.filter(function (x) {
+    return x[0] === g;
+  })[0][1];
+}
+
+/* ── کلیدهای ویژگی‌ها ── */
+
+function sysFlagsCard() {
+  return mgCard(
+    "sliders",
+    "کلیدهای ویژگی‌ها",
+    "ویژگی خاموش‌شده برای همه پنهان می‌شود؛ داده‌های ثبت‌شده پاک نمی‌شوند و با روشن‌کردن دوباره برمی‌گردند.",
+    '<div class="mgform"><div class="mgperms">' +
+      SYS_FLAGS.map(function (f) {
+        return (
+          '<label class="mgperm"><span><b>' + f[1] + "</b><small>" + f[2] + '</small></span><input type="checkbox" role="switch" id="sysf_' +
+          f[0] + '"' + (sysOn(f[0]) ? " checked" : "") + "></label>"
+        );
+      }).join("") +
+      '</div><div class="mgactions"><button class="btn primary" data-act="lssysflags">ذخیره</button></div></div>',
+  );
+}
+
+function sysSaveFlags() {
+  var on = {};
+  SYS_FLAGS.forEach(function (f) {
+    on[f[0]] = !!document.getElementById("sysf_" + f[0]).checked;
+  });
+  sysSave(function (c) {
+    c.sys = c.sys || {};
+    c.sys.flags = { cpf: on.cpf, smp: on.smp };
+    c.ai = { on: on.ai };
+  }, "تغییر کلیدهای ویژگی‌ها");
+  return true;
+}
+
+/* ── سابقه، پشتیبان و بازگشت ── */
+
+function sysHistRows() {
+  var h = (S.lists && S.lists.sysHist) || [];
+  if (!h.length) return '<p class="hint">هنوز تغییری ثبت نشده است.</p>';
+  return h
+    .map(function (x, i) {
+      return (
+        '<div class="mgu sysh"><span class="mgu-main"><b>' + esc(x.what) + "</b><small>" + esc(x.by || "") + " · " +
+        esc(fmtD.format(new Date(x.at))) + '</small></span><button class="btn sm" data-act="lssysrestore" data-i="' + i +
+        '">بازگرداندن به قبل از این</button></div>'
+      );
+    })
+    .reverse()
+    .join("");
+}
+
+function sysImportPanel() {
+  var p = S.sysImp;
+  if (!p) return "";
+  return (
+    '<div class="lsflagsave"><p><b>' + esc(p.name) + "</b> خوانده شد (" + faDigits(p.n) +
+    " بخش). با تأیید، همه‌ی تنظیمات و فهرست‌های فعلی با این فایل جایگزین می‌شود؛ حالت قبل نگه داشته می‌شود و می‌توانید برگردانید.</p>" +
+    '<div class="mgactions"><button class="btn primary" data-act="lssysimpok">بارگذاری و جایگزینی</button>' +
+    '<button class="btn" data-act="lssysimpno">انصراف</button></div></div>'
+  );
+}
+
+function sysBackupCard() {
+  var u = S.lists && S.lists.sysUndo;
+  return mgCard(
+    "database",
+    "پشتیبان تنظیمات",
+    "همه‌ی فهرست‌ها، نام‌ها و کلیدها را در یک فایل نگه دارید یا از فایل برگردانید.",
+    '<div class="mgform"><div class="mgactions"><button class="btn primary" data-act="lssysexport">دریافت فایل پشتیبان</button>' +
+      '<label class="btn" for="sys_file">بارگذاری از فایل</label><input type="file" id="sys_file" accept="application/json,.json" hidden></div>' +
+      sysImportPanel() +
+      (u
+        ? '<div class="lsflagsave"><p>پیش از آخرین بارگذاری فایل، حالت قبلی ذخیره شده است.</p><button class="btn" data-act="lssysundo">برگرداندن به قبل از بارگذاری</button></div>'
+        : "") +
+      "</div>",
+  );
+}
+
+function sysHistCard() {
+  return mgCard(
+    "database",
+    "سابقه‌ی تغییرها",
+    "ده تغییر آخر نام‌ها و کلیدها؛ هر کدام را می‌توان برگرداند (خودِ بازگرداندن هم ثبت می‌شود).",
+    '<div class="mgulist">' + sysHistRows() + "</div>",
+  );
+}
+
+function sysBackupPage() {
+  return sysBackupCard() + sysHistCard();
+}
+
+function sysExport() {
+  var o = JSON.parse(JSON.stringify(S.lists || {}));
+  ["id", "updatedAt", "updatedBy", "sysHist", "sysUndo"].forEach(function (k) {
+    delete o[k];
+  });
+  o._mohr = 1;
+  saveFile("mohr-settings-" + nowIso().slice(0, 10) + ".json", new Blob([JSON.stringify(o, null, 1)], { type: "application/json" }));
+  return true;
+}
+
+function sysReadFile(input) {
+  var f = input.files && input.files[0];
+  input.value = "";
+  if (!f) return;
+  if (f.size > 1048576) return toast("فایل بزرگ‌تر از ۱ مگابایت است.");
+  var r = new FileReader();
+  r.onload = function () {
+    var o = sysParseBackup(String(r.result || ""));
+    if (!o) return toast("این فایل پشتیبان تنظیمات «مُهر» نیست.");
+    S.sysImp = { name: f.name, obj: o, n: Object.keys(o).length - 1 };
+    render();
+  };
+  r.readAsText(f);
+}
+
+function sysParseBackup(txt) {
+  try {
+    var o = JSON.parse(txt);
+    return o && typeof o === "object" && !Array.isArray(o) && o._mohr === 1 ? o : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function sysApplyImport() {
+  var imp = S.sysImp && S.sysImp.obj;
+  if (!imp) return true;
+  S.sysImp = null;
+  lsSave(function (c) {
+    var old = JSON.parse(JSON.stringify(c));
+    delete old.sysUndo;
+    Object.keys(c).forEach(function (k) {
+      delete c[k];
+    });
+    Object.assign(c, JSON.parse(JSON.stringify(imp)), { sysHist: old.sysHist || [], sysUndo: old });
+    delete c._mohr;
+    c.items = c.items || {};
+    c.short = c.short || {};
+    if (!c.ng) c.ng = null;
+  }, "بارگذاری تنظیمات از فایل پشتیبان");
+  return true;
+}
+
+function sysUndoImport() {
+  lsSave(function (c) {
+    var old = c.sysUndo;
+    if (!old) return "حالت قبلی در دسترس نیست.";
+    var hist = c.sysHist || [];
+    Object.keys(c).forEach(function (k) {
+      delete c[k];
+    });
+    Object.assign(c, old, { sysHist: hist });
+    c.items = c.items || {};
+    c.short = c.short || {};
+    if (!c.ng) c.ng = null;
+  }, "برگرداندن به قبل از بارگذاری فایل");
+  return true;
+}
+
+function sysRestore(i) {
+  var h = (S.lists && S.lists.sysHist) || [],
+    e = h[i];
+  if (!e) return true;
+  sysSave(function (c) {
+    c.sys = JSON.parse(JSON.stringify(e.snap.sys || {}));
+    if (e.snap.ai) c.ai = JSON.parse(JSON.stringify(e.snap.ai));
+    else delete c.ai;
+  }, "بازگرداندن به قبل از «" + e.what + "»");
+  return true;
+}
+
+/* ── اقدام‌ها ── */
+
+function sysEdit(a, el) {
+  if (a === "lssysnames") return sysSaveNames(el.getAttribute("data-g"));
+  if (a === "lssysreset") return sysResetNames(el.getAttribute("data-g"));
+  if (a === "lssysflags") return sysSaveFlags();
+  if (a === "lssysrestore") return sysRestore(+el.getAttribute("data-i"));
+  if (a === "lssysexport") return sysExport();
+  if (a === "lssysimpok") return sysApplyImport();
+  if (a === "lssysimpno") {
+    S.sysImp = null;
+    render();
+    return true;
+  }
+  if (a === "lssysundo") return sysUndoImport();
+  return false;
+}
+
 /* ════════════════════════════════════════════════════════════
    فصل 70 — اسکنر بارکد دوربین
    اسکن زنده با BarcodeDetector و ZXing، تشخیص بارکد، بازگشت به فرم.
@@ -45478,6 +46631,7 @@ document.addEventListener("input", function (ev) {
 
 document.addEventListener("change", function (ev) {
   var t = ev.target;
+  if (t && t.id === "sys_file" && S.isOwner) return sysReadFile(t);
   if (t && t.id === "ukind" && S.isOwner) {
     S.ukind = t.value;
     S.formErr = "";
