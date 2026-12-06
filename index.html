@@ -14053,20 +14053,247 @@ button.cmd-chip,
   }
 }
 
-/* ردیف آخر ایستگاه‌ها همیشه پر می‌شود (بدون خانهٔ خالی) */
-.mohr-cmd .cmd-rail > .cmd-stage:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+/* ایستگاه‌ها: شبکهٔ ستون‌های ثابت؛ همهٔ کاشی‌ها هم‌عرض و هم‌ارتفاع */
+.mohr-cmd .cmd-rail {
+  --cols: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 8px;
+}
+.mohr-cmd .cmd-rail > .cmd-stage {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
 }
 @media (min-width: 560px) {
   .mohr-cmd .cmd-rail {
-    display: flex;
-    flex-wrap: wrap;
+    --cols: 4;
     gap: 12px;
   }
-  .mohr-cmd .cmd-rail > .cmd-stage {
-    flex: 1 1 130px;
+}
+@media (min-width: 900px) {
+  .mohr-cmd .cmd-rail {
+    --cols: 6;
+  }
+}
+.mohr-cmd .cmd-stage-sum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 1px dashed #d9b45f;
+  border-radius: 12px;
+  text-align: center;
+  color: inherit;
+}
+.mohr-cmd .cmd-stage-sum strong {
+  font-size: 26px;
+}
+.mohr-cmd .cmd-stage-sum small {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+/* تصویر هر فضا همیشه در گوشهٔ چپ سربرگ و هم‌موضوع با عنوان */
+.mohr-cmd .cmd-brand {
+  padding-inline-end: 24px;
+}
+.mohr-cmd .cmd-brand > .cmd-art {
+  position: absolute;
+  left: 18px;
+  bottom: 0;
+  top: auto;
+  display: block;
+  width: 190px;
+  margin: 0;
+  order: 0;
+  pointer-events: none;
+}
+.mohr-cmd .cmd-brand {
+  padding-left: 230px;
+  min-height: 130px;
+}
+@media (max-width: 720px) {
+  .mohr-cmd .cmd-brand {
+    padding-left: 112px;
+    min-height: 96px;
+  }
+  .mohr-cmd .cmd-brand > .cmd-art {
+    display: block;
+    left: 8px;
+    width: 96px;
+    max-width: 96px;
+  }
+}
+
+/* زیرتب‌ها و فیلترهای گزارش‌ها: هم‌اندازه و مرتب، ردیف آخر کامل پر می‌شود */
+.mohr-cmd .subtabs,
+.mohr-cmd .dchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow: visible;
+}
+.mohr-cmd .subtabs > .subtab,
+.mohr-cmd .dchips > .pick {
+  flex: 1 1 calc(33% - 8px);
+  min-width: 96px;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+.mohr-cmd .dchips > .pick:nth-last-child(-n + 2):nth-child(odd):last-child {
+  flex-basis: 100%;
+}
+@media (max-width: 420px) {
+  .mohr-cmd .dchips > .pick {
+    flex-basis: calc(50% - 8px);
+  }
+}
+
+/* ── v167.179 — مرکز تحلیل و مشاور: چیدمان بدون جای خالی در صفحهٔ عریض ── */
+@media (min-width: 900px) {
+  .mohr-cmd .cmd-analytics {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .mohr-cmd .cmd-analytics > * {
+    grid-column: 1 / -1;
     min-width: 0;
   }
+  .mohr-cmd .cmd-analytics > .cmd-model-matrix {
+    order: 1;
+    grid-column: span 7;
+    grid-row: span 2;
+  }
+  .mohr-cmd .cmd-analytics > .cmd-patterns {
+    order: 2;
+    grid-column: span 5;
+  }
+  .mohr-cmd .cmd-analytics > .cmd-shifts {
+    order: 3;
+    grid-column: span 5;
+  }
+  .mohr-cmd .cmd-analytics > .cmd-trend {
+    order: 4;
+    grid-column: span 7;
+  }
+  .mohr-cmd .cmd-analytics > .cmd-hourly {
+    order: 5;
+    grid-column: span 7;
+  }
+  .mohr-cmd .cmd-analytics > .cmd-resolution {
+    order: 6;
+    grid-column: span 5;
+    grid-row: span 2;
+  }
+  .mohr-cmd .cmd-analytics > .cmd-report {
+    order: 7;
+  }
+
+  .mohr-cmd .cmd-ai-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .mohr-cmd .cmd-ai-layout > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .mohr-cmd .cmd-ai-layout > .cmd-ai-brief {
+    order: 1;
+    grid-column: span 7;
+    grid-row: span 2;
+  }
+  .mohr-cmd .cmd-ai-layout > .cmd-handover {
+    order: 2;
+    grid-column: span 5;
+  }
+  .mohr-cmd .cmd-ai-layout > .cmd-ai-assurance {
+    order: 3;
+    grid-column: span 5;
+  }
+  .mohr-cmd .cmd-ai-layout > .cmd-daily {
+    order: 4;
+  }
+  .mohr-cmd .cmd-ai-layout > .cmd-question {
+    order: 5;
+    grid-column: span 5;
+  }
+  .mohr-cmd .cmd-ai-layout > .ai90-panel {
+    order: 6;
+    grid-column: span 7;
+  }
+  .mohr-cmd .cmd-ai-layout > .cmd-ui-section {
+    order: 7;
+    grid-column: span 6;
+  }
+}
+
+/* جست‌وجوی فهرست پیگیری: فیلد و دکمه در یک ردیف */
+@media (min-width: 700px) {
+  .mohr-cmd form[data-form="dashq"] {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .mohr-cmd form[data-form="dashq"] .grow {
+    flex: 1 1 auto;
+  }
+  .mohr-cmd form[data-form="dashq"] button {
+    flex: 0 0 140px;
+    margin: 0;
+    min-height: 48px;
+  }
+}
+
+/* ── v167.181 — ستون راست/چپ بدون جای خالی؛ بندهای باز در ردیف کامل ── */
+.mohr-cmd .cmd-col {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.mohr-cmd .cmd-col > section {
+  width: 100%;
+  margin: 0;
+}
+.mohr-cmd .cmd-executive > .cmd-flow {
+  grid-column: 1 / -1;
+}
+@media (min-width: 900px) {
+  .mohr-cmd .cmd-executive > .cmd-decision {
+    align-self: stretch;
+  }
+  .mohr-cmd .cmd-age > .cmd-acc[open] {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 899px) {
+  .mohr-cmd .cmd-col {
+    gap: 12px;
+  }
+}
+
+.mohr-cmd {
+  overflow-x: clip;
+}
+
+/* گزارش تقویمی همیشه تمام‌عرض (قاعدهٔ section ستون یک‌تایی را خنثی می‌کند) */
+.mohr-cmd .cmd-analytics > .cmd-report {
+  grid-column: 1 / -1;
 }
 
 </style>
@@ -14090,7 +14317,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.178";
+var APP_VER = "v167.181";
 
 var AUTH_FN = "";
 
@@ -33796,14 +34023,16 @@ function dashFollowKinds(R) {
   R.openList.forEach(function (x) {
     n[x.it.r]++;
   });
+  n.cpf = dashCpfRows("").length;
   return [["", "همه (" + faDigits(R.openList.length) + ")"]].concat(
     [
       ["ng", "ایرادها"],
       ["shortage", "کسری‌ها"],
       ["sample", "قطعه‌ی نمونه"],
+      ["cpf", "حفاظت از مشتری"],
     ]
       .filter(function (k) {
-        return n[k[0]] > 0;
+        return n[k[0]] > 0 || k[0] === "cpf";
       })
       .map(function (k) {
         return [k[0], k[1] + " (" + faDigits(n[k[0]]) + ")"];
@@ -33811,8 +34040,15 @@ function dashFollowKinds(R) {
   );
 }
 
+// فرم‌های حفاظت از مشتری که هنوز بسته نشده‌اند (با جست‌وجوی شماره خودرو)
+function dashCpfRows(q) {
+  return (S.cpfs || []).filter(function (f) {
+    return !f.closedAt && (!q || f.cars.some(function (c) { return String(c).indexOf(q) >= 0; }));
+  });
+}
+
 function dashFollowRows(R, F) {
-  var rows = F.ft
+  var rows = F.ft && F.ft !== "cpf"
       ? R.openList.filter(function (x) {
           return x.it.r === F.ft;
         })
@@ -33825,7 +34061,22 @@ function dashFollowRows(R, F) {
   return F.sort === "new" ? rows.slice().reverse() : rows;
 }
 
+function dashCpfCard(F, R) {
+  var rows = dashCpfRows(digits(F.q));
+  return (
+    '<div class="card"><h2>موارد نیازمند پیگیری (' + faDigits(rows.length) + ")</h2>" +
+    '<form data-form="dashq" class="row"><label class="f grow">جست‌وجوی شماره خودرو<input class="in num ltr" id="dq" inputmode="numeric" autocomplete="off" value="' +
+    esc(F.q) + '"></label><button class="btn" type="submit">جست‌وجو</button></form>' +
+    dashChips("ft", dashFollowKinds(R), F.ft) +
+    (rows.length
+      ? rows.map(function (f) { return '<div class="it' + (cpfStatus(f) === "expired" ? " ng" : "") + '" style="margin-top:10px">' + cpfSummary(f) + "</div>"; }).join("")
+      : '<p class="hint" style="margin:10px 0 0">فرم حفاظت از مشتری بازی نیست.</p>') +
+    "</div>"
+  );
+}
+
 function dashFollowCard(F, R, now) {
+  if (F.ft === "cpf") return dashCpfCard(F, R);
   var rows = dashFollowRows(R, F),
     shown = rows.slice(0, F.more);
   var h =
@@ -34456,16 +34707,31 @@ function dashLiveExport(L) {
   return out;
 }
 
+// هر نوع مورد باز در بخش جداگانه: ایراد، کسری، قطعهٔ نمونه، حفاظت از مشتری
+function dashFollowSections(R, now) {
+  var head = dashFollowExport({ openList: [] }, now)[0],
+    out = [];
+  [
+    ["ng", "ایرادهای باز"],
+    ["shortage", "کسری‌های باز"],
+    ["sample", "قطعه‌ی نمونه‌ی باز"],
+  ].forEach(function (k) {
+    var sub = { openList: R.openList.filter(function (x) { return x.it.r === k[0]; }) };
+    if (sub.openList.length)
+      out.push({ n: k[1] + " (" + faDigits(sub.openList.length) + ")", r: dashFollowExport(sub, now), w: [16, 24, 12, 40, 18, 14, 10, 18], h: [0] });
+  });
+  var cp = dashCpfRows("");
+  if (cp.length) {
+    var hd = ["شماره فرم", "وضعیت", "شرح ایراد", "اقدام حفاظت از مشتری", "اعتبار", "امضاها"];
+    out.push({ n: "حفاظت از مشتری (" + faDigits(cp.length) + ")", r: [hd].concat(cp.map(function (f) { return [f.no || "—", CPF_STATUS[cpfStatus(f)][0], f.defect || "—", f.action || "—", cpfValidity(f), cpfSlots(f).map(function (x) { var sg = cpfSigned(f, x.k); return x.label + ": " + (sg ? sg.by : "در انتظار امضا"); }).join("\n")]; })), w: [12, 12, 36, 36, 20, 36], h: [0] });
+  }
+  return out;
+}
+
 // بخش‌های فایل خروجی را آماده می‌کند
 function dashSections(F, R, now) {
   var sum = { n: "خلاصه", r: dashFilterRows(F, R, now), w: [28, 60], h: [0] };
-  return [sum].concat(dashLiveExport(dashLive(F, now))).concat([
-    {
-      n: "نیازمند پیگیری",
-      r: dashFollowExport(R, now),
-      w: [16, 24, 12, 40, 18, 14, 10, 18],
-      h: [0],
-    },
+  return [sum].concat(dashLiveExport(dashLive(F, now))).concat(dashFollowSections(R, now)).concat([
     {
       n: "ایستگاه‌ها",
       r: dashStationExport(R),
@@ -37883,7 +38149,7 @@ function ai90Panel(M) {
       })
       .join("") +
     "</details>" +
-    cmdAct("دریافت گزارش تحلیل AI", "cmdai90report", "", "cmd-secondary") +
+    cmdAct("دریافت گزارش تحلیل", "cmdai90report", "", "cmd-secondary") +
     "<p>سرویس مرکزی هوش مصنوعی در این بسته موجود و متصل نیست. مدل محلی، صف سروری، کنترل هویت و اتصال داده مرکزی نیازمند زیرساخت سازمانی هستند؛ تحلیل مرورگر جای امنیت سروری نیست.</p></section>"
   );
 }
@@ -37908,11 +38174,7 @@ function ai90ReportData(M) {
   };
 }
 function ai90Report() {
-  var json = JSON.stringify(ai90ReportData(cmdAnalyze(dashF())), null, 2);
-  saveFile(
-    "MOHR-AI-167.90-report.json",
-    new Blob([json], { type: "application/json;charset=utf-8" }),
-  );
+  cmdSaveDoc(cmdAnalyze(dashF()), "گزارش تحلیل هوشمند محلی مُهر", "analysis-report");
 }
 
 /* ═════════════════════════════════════════════════
@@ -37954,7 +38216,7 @@ var CMD_MODE_NAMES = {
   executive: "اتاق فرمان",
   analytics: "مرکز تحلیل",
   ai: "مشاور مدیریت",
-  legacy: "گزارش‌ها و ابزارهای موجود",
+  legacy: "گزارش‌ها و ابزارها",
 };
 // [نام حالت، شماره، عنوان انگلیسی، عنوان فارسی] برای نوار سه‌تایی بالای صفحه
 var CMD_NAV = [
@@ -38199,7 +38461,31 @@ function cmdArtAi() {
   );
 }
 
-var CMD_ART = { executive: cmdArtFactory, analytics: cmdArtAnalytics, ai: cmdArtAi };
+// برگهٔ گزارش با ردیف‌های متن، نمودار کوچک و پیکان خروجی
+function cmdArtReport() {
+  var rows = "";
+  [34, 50, 66].forEach(function (y) {
+    rows += cmdArtLine(70, y, 130, y, CMD_ART_ICE, 3);
+  });
+  return (
+    '<rect x="56" y="12" width="92" height="108" rx="8" fill="#1c4a78" stroke="' +
+    CMD_ART_ICE +
+    '" stroke-width="2"/>' +
+    rows +
+    '<rect x="70" y="86" width="10" height="22" rx="2" fill="' + CMD_ART_GOLD + '"/>' +
+    '<rect x="88" y="76" width="10" height="32" rx="2" fill="' + CMD_ART_ICE + '"/>' +
+    '<rect x="106" y="94" width="10" height="14" rx="2" fill="' + CMD_ART_GOLD + '"/>' +
+    cmdArtDot(158, 92, 20, CMD_ART_GOLD) +
+    '<path d="M158 82 v16 m-7 -7 l7 7 l7 -7" fill="none" stroke="#0a1b2d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+  );
+}
+
+var CMD_ART = {
+  executive: cmdArtFactory,
+  analytics: cmdArtAnalytics,
+  ai: cmdArtAi,
+  legacy: cmdArtReport,
+};
 
 // تصویر تزئینی بالای صفحه‌ی هر فضا را برمی‌گرداند
 function cmdHeroArt(mode) {
@@ -38343,10 +38629,12 @@ function cmdExecutive(F, M, L) {
     '<div class="cmd-executive">' +
     cmdFactoryCard(M, L, focus) +
     cmdDecisionCard(M) +
+    '<div class="cmd-col">' +
     cmdOperationsCard(L) +
+    cmdBacklogCard(M) +
+    "</div>" +
     cmdAgeCard(F, M) +
     cmdFlowCard(M) +
-    cmdBacklogCard(M) +
     "</div>"
   );
 }
@@ -38400,6 +38688,19 @@ function cmdStageText(s, shorts) {
   return s.cars ? "فاقد مورد باز در فیلتر" : "بدون ثبت در بازه";
 }
 
+// کاشی جمع کل؛ ردیف آخر را کامل و هم‌اندازه می‌کند
+function cmdStageSummary(M) {
+  return (
+    '<div class="cmd-stage cmd-stage-sum"><b>جمع همه ایستگاه‌ها</b><strong>' +
+    cmdNum(M.cars) +
+    " <small>خودرو</small></strong><small>" +
+    cmdNum(M.open.length) +
+    " ایراد باز · " +
+    cmdNum(M.short.length) +
+    " کسری باز</small></div>"
+  );
+}
+
 // یک دکمه‌ی هم‌اندازه برای هر ایستگاه؛ نوار طلایی یعنی در بازه ثبت دارد
 function cmdStationRail(M, focus) {
   var stages = M.keys.map(function (k, i) {
@@ -38424,6 +38725,7 @@ function cmdStationRail(M, focus) {
       'aria-pressed="' + (focus === k) + '"',
     );
   });
+  if (stages.length > 6) stages.push(cmdStageSummary(M));
   return (
     '<div class="cmd-rail-wrap" role="group" aria-label="ایستگاه‌های مجاز"><div class="cmd-rail">' +
     stages.join("") +
@@ -38851,7 +39153,7 @@ function cmdSourceRow(src) {
 function cmdSourceLabel(src) {
   var x = cmdSourceRow(src);
   if (x && x.r && SHEETS[x.r.sheet]) {
-    var parts = ["خودرو " + x.car, SHEETS[x.r.sheet].name];
+    var parts = ["خودرو " + cmdDigits(x.car), SHEETS[x.r.sheet].name];
     if (x.it) parts.push((x.it.r === "shortage" ? "کسری: " : "ایراد: ") + dashDesc(x));
     if (x.it && x.open) parts.push(elapsedTxt(Date.now() - x.ms) + " باز");
     return parts.join(" — ");
@@ -38930,7 +39232,9 @@ function cmdBriefSection(M) {
     ' ایراد رفع‌شده در بازه ثبت شده است.</p><p class="cmd-note">این متن از قواعد محلی تولید شده است؛ نتیجه مدل زبانی یا تحلیل کامل کارخانه نیست.</p><div class="cmd-suggestions">' +
     cmdSuggestionsHtml(M) +
     '</div><div class="cmd-ai-actions">' +
-    cmdAct("دریافت گزارش و شواهد JSON", "cmdbrief", "", "cmd-primary") +
+    cmdAct("دریافت گزارش مدیریتی", "cmdbrief", "", "cmd-primary") +
+    cmdAct("کپی خلاصهٔ متنی", "cmdbriefcopy", "", "cmd-secondary") +
+    cmdAct("خروجی فنی (JSON)", "cmdbriefjson", "", "cmd-secondary") +
     cmdAct("بازخورد: مفید بود", "cmdfeedback", "yes", "cmd-secondary") +
     cmdAct("نیاز به بازبینی", "cmdfeedback", "no", "cmd-secondary") +
     '</div><p class="cmd-note">بازخورد فقط در همین مرورگر ذخیره می‌شود. گزارش زمان‌بندی‌شده سازمانی هنوز متصل نیست.</p></section>'
@@ -39196,6 +39500,12 @@ function cmdAskGateway(F) {
 }
 
 function cmdDownloadBrief(F) {
+  cmdSaveDoc(cmdAnalyze(F), "گزارش مدیریتی مُهر", "management-report");
+  return false;
+}
+
+// خروجی فنی (JSON) برای سامانه‌های دیگر
+function cmdDownloadBriefJson(F) {
   var brief = cmdBrief(cmdAnalyze(F)),
     day = new Date().toISOString().slice(0, 10);
   saveFile(
@@ -39269,6 +39579,11 @@ var CMD_ACTIONS = {
     return true;
   },
   cmdbrief: cmdDownloadBrief,
+  cmdbriefjson: cmdDownloadBriefJson,
+  cmdbriefcopy: function (F) {
+    cmdCopyText(cmdDocText(cmdAnalyze(F)));
+    return false;
+  },
   cmdfeedback: function (F, el, value) {
     cmdFeedback(cmdAnalyze(F), value);
     return false;
@@ -41306,7 +41621,7 @@ function ai121Panel(F, M) {
         ]
           .map(ai121ReportButton)
           .join("") +
-        cmdAct("دریافت سوابق تحلیل همین نشست", "cmdai4history", "", "cmd-secondary") +
+        cmdAct("دریافت سوابق تحلیل همین نشست (فنی)", "cmdai4history", "", "cmd-secondary") +
         "</div><p>" +
         cmdNum(AI121.history.length) +
         " تحلیل در حافظه همین نشست؛ حداکثر ۱۲ تحلیل. با تغییر کاربر یا دامنه مجوز پاک می‌شود؛ جایگزین آرشیو سازمانی نیست.</p>" +
@@ -41568,14 +41883,8 @@ CMD_ACTIONS.cmdai4report = function (F, el, value) {
     toast("دوره گزارش معتبر نیست");
     return false;
   }
-  var M = ai121Metrics(F, value, Date.now()),
-    p = ai121Pack(F, M);
-  p.existingAnalysis = cmdBrief(M);
-  p.existingAnalysis.scope = p.scope;
-  saveFile(
-    "MOHR-AI-" + value + ".json",
-    new Blob([JSON.stringify(p, null, 2)], { type: "application/json;charset=utf-8" }),
-  );
+  var M = ai121Metrics(F, value, Date.now());
+  cmdSaveDoc(M, "گزارش تحلیل هوشمند مُهر", "analysis-" + value);
   return false;
 };
 CMD_ACTIONS.cmdai4history = function () {
@@ -42130,6 +42439,13 @@ function cmdAttentionHtml(M) {
    در یکی از بازه‌های ماهانه قرار می‌گیرد.
    ══════════════════════════════════════════════════ */
 
+// ارقام فارسی بدون جداکننده‌ی هزارگان (برای شماره‌ی خودرو)
+function cmdDigits(v) {
+  return String(v).replace(/\d/g, function (d) {
+    return "۰۱۲۳۴۵۶۷۸۹"[d];
+  });
+}
+
 var CMD_AGE_FRESH_DAYS = 7;
 // [از روز، تا روز، عنوان]
 var CMD_AGE_BANDS = [
@@ -42190,7 +42506,7 @@ function cmdAgeCarRow(kind, c, now) {
     })
     .join(" · ");
   return (
-    '<div class="cmd-agecar"><div><b>خودرو ' + esc(c.car) + "</b>" +
+    '<div class="cmd-agecar"><div><b>خودرو ' + cmdDigits(c.car) + "</b>" +
     "<p>ایستگاه‌ها: " + esc(stations) + "</p>" +
     "<p>قدیمی‌ترین مورد: " + elapsedTxt(now - c.oldest) + " باز · " + cmdNum(c.items) + " مورد</p></div>" +
     cmdDrill("جزئیات", "agecar", kind + ":" + c.car) +
@@ -42254,7 +42570,7 @@ function cmdAgeCard(F, M) {
     cmdAgeTabs(F, M, kind) +
     cmdAgeStations(M, kind, station) +
     '<p class="cmd-note">کمتر از ۱ هفته: ' + cmdNum(split.fresh.length) +
-    " خودرو (در بخش هشدارها). سن هر خودرو از قدیمی‌ترین مورد بازِ همین نوع حساب می‌شود.</p>" +
+    " خودرو (در بخش هشدارها). سن هر خودرو از قدیمی‌ترین مورد بازِ همین نوع حساب می‌شود. این فهرست همهٔ موارد باز را فارغ از بازهٔ زمانی بالا نشان می‌دهد.</p>" +
     split.bands.map(function (cs, i) {
       var b = cmdAgeBand(kind, i, cs, M.now);
       return cmdAcc(b.id, b.title, b.body, 0, i === firstOld);
@@ -42272,6 +42588,187 @@ function cmdAgeCarDetail(M, key) {
     }),
     title: "موارد باز خودرو " + p.slice(1).join(":"),
   };
+}
+
+/* ══════════════════════════════════════════════════
+   فصل 59پ — گزارش مدیریتی خوانا (HTML فارسی)
+   به‌جای فایل JSON فنی؛ ایراد و کسری جدا، مرجع‌ها فارسی.
+   ══════════════════════════════════════════════════ */
+
+var CMD_DOC_CSS =
+  "body{font-family:Tahoma,'Segoe UI',sans-serif;margin:0;padding:18px;background:#f3f6fa;color:#12293f;line-height:1.9}" +
+  ".pg{max-width:860px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px;padding-right:10px;border-right:5px solid #e1b66d}" +
+  ".hd{background:#12293f;color:#fff;border-radius:12px;padding:16px 18px}.hd p{margin:2px 0;font-size:13px;color:#d6e2ef}" +
+  ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}" +
+  ".k{background:#fff;border:1px solid #d3dce6;border-radius:10px;padding:10px 12px}.k b{display:block;font-size:26px}" +
+  ".k.ng{border-right:5px solid #c9302c}.k.sh{border-right:5px solid #d9690a}.k.ok{border-right:5px solid #1b8a4f}.k small{color:#4a5a6b}" +
+  "table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{border:1px solid #d3dce6;padding:6px 8px;text-align:right}th{background:#e9eff6}" +
+  ".s{background:#fff;border:1px solid #d3dce6;border-radius:10px;padding:10px 12px;margin:0 0 8px}.s h3{margin:0 0 4px;font-size:14px}.s p{margin:2px 0;font-size:13px}" +
+  ".r{font-size:12px;color:#4a5a6b;margin:2px 0}.n{font-size:12px;color:#4a5a6b}ul{margin:4px 0;padding-right:20px;font-size:13px}" +
+  "@media print{body{background:#fff}}";
+
+var CMD_DOC_LIMITS = [
+  "این گزارش فقط از داده‌های ثبت‌شده در همین دستگاه ساخته شده و تاریخچهٔ کامل کارخانه نیست.",
+  "موارد باز مربوط به ثبت‌های همان بازه است، نه کل ایرادهای باز تاریخی.",
+  "«رفع‌شده» بر اساس زمان رفع شمرده شده و تاریخچهٔ تغییر وضعیت بازسازی نمی‌شود.",
+  "شمارهٔ خودرو شناسهٔ ثبت‌شده است و شمار قطعی خودروهای فیزیکی نیست.",
+  "بازرس ثبت‌کننده، مسئول اقدام اصلاحی نیست و موعد اقدام در داده‌ها وجود ندارد.",
+  "تحلیل با قواعد محلی انجام شده؛ مدل هوش مصنوعی زنده یا اثبات علت در کار نبوده است.",
+];
+
+function cmdDocRows(rows) {
+  return rows
+    .map(function (r) {
+      return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+    })
+    .join("");
+}
+
+function cmdDocTable(head, rows) {
+  if (!rows.length) return '<p class="n">موردی برای نمایش نیست.</p>';
+  return (
+    "<table><thead><tr>" + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
+    "</tr></thead><tbody>" + cmdDocRows(rows) + "</tbody></table>"
+  );
+}
+
+function cmdDocHeader(M, title) {
+  var F = dashF(),
+    now = new Date(M.now).toISOString(),
+    who = S.user ? (S.user.id === "owner" ? "علی بابایی" : S.user.name) : "";
+  return (
+    '<div class="hd"><h1>' + esc(title) + "</h1>" +
+    "<p>تهیه‌کننده: " + esc(who) + "</p>" +
+    "<p>تاریخ تهیه: " + esc(dateOnly(now)) + "</p>" +
+    "<p>ساعت تهیه: " + esc(timeOnly(now)) + "</p>" +
+    "<p>بازه: از " + esc(dateOnly(new Date(M.period.from).toISOString())) + " تا " +
+    esc(dateOnly(new Date(M.period.to).toISOString())) + "</p>" +
+    "<p>ایستگاه: " + esc(F.station ? cmdStationName(F.station) : "همهٔ ایستگاه‌ها") +
+    " · محصول: " + esc(F.prod || "همهٔ محصولات") + "</p></div>"
+  );
+}
+
+function cmdDocSummary(M) {
+  var tile = function (cls, label, value, note) {
+    return '<div class="k ' + cls + '"><small>' + label + "</small><b>" + value + "</b><small>" + note + "</small></div>";
+  };
+  return (
+    "<h2>خلاصه</h2><div class=\"grid\">" +
+    tile("ng", "ایراد باز", cmdNum(M.open.length), "ایراد ثبت‌شده در بازه که هنوز باز است") +
+    tile("ok", "ایراد رفع‌شده", cmdNum(M.closed.length), "رفع‌شده در همین بازه") +
+    tile("sh", "کسری باز", cmdNum(M.short.length), "جدا از ایراد شمرده می‌شود") +
+    tile("", "خودروی ثبت‌شده", cmdNum(M.cars), "شناسه‌های یکتای بازه") +
+    "</div><p class=\"n\">ایراد به ازای ۱۰۰ خودرو: " + cmdNum(M.dpv100) +
+    (M.medianCloseHours != null ? " · میانهٔ زمان رفع: " + (M.medianCloseHours < 1 ? "کمتر از یک ساعت" : cmdNum(M.medianCloseHours) + " ساعت") : "") + "</p>"
+  );
+}
+
+function cmdDocSuggestions(M) {
+  if (!M.suggestions.length) return '<p class="n">پیشنهادی برای این دامنه تولید نشده است؛ نبود پیشنهاد به معنی نبود ریسک نیست.</p>';
+  return M.suggestions
+    .map(function (s) {
+      return (
+        '<div class="s"><h3>' + esc(s.title) + "</h3><p>" + esc(s.text) + "</p>" +
+        '<p class="r">مرجع‌ها (' + cmdNum(s.sources.length) + "): " +
+        s.sources.slice(0, 5).map(function (x) { return esc(cmdSourceLabel(x)); }).join(" | ") +
+        (s.sources.length > 5 ? " و …" : "") + "</p></div>"
+      );
+    })
+    .join("");
+}
+
+function cmdDocAttention(M) {
+  return cmdDocTable(
+    ["خودرو", "ایراد باز", "کسری باز", "ایستگاه‌ها", "قدیمی‌ترین مورد"],
+    cmdAttentionCars(M).map(function (a) {
+      return [
+        cmdDigits(a.g.car),
+        cmdNum(cmdKind(a.g.rows, "ng").length),
+        cmdNum(cmdKind(a.g.rows, "shortage").length),
+        esc(cmdStationCounts(a.g.rows)),
+        esc(elapsedTxt(a.oldest * 86400000)) + " باز",
+      ];
+    }),
+  );
+}
+
+function cmdDocAging(M) {
+  return CMD_AGE_KINDS.map(function (k) {
+    var split = cmdAgeSplit(cmdAgeCars(M, k[0], ""), M.now);
+    return (
+      "<h3 style=\"font-size:14px;margin:10px 0 4px\">" + k[1] + "</h3>" +
+      cmdDocTable(
+        ["بازه", "خودرو", "مورد"],
+        [["کمتر از ۱ هفته", cmdNum(split.fresh.length), cmdNum(cmdAgeItems(split.fresh))]].concat(
+          CMD_AGE_BANDS.map(function (b, i) {
+            return [b[2], cmdNum(split.bands[i].length), cmdNum(cmdAgeItems(split.bands[i]))];
+          }),
+        ),
+      )
+    );
+  }).join("");
+}
+
+function cmdDocPareto(M) {
+  return cmdDocTable(
+    ["ایراد", "ایستگاه", "تعداد", "خودرو", "سهم تجمعی"],
+    cmdParetoRows(M).map(function (r) {
+      return [
+        esc(r.g.label), esc(cmdStationName(r.g.station)), cmdNum(r.g.n),
+        cmdNum(Object.keys(r.g.cars).length), "٪" + cmdNum(r.share),
+      ];
+    }),
+  );
+}
+
+function cmdDocNotes(M) {
+  var items = [
+    "وضعیت داده: " + (M.coverage && M.coverage.label ? M.coverage.label : "کامل بودن تاریخچه احراز نشده است"),
+    "ناهنجاری: " + (M.anomaly && M.anomaly.reason ? M.anomaly.reason : "بررسی نشده"),
+    "پیش‌بینی: " + (M.forecast && M.forecast.reason ? M.forecast.reason : "فعال نیست"),
+  ].concat(CMD_DOC_LIMITS);
+  return "<ul>" + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+}
+
+// صفحه‌ی کامل گزارش؛ مستقل از برنامه و قابل باز کردن در هر مرورگر
+function cmdDocHtml(M, title) {
+  return (
+    '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) +
+    "</title><style>" + CMD_DOC_CSS + '</style></head><body><div class="pg">' +
+    cmdDocHeader(M, title) + cmdDocSummary(M) +
+    "<h2>پیشنهادها و هشدارها</h2>" + cmdDocSuggestions(M) +
+    "<h2>خودروهای نیازمند توجه</h2>" + cmdDocAttention(M) +
+    "<h2>ایرادها و کسری‌ها بر اساس مدت باز ماندن</h2><p class=\"n\">همهٔ موارد باز، فارغ از بازهٔ بالا.</p>" + cmdDocAging(M) +
+    "<h2>پرتکرارترین ایرادها</h2>" + cmdDocPareto(M) +
+    "<h2>توضیحات و محدودیت‌ها</h2>" + cmdDocNotes(M) +
+    "</div></body></html>"
+  );
+}
+
+function cmdSaveDoc(M, title, stem) {
+  var day = new Date(M.now).toISOString().slice(0, 10);
+  saveFile(
+    "MOHR-" + stem + "-" + day + ".html",
+    new Blob([cmdDocHtml(M, title)], { type: "text/html;charset=utf-8" }),
+  );
+}
+
+// خلاصه‌ی متنی کوتاه برای کپی و ارسال در پیام‌رسان
+function cmdDocText(M) {
+  return [
+    "گزارش مدیریتی مُهر — " + dateOnly(new Date(M.now).toISOString()),
+    "ایراد باز: " + cmdNum(M.open.length) + " | ایراد رفع‌شده: " + cmdNum(M.closed.length),
+    "کسری باز: " + cmdNum(M.short.length) + " | خودروی ثبت‌شده: " + cmdNum(M.cars),
+  ]
+    .concat(
+      cmdAttentionCars(M)
+        .slice(0, 3)
+        .map(function (a) {
+          return "خودرو " + cmdDigits(a.g.car) + ": " + cmdAttentionKinds(a.g.rows) + " — " + elapsedTxt(a.oldest * 86400000) + " باز";
+        }),
+    )
+    .join("\n");
 }
 
 /* ═════════════════════════════════════════════════
