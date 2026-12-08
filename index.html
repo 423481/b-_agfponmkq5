@@ -6985,7 +6985,7 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
     grid-column: 1/-1;
   }
 }
-@media (max-width: 760px) {
+@media (min-width: 0px) {
   #app[data-ce-design]:not([data-ce-design=""]) {
     display: flex;
     flex-direction: column;
@@ -7459,7 +7459,7 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 760px) {
+@media (min-width: 0px) {
   #app[data-ce-design]:not([data-ce-design=""]) > .top {
     flex-direction: row;
   }
@@ -7558,7 +7558,7 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
   min-height: clamp(240px, 40dvh, 420px);
   resize: vertical;
 }
-@media (max-width: 760px) {
+@media (min-width: 0px) {
   #app[data-ce-design]:not([data-ce-design=""]) .wiz {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -7629,7 +7629,7 @@ html[data-glove="1"] #app[data-ce-design]:not([data-ce-design=""]) .it .seg butt
 html[data-glove="1"] #app[data-ce-design]:not([data-ce-design=""]) .btn.sm {
   min-height: 52px;
 }
-@media (max-width: 760px) {
+@media (min-width: 0px) {
   #app[data-ce-design]:not([data-ce-design=""]):has(> .histstage) {
     display: flex;
     padding: 10px;
@@ -7686,7 +7686,7 @@ html[data-glove="1"] #app[data-ce-design]:not([data-ce-design=""]) .btn.sm {
 #app[data-ce-design]:not([data-ce-design=""]) .sxtop {
   margin-bottom: 16px;
 }
-@media (max-width: 760px) {
+@media (min-width: 0px) {
   #app[data-ce-design]:not([data-ce-design=""]) .stepcur.shs .chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
@@ -7723,7 +7723,7 @@ html[data-glove="1"] #app[data-ce-design]:not([data-ce-design=""]) .btn.sm {
   text-align: start;
   font-size: 13px;
 }
-@media (max-width: 760px) {
+@media (min-width: 0px) {
   #app[data-ce-design]:not([data-ce-design=""]) .top > .menu {
     inset-inline-end: 12px;
     top: calc(100% - 4px);
@@ -8711,7 +8711,7 @@ body:has(.lgp) {
 /* مرکز فرماندهی داشبورد (فایل‌های js/52 تا 55). فونت MOHRCEExport در 11-ce-workspace.css تعریف شده است. */
 /* در صفحه‌ی بزرگ، قاب برنامه برای مرکز فرماندهی پهن‌تر می‌شود */
 body:has(.mohr-cmd) .wrap {
-  max-width: 1480px;
+  max-width: var(--page-w);
 }
 
 .mohr-cmd {
@@ -13727,11 +13727,11 @@ body:has(.mohr-cmd) .wrap {
 /* ===== v170: چیدمان دسکتاپ مدیریت — عریض و چندستونه (گوشی دست‌نخورده) ===== */
 @media (min-width: 900px) {
   body:has(.mgpage) .wrap {
-    max-width: 1240px;
+    max-width: var(--page-w);
   }
   .mgpage {
     width: 100%;
-    max-width: 1180px;
+    max-width: var(--page-w);
     margin-inline: auto;
   }
   .mgpage .mghub {
@@ -14194,7 +14194,6 @@ button.cmd-chip,
   .mohr-cmd .cmd-analytics > .cmd-resolution {
     order: 6;
     grid-column: span 5;
-    grid-row: span 2;
   }
   .mohr-cmd .cmd-analytics > .cmd-report {
     order: 7;
@@ -14299,11 +14298,11 @@ button.cmd-chip,
 /* ── v167.181 — قاب یکسان در همهٔ تب‌ها، پروندهٔ ایستگاه هم‌قد، متن خواناتر ── */
 @media (min-width: 1000px) {
   .wrap {
-    max-width: 1480px;
+    max-width: var(--page-w);
   }
-  .wrap > :not(.top):not(.tabs):not(.testbar):not(.mohr-cmd) {
+  .wrap > :not(.top):not(.tabs):not(.testbar):not(.mohr-cmd):not(.lgp) {
     width: 100%;
-    max-width: 1000px;
+    max-width: var(--page-w);
     margin-inline: auto;
   }
 }
@@ -14527,8 +14526,9 @@ button.cmd-chip,
 }
 
 /* کارت‌های مرکز تحلیل به اندازه‌ی محتوای خودشان می‌مانند و فضای خالی کش نمی‌آید */
-.mohr-cmd .cmd-analytics { align-items: start; }
-.mohr-cmd .cmd-analytics > .cmd-report { align-self: stretch; }
+.mohr-cmd .cmd-analytics { align-items: stretch; }
+.mohr-cmd .cmd-analytics > section,
+.mohr-cmd .cmd-ai-layout > section { display: flex; flex-direction: column; }
 
 /* نمای ساده‌ی مدیر: فقط خلاصه و موارد نیازمند توجه */
 .mohr-cmd[data-simple="1"] .cmd-ribbon,
@@ -14549,6 +14549,114 @@ button.cmd-chip,
 .mohr-cmd[data-meeting="1"] .cmd-summary { font-size: 1.35em; }
 .mohr-cmd[data-meeting="1"] .cmd-alert h3 { font-size: 1.15em; }
 .mohr-cmd[data-simple="1"] .cmd-executive { display: block; }
+
+/* ===== v167.190: منوی اصلی خواناتر، رنگ فولادی، سلسله‌مراتب متن ===== */
+.mohr-cmd .cmd-modes { gap: 10px; padding: 10px; background: linear-gradient(135deg, #eaf1f8, #dbe7f3); border-color: #b9cde2; }
+.mohr-cmd .cmd-mode { min-height: 76px; column-gap: 14px; padding: 12px 20px; background: #fff; border: 1.5px solid #c3d4e6; color: #1d3b5a; }
+.mohr-cmd .cmd-mode > span { font-size: 15px; opacity: 1; color: #3d6a96; }
+.mohr-cmd .cmd-mode > b { font: 800 19px/1.5 Tahoma, Arial, sans-serif; letter-spacing: 0; }
+.mohr-cmd .cmd-mode > small { font-size: 15px; font-weight: 600; opacity: .85; margin-top: 2px; }
+.mohr-cmd .cmd-mode:hover { background: #f1f7fd; border-color: #4a7bab; }
+.mohr-cmd .cmd-mode[aria-pressed="true"] > b { font-size: 20px; }
+.mohr-cmd .cmd-analytics > section,
+.mohr-cmd .cmd-ai-layout > section { background: linear-gradient(180deg, #f3f8fd 0, #fff 90px); border: 1px solid #c3d4e6; border-top: 4px solid #3d6a96; box-shadow: 0 2px 8px #1d3b5a14; }
+.mohr-cmd .cmd-analytics > section h2, .mohr-cmd .cmd-ai-layout > section h2,
+.mohr-cmd .cmd-analytics > section h3, .mohr-cmd .cmd-ai-layout > section h3 { font-size: 18px; color: #17395c; margin-bottom: 10px; }
+.mohr-cmd .cmd-ainav { gap: 10px; margin: 12px 0; }
+.mohr-cmd .cmd-ainav .cmd-chip { font-size: 16px; font-weight: 700; min-height: 48px; padding: 8px 16px; background: #fff; border: 1.5px solid #9db8d3; color: #1d3b5a; }
+.mohr-cmd .cmd-ainav .cmd-chip[aria-pressed="true"] { background: linear-gradient(135deg, #0f2f50, #1f5a8f); color: #fff; border-color: #d9b45f; box-shadow: inset 0 -4px 0 #e1b66d; }
+.mohr-cmd .cmd-chip { margin: 2px; }
+.mohr-cmd .cmd-alert-low, .mohr-cmd .cmd-alert { padding-block: 12px; }
+:root[data-theme="dark"] .mohr-cmd .cmd-modes { background: linear-gradient(135deg, #14263a, #0f1d2d); border-color: #2c4a6a; }
+:root[data-theme="dark"] .mohr-cmd .cmd-mode { background: #182c43; border-color: #2f4f73; color: #dbe8f6; }
+:root[data-theme="dark"] .mohr-cmd .cmd-mode > span { color: #8fb4d9; }
+:root[data-theme="dark"] .mohr-cmd .cmd-mode:hover { background: #1d3552; }
+:root[data-theme="dark"] .mohr-cmd .cmd-analytics > section,
+:root[data-theme="dark"] .mohr-cmd .cmd-ai-layout > section { background: linear-gradient(180deg, #172b42 0, #111f30 90px); border-color: #2c4a6a; border-top-color: #5b8fc0; box-shadow: none; }
+:root[data-theme="dark"] .mohr-cmd .cmd-analytics > section h2, :root[data-theme="dark"] .mohr-cmd .cmd-ai-layout > section h2,
+:root[data-theme="dark"] .mohr-cmd .cmd-analytics > section h3, :root[data-theme="dark"] .mohr-cmd .cmd-ai-layout > section h3 { color: #dbe8f6; }
+:root[data-theme="dark"] .mohr-cmd .cmd-ainav .cmd-chip { background: #182c43; border-color: #3a5c82; color: #dbe8f6; }
+:root[data-theme="dark"] .mohr-cmd .cmd-ainav .cmd-chip[aria-pressed="true"] { background: linear-gradient(135deg, #1f5a8f, #2b78b8); color: #fff; border-color: #e1b66d; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .mohr-cmd .cmd-modes { background: linear-gradient(135deg, #14263a, #0f1d2d); border-color: #2c4a6a; }
+:root:not([data-theme="light"]) .mohr-cmd .cmd-mode { background: #182c43; border-color: #2f4f73; color: #dbe8f6; }
+:root:not([data-theme="light"]) .mohr-cmd .cmd-mode > span { color: #8fb4d9; }
+:root:not([data-theme="light"]) .mohr-cmd .cmd-mode:hover { background: #1d3552; }
+:root:not([data-theme="light"]) .mohr-cmd .cmd-analytics > section,
+:root:not([data-theme="light"]) .mohr-cmd .cmd-ai-layout > section { background: linear-gradient(180deg, #172b42 0, #111f30 90px); border-color: #2c4a6a; border-top-color: #5b8fc0; box-shadow: none; }
+:root:not([data-theme="light"]) .mohr-cmd .cmd-analytics > section h2, :root:not([data-theme="light"]) .mohr-cmd .cmd-ai-layout > section h2,
+:root:not([data-theme="light"]) .mohr-cmd .cmd-analytics > section h3, :root:not([data-theme="light"]) .mohr-cmd .cmd-ai-layout > section h3 { color: #dbe8f6; }
+:root:not([data-theme="light"]) .mohr-cmd .cmd-ainav .cmd-chip { background: #182c43; border-color: #3a5c82; color: #dbe8f6; }
+:root:not([data-theme="light"]) .mohr-cmd .cmd-ainav .cmd-chip[aria-pressed="true"] { background: linear-gradient(135deg, #1f5a8f, #2b78b8); color: #fff; border-color: #e1b66d; }
+}
+@media (max-width: 560px) { .mohr-cmd .cmd-mode { min-height: 64px; } .mohr-cmd .cmd-mode > b { font-size: 16px; } .mohr-cmd .cmd-mode > small { font-size: 13px; } }
+.mohr-cmd .cmd-mode[aria-pressed="true"],
+:root[data-theme="dark"] .mohr-cmd .cmd-mode[aria-pressed="true"] { background: linear-gradient(135deg, #0f2f50, #1f5a8f); border-color: #d9b45f; color: #fff; }
+.mohr-cmd .cmd-mode[aria-pressed="true"] > span { color: #e1b66d; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mohr-cmd .cmd-mode[aria-pressed="true"] { background: linear-gradient(135deg, #1f5a8f, #2b78b8); border-color: #e1b66d; color: #fff; }
+  :root:not([data-theme="light"]) .mohr-cmd .cmd-mode[aria-pressed="true"] > span { color: #e1b66d; }
+}
+
+/* اتاق فرمان: مهم‌ترین (نیازمند توجه) بالا، نقشه‌ی ایستگاه‌ها بعد از آن */
+.mohr-cmd .cmd-executive > .cmd-decision,
+.mohr-cmd .cmd-executive > .cmd-col { order: 1; }
+.mohr-cmd .cmd-executive > .cmd-factory { order: 2; }
+.mohr-cmd .cmd-executive > .cmd-age { order: 3; }
+.mohr-cmd .cmd-executive > .cmd-flow { order: 4; }
+.mohr-cmd .cmd-executive > section:not(.cmd-factory) { background: linear-gradient(180deg, #f3f8fd 0, #fff 90px); border: 1px solid #c3d4e6; border-top: 4px solid #3d6a96; }
+.mohr-cmd .cmd-executive > section:not(.cmd-factory) h2,
+.mohr-cmd .cmd-col > section h2 { font-size: 18px; color: #17395c; }
+.mohr-cmd .cmd-view-switch .cmd-chip { min-height: 44px; font-size: 15px; padding: 8px 18px; }
+:root[data-theme="dark"] .mohr-cmd .cmd-executive > section:not(.cmd-factory) { background: linear-gradient(180deg, #172b42 0, #111f30 90px); border-color: #2c4a6a; border-top-color: #5b8fc0; }
+:root[data-theme="dark"] .mohr-cmd .cmd-executive > section:not(.cmd-factory) h2,
+:root[data-theme="dark"] .mohr-cmd .cmd-col > section h2 { color: #dbe8f6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mohr-cmd .cmd-executive > section:not(.cmd-factory) { background: linear-gradient(180deg, #172b42 0, #111f30 90px); border-color: #2c4a6a; border-top-color: #5b8fc0; }
+  :root:not([data-theme="light"]) .mohr-cmd .cmd-executive > section:not(.cmd-factory) h2,
+  :root:not([data-theme="light"]) .mohr-cmd .cmd-col > section h2 { color: #dbe8f6; }
+}
+
+/* زیرتب‌های گزارش‌ها و ابزارها: درشت‌تر و خواناتر */
+.mohr-cmd .subtabs { gap: 10px; }
+.mohr-cmd .subtab { font-size: 16px; font-weight: 700; min-height: 48px; }
+
+/* عرض یکسان همه‌ی صفحه‌ها */
+:root { --page-w: 1320px; }
+
+/* v167.193: صفحه‌های ایستگاه در دسکتاپ هم مثل موبایل (منو و مراحل بالا)، با عرض خوانا و وسط‌چین */
+#app[data-ce-design]:not([data-ce-design=""]) > :not(.top):not(.toast) {
+  max-width: var(--page-w);
+  margin-inline: auto;
+}
+@media (min-width: 761px) {
+  #app[data-ce-design]:not([data-ce-design=""]) .stepbar.chs .wiz {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
+
+/* v167.193: منوی بالای همه‌ی صفحه‌ها یک شکل (کارت واحد با گزینه‌های هم‌عرض) */
+@media (min-width: 700px) {
+  #app[data-ce-design=""] > .tabs.main {
+    padding: 5px;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  #app[data-ce-design=""] > .tabs.main > .tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+  }
+  #app[data-ce-design=""] > .tabs.main > .tab[aria-selected="true"] {
+    background: var(--chrome);
+    color: var(--on-chrome);
+  }
+}
 
 </style>
 </head>
@@ -14571,7 +14679,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.189";
+var APP_VER = "v167.195";
 
 var AUTH_FN = "";
 
@@ -39962,13 +40070,10 @@ var CMD_ACTIONS = {
     return cmdMergeCancel(value);
   },
   cmdjump: function (F, el, value) {
-    var target = document.querySelector(".mohr-cmd #" + value);
-    if (target && target.tagName === "DETAILS") {
-      target.open = true;
-      CMD_ACC_ON[value] = true;
-    }
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-    return false;
+    CMD_AI_NAV.forEach(function (n) {
+      CMD_ACC_ON[n[0]] = n[0] === value;
+    });
+    return true;
   },
   cmdhandcopy: function (F) {
     var M = cmdAnalyze(F);
@@ -40858,8 +40963,11 @@ function cmdAlertsHtml(P) {
 var CMD_MORE_KEEP = 3;
 // وضعیت بازبودن کرکره‌ها (حفظ بین رندرها)؛ __q = آخرین پرسش انتخاب‌شده
 var CMD_ACC_ON = { cmd_sec_alerts: true };
+function cmdAccIsOpen(id, defOpen) {
+  return CMD_ACC_ON[id] === undefined ? !!defOpen : !!CMD_ACC_ON[id];
+}
 function cmdAcc(id, title, body, n, defOpen) {
-  var on = CMD_ACC_ON[id] === undefined ? !!defOpen : !!CMD_ACC_ON[id];
+  var on = cmdAccIsOpen(id, defOpen);
   return (
     '<details class="cmd-acc" id="' + id + '" data-acc="' + id + '"' + (on ? " open" : "") +
     "><summary><span>" + title + "</span>" +
@@ -40877,9 +40985,9 @@ var CMD_AI_NAV = [
 
 function cmdAiNav() {
   return (
-    '<nav class="cmd-ainav" aria-label="پرش به بخش">' +
+    '<nav class="cmd-ainav" aria-label="بخش‌های مشاور">' +
     CMD_AI_NAV.map(function (n) {
-      return cmdAct(n[1], "cmdjump", n[0], "cmd-chip", 'aria-pressed="' + (CMD_ACC_ON[n[0]] !== false && CMD_ACC_ON[n[0]] ? "true" : "false") + '"');
+      return cmdAct(n[1], "cmdjump", n[0], "cmd-chip", 'aria-pressed="' + (cmdAccIsOpen(n[0]) ? "true" : "false") + '"');
     }).join("") +
     "</nav>"
   );
