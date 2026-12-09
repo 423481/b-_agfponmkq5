@@ -14630,7 +14630,7 @@ button.cmd-chip,
   margin-inline: auto;
 }
 @media (min-width: 761px) {
-  #app[data-ce-design]:not([data-ce-design=""]) .stepbar.chs .wiz {
+  #app[data-ce-design]:not([data-ce-design=""]) .wiz {
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   }
 }
@@ -14658,6 +14658,117 @@ button.cmd-chip,
   }
 }
 
+/* کسری: دکمه‌های قطعه هم‌اندازه و پر شبکه (قبلاً باریک و ناهم‌تراز بودند) */
+#app[data-ce-design]:not([data-ce-design=""]) .chips > .pick[data-act="shtoggle"] {
+  width: 100% !important;
+  max-width: none !important;
+  justify-self: stretch;
+  min-height: 60px !important;
+  padding: 8px 12px !important;
+  border-radius: 14px;
+  font-size: 17px !important;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (min-width: 761px) {
+  #app[data-ce-design]:not([data-ce-design=""]) .chips:has(> .pick[data-act="shtoggle"]) {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  }
+}
+
+/* بازدید در دسکتاپ: نوار پایین جمع‌وجور و وسط، برچسب‌ها درشت‌تر */
+@media (min-width: 761px) {
+  #app[data-ce-design]:not([data-ce-design=""]) .botbar.chs {
+    inset-inline: max(20px, calc((100vw - 1000px) / 2));
+  }
+  #app[data-ce-design]:not([data-ce-design=""]) .scopebar .pickgrp .btn {
+    min-height: 48px;
+    font-size: 16px !important;
+    font-weight: 700;
+  }
+  #app[data-ce-design]:not([data-ce-design=""]) .wiz .wst {
+    min-height: 58px;
+  }
+  #app[data-ce-design]:not([data-ce-design=""]) > .top {
+    padding-inline: max(16px, calc((100vw - var(--page-w)) / 2 + 16px));
+  }
+  #app[data-ce-design]:not([data-ce-design=""]) .stepbar.chs .wiz .wst span:not(.n) {
+    font-size: 16px !important;
+  }
+}
+@media (min-width: 761px) {
+  .tabs.main .tab { font-size: 16px !important; }
+}
+@media (min-width: 761px) {
+  #app[data-ce-design]:not([data-ce-design=""]) form.row > label.f.grow {
+    flex: 1 1 220px;
+  }
+}
+
+/* نسخه در هدر کامل دیده شود (قبلاً در گوشی‌های باریک با … بریده می‌شد) */
+@media (max-width: 420px) {
+  .wrap > .top h1 { font-size: 17px; }
+  .wrap > .top .proto { padding-inline: 8px; font-size: 10.5px; }
+}
+
+/* جدول‌های پهن روی گوشی: راهنمای کشیدن */
+@media (max-width: 560px) {
+  .card:has(> .tbl)::after {
+    content: "◂ برای دیدن ستون‌های بیشتر، جدول را به چپ بکشید";
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--muted);
+  }
+}
+
+/* نوار حالت آزمایشی: نام ایستگاه بلند بریده نشود */
+.testbar > .row:first-child .hint {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  min-width: 0;
+}
+
+/* فیلتر محصول در گزارش: سه دکمه در یک ردیف و بدون فاصله‌ی اضافه */
+#app .chips .pick[data-act="rprod"] {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding-inline: 6px;
+}
+@media (min-width: 761px) {
+  #app .chips .pick[data-act="rprod"] {
+    flex: 0 1 200px;
+  }
+}
+
+/* مرحله‌ی «کسری» با کسری باز: متن کهربایی در حالت تاریک خوانا باشد */
+:root[data-theme="dark"] .wiz .wst.sh span:not(.n) {
+  color: #f1c84b !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wiz .wst.sh span:not(.n) {
+    color: #f1c84b !important;
+  }
+}
+
+/* انتخاب‌شده با ماوس روی آن: رنگ انتخاب حفظ شود تا متن سفید ناخوانا نشود */
+.pickrow .pk[aria-pressed="true"]:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.pickgrp button[aria-pressed="true"]:hover,
+.pickgrp .on:hover {
+  background: var(--stamp);
+  border-color: var(--stamp);
+  color: var(--on-stamp);
+}
+
 </style>
 </head>
 <body>
@@ -14679,7 +14790,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.195";
+var APP_VER = "v167.203";
 
 var AUTH_FN = "";
 
@@ -20725,6 +20836,16 @@ function stepCreate() {
 /* ── ثبت خودروی جدید ── */
 
 // بررسی می‌کند فرم کامل است و ثبت را شروع می‌کند.
+// اولین خطای رقم/طول شماره‌های واردشده در یک مرحله؛ بدون خطا رشته‌ی خالی.
+function stepNumErr(st) {
+  var err = "";
+  stepInputs(st).forEach(function (i) {
+    var kind = FIELD_KIND[String(i.id || "").replace(/^c_/, "")];
+    if (!err && kind) err = numErr(kind, String(i.value || "").trim());
+  });
+  return err;
+}
+
 function createGo(d) {
   var form = stepForms();
   if (!form) return false;
@@ -20736,6 +20857,11 @@ function createGo(d) {
       return !String(i.value || "").trim();
     })[0];
     if (e && e.type !== "hidden") e.focus();
+    return true;
+  }
+  var numErrMsg = d > 0 ? stepNumErr(steps[cur]) : "";
+  if (numErrMsg) {
+    toast(numErrMsg);
     return true;
   }
   S.cstep = Math.max(0, Math.min(steps.length - 1, cur + d));
@@ -21425,6 +21551,11 @@ function pendingOthers(d) {
     });
 }
 
+// کاربر در صفحه‌ی ثبت شماره‌ی موتور است؛ دکمه‌ی تأیید بخش دیگری نباید دیده شود.
+function engineEntryView(d) {
+  return S.wizView === "eng" && d.sheet === "chassis" && engineNumberNeeded(d);
+}
+
 // صفحه‌ی تأیید هر بخش با نام، تاریخ و ساعت تأییدکننده.
 function stepConfirm(d) {
   if (
@@ -21434,7 +21565,8 @@ function stepConfirm(d) {
     S.sxOpen ||
     S.editing ||
     S.sitem ||
-    S.acOpen
+    (S.acOpen && acPending(d)) ||
+    engineEntryView(d)
   )
     return null;
   var cur = stepSec(d, true);
@@ -21603,6 +21735,9 @@ function fgroupHtml(x) {
   );
 }
 
+var AC_GAS_ID = "ac-0"; // تزریق گاز کولر
+var AC_N2_ID = "ac-1"; // تزریق گاز ازت
+var AC_LEAK_ID = "ac-2"; // نشتی از اتصالات کولر (با توضیح محل نشتی)
 var AC_IDS = [AC_GAS_ID, AC_N2_ID, AC_LEAK_ID];
 
 function acLabel(id) {
@@ -22096,7 +22231,7 @@ function doneEngineCard(d) {
 function doneSectionCards(d) {
   return secsOf(d.sheet, prodOf(d))
     .filter(function (x) {
-      return !x.choice && secOK(x.id, d.sheet);
+      return !x.choice && (d.final || secOK(x.id, d.sheet));
     })
     .map(function (sc) {
       return doneSectionCard(d, sc);
@@ -22330,9 +22465,6 @@ function wizardStepBack(d) {
 
 // تأیید نهایی بازدید؛ فقط وقتی همه‌ی بخش‌ها امضا شده باشد.
 // «گاز کولر» نهایی بالا: انتخاب یکی از سه گزینه کافی است
-var AC_GAS_ID = "ac-0"; // تزریق گاز کولر
-var AC_N2_ID = "ac-1"; // تزریق گاز ازت
-var AC_LEAK_ID = "ac-2"; // نشتی از اتصالات کولر (با توضیح محل نشتی)
 
 function acChosen(d, id) {
   return !!(d.items && d.items[id] && d.items[id].r);
@@ -22379,10 +22511,12 @@ function finalFillDocs(d, secs, stamp) {
     signs = {};
   secs.forEach(function (sc) {
     if (!secOK(sc.id, d.sheet)) return;
-    visItems(d, sc).forEach(function (x) {
-      var iid = secItemId(sc, x.i);
-      if (!(d.items && d.items[iid] && d.items[iid].r)) items[iid] = itemMark("ok", "", stamp.at);
-    });
+    // بخش انتخابی (گاز کولر): گزینه‌ها را چکمن خودش انتخاب می‌کند، تأیید کلی «سالم» نمی‌کند
+    if (!sc.choice)
+      visItems(d, sc).forEach(function (x) {
+        var iid = secItemId(sc, x.i);
+        if (!(d.items && d.items[iid] && d.items[iid].r)) items[iid] = itemMark("ok", "", stamp.at);
+      });
     if (!(d.signs && d.signs[sc.id])) signs[sc.id] = Object.assign({}, stamp);
   });
   return { items: items, signs: signs };
@@ -24044,7 +24178,7 @@ function stepCard(d, edit) {
   var cur = stepSec(d, true);
   if (!cur && !S.wizView && !d.final && acPending(d)) return acPage(d);
   if (engineNumberNeeded(d) && (S.wizView === "eng" || (!d.final && !cur && !S.wizView)))
-    return stepBarOpen() + wizPickBar(d) + engineEntryCard() + "</div>";
+    return stepBarOpen() + wizPickBar(d) + stepInfoBlocks(d) + engineEntryCard() + "</div>";
   foldItemsOnStepChange(cur);
   if (S.regList && regOn(d)) return stepBarOpen() + regListPage(d, viewedSec(d, cur)) + "</div>";
   var head = stepBarOpen() + wizPickBar(d) + (S.itemsOpen && cur ? "" : stepInfoBlocks(d));
@@ -24764,7 +24898,7 @@ function buildAddedItems(texts, kind, sec) {
 function submitAddedItems(el) {
   var texts = splitAddText(fieldValue("sx"));
   if (!texts.length) {
-    S.sxErr = "ایراد را بنویسید یا با میکروفن بگویید.";
+    S.sxErr = (ADD_NAME[S.sxType] || ADD_NAME.ng) + " را بنویسید یا با میکروفن بگویید.";
     render();
     return;
   }
@@ -25307,6 +25441,13 @@ function carFuelLabel(d) {
   return fuelTxt(fuel);
 }
 
+// عنوان شماره‌ی اصلی بالای برگه؛ برگه‌های سریالی (گاز، نهایی، مکانیکی و…) «شماره سریال» دارند
+function carKeyTitle(sheet) {
+  if (sheet === "engine") return "شماره موتور";
+  if (sheet === "trim") return "شماره اتاق";
+  return SHEETS[sheet].keyKind === "serial" ? "شماره سریال" : "شماره شاسی";
+}
+
 function carInfo(d) {
   var fu = carFuelLabel(d),
     dt = "";
@@ -25317,17 +25458,7 @@ function carInfo(d) {
   if (isChs(d.sheet))
     return (
       '<div class="carinfo ch"><div class="ci1"><div class="cnum"><small>' +
-      ({
-        engine: "شماره موتور",
-        trim: "شماره اتاق",
-        final1: "شماره سریال",
-        final2: "شماره سریال",
-        mech: "شماره سریال",
-        mech2: "شماره سریال",
-        roll: "شماره سریال",
-        road: "شماره سریال",
-        comm: "شماره سریال",
-      }[d.sheet] || "شماره شاسی") +
+      carKeyTitle(d.sheet) +
       (isChs(d.sheet) && d.test ? ' <span class="tchip">TEST</span>' : "") +
       '</small><b class="num">' +
       esc(d.key) +
@@ -26362,7 +26493,7 @@ function ceReportModel(d) {
     if (it.origin)
       a.push(
         "ایستگاه سازنده: " +
-          (typeof it.origin === "string" ? it.origin : JSON.stringify(it.origin)),
+          (SHEETS[it.origin] ? SHEETS[it.origin].name : String(it.origin)),
       );
     if (it.byId) a.push("کد بازرس: " + it.byId);
     return a.filter(Boolean).join("\n");
@@ -26404,7 +26535,7 @@ function ceReportModel(d) {
       sec = { id: "" };
     rows.push({
       id: id,
-      sec: "موارد ثبت‌شده",
+      sec: it.r === "shortage" ? "کسری" : "موارد ثبت‌شده",
       item: it.part || it.label || "توضیح دستی",
       status: itemStatusText(it, sec, d),
       r: it.r || "",
@@ -27043,7 +27174,7 @@ function cePdf(m) {
     return out;
   }
   function heading(t) {
-    ensure(110);
+    ensure(320); // عنوان همراه با سرتیتر و دست‌کم یک ردیف جدول
     y += 20;
     text(t, W - M, y, 32, true, palette.brand);
     y += 54;
@@ -27118,8 +27249,12 @@ function cePdf(m) {
     });
     y += 14;
   }
+  // تاریخ و ساعت همیشه در دو خط جدا و با برچسب (بدون چسباندن به هم)
   function showDate(v) {
-    return v && isFinite(Date.parse(v)) ? when(v) : v || "—";
+    return v && isFinite(Date.parse(v)) ? "تاریخ: " + dateOnly(v) + "\nساعت: " + timeHM(v) : v || "—";
+  }
+  function stampLines(label, v) {
+    return "تاریخ " + label + ": " + dateOnly(v) + "\nساعت " + label + ": " + timeHM(v);
   }
   page();
   heading("خلاصه‌ی تعداد ایراد، کسری و نمونه");
@@ -27228,9 +27363,9 @@ function cePdf(m) {
       if (r.note) a.push(r.note);
       if (r.bc) a.push("بارکد: " + r.bc);
       if (r.by) a.push("بازرس: " + r.by);
-      if (r.at) a.push("ثبت: " + showDate(r.at));
+      if (r.at) a.push(stampLines("ثبت", r.at));
       if (r.closedBy) a.push("رفع توسط: " + r.closedBy);
-      if (r.closedAt) a.push("زمان رفع: " + showDate(r.closedAt));
+      if (r.closedAt) a.push(stampLines("رفع", r.closedAt));
       if (r.closeNote) a.push("توضیحات رفع: " + r.closeNote);
       return [String(i + 1), r.sec, r.item, r.status, a.join("\n")];
     }),
@@ -29847,7 +29982,7 @@ function listView() {
   var h = '<div class="card"><h2>همه بازدیدها</h2>';
   if (!ds.length) return h + '<div class="empty-note">هنوز بازدیدی ثبت نشده است.</div></div>';
   h +=
-    '<div class="tbl"><table><thead><tr><th>برگه / کد فرم</th><th>شماره</th><th>شاسی: اتاق / موتور</th><th>بازدید شده</th><th>مورد باز</th><th>بخش تأییدشده</th><th>تاریخ و ساعت</th></tr></thead><tbody>';
+    '<div class="tbl"><table><thead><tr><th>برگه / کد فرم</th><th>شماره</th><th>اتاق / موتور</th><th>بازدید شده</th><th>مورد باز</th><th>بخش تأییدشده</th><th>تاریخ و ساعت</th></tr></thead><tbody>';
   ds.forEach(function (d) {
     var s = stat(d);
     h +=
@@ -29870,14 +30005,16 @@ function listView() {
       " از " +
       faDigits(s.total) +
       "</td><td>" +
-      (s.open ? '<span class="chip open">' + faDigits(s.open) + "</span>" : "0") +
+      (s.open ? '<span class="chip open">' + faDigits(s.open) + "</span>" : "۰") +
       "</td><td>" +
       faDigits(s.signed) +
       " از " +
       faDigits(s.secs) +
       "</td><td>" +
-      esc(when(d.createdAt)) +
-      "</td></tr>";
+      esc(dateOnly(d.createdAt)) +
+      "<br><small>" +
+      esc(timeHM(d.createdAt)) +
+      "</small></td></tr>";
   });
   return h + "</tbody></table></div></div>";
 }
@@ -30082,7 +30219,9 @@ function carAlertScreen() {
   var shown = kinds.filter(function (kind) {
     return kind.k === S.alertView;
   })[0];
-  return shown ? alertListPage(d, shown, I) : alertHome(d, kinds, I);
+  // سرتیتر با شماره‌ای که چکمن وارد کرده نشان داده می‌شود، نه شماره‌ی برگه‌ی ایستگاه دیگر
+  var head = d.sheet === S.sheet ? d : Object.assign({}, d, { sheet: S.sheet, key: S.key });
+  return shown ? alertListPage(head, shown, I) : alertHome(head, kinds, I);
 }
 
 // برای خودرویی که تازه باز شده، کارت وضعیت را در نوبت نمایش می‌گذارد
@@ -30419,8 +30558,10 @@ function archivedBlock(c, a) {
   var h =
     '<div class="signrow" style="border:0;margin:0;padding:0"><div class="stamp done"><b>بایگانی</b><span>' +
     esc(a.by) +
-    "</span><small>" +
-    esc(when(a.at)) +
+    "</span><small>تاریخ: " +
+    esc(dateOnly(a.at)) +
+    "</small><small>ساعت: " +
+    esc(timeHM(a.at)) +
     "</small></div><div><b>" +
     (a.reopened
       ? "این پرونده بایگانی شده بود و برگشتی از PDI است."
@@ -30640,8 +30781,9 @@ function closedItemsCard(closed) {
     h +=
       '<div class="it"><b>' +
       esc(SHEETS[o.r.sheet].name) +
-      "</b> · " +
+      '</b><div class="m">' +
       esc(labelOf(o.r.sheet, o.id, o.r)) +
+      "</div>" +
       noteBlock(o.r, o.id, o.it, false) +
       "</div>";
   });
