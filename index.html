@@ -7928,7 +7928,7 @@ html[data-glove="1"] #app[data-ce-design]:not([data-ce-design=""]) .btn.sm {
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--card, #fff);
+  background: var(--card, var(--surface));
 }
 #app .stepbar.chsx .fgrp .fgh {
   display: flex;
@@ -8296,6 +8296,12 @@ html[data-theme="dark"] #app[data-ce-design]:not([data-ce-design=""]) {
 /* ردیف‌های تاشو و صفحه‌ی تأیید نهایی شد */
 #app[data-ce-design]:not([data-ce-design=""]) .fgrp .fgn {
   font-weight: 900;
+}
+#app .stepbar.chsx .fgrp .fgn.ok,
+#app .fgrp .fgn.ok {
+  background: transparent;
+  border: 1px solid var(--ok);
+  color: var(--ok);
 }
 #app[data-ce-design]:not([data-ce-design=""]) .fgrp {
   border-width: 2px;
@@ -14470,6 +14476,11 @@ button.cmd-chip,
 .cmd-fupwarn .cmd-follow-line {
   margin: 2px 0;
 }
+.cmd-fupwarn .in {
+  width: 100%;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
 
 /* ── v167.185 — خلاصهٔ یک‌جمله‌ای و برچسب اولویت ── */
 .mohr-cmd .cmd-summary {
@@ -14709,7 +14720,7 @@ button.cmd-chip,
 /* نسخه در هدر کامل دیده شود (قبلاً در گوشی‌های باریک با … بریده می‌شد) */
 @media (max-width: 420px) {
   .wrap > .top h1 { font-size: 17px; }
-  .wrap > .top .proto { padding-inline: 8px; font-size: 10.5px; }
+  .wrap > .top .proto { padding-inline: 8px; font-size: 10.5px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
 }
 
 /* جدول‌های پهن روی گوشی: راهنمای کشیدن */
@@ -14790,7 +14801,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.203";
+var APP_VER = "v167.209";
 
 var AUTH_FN = "";
 
@@ -17077,8 +17088,6 @@ function viewSnapshot() {
     co: S.corrOpen || "",
     tx: text("sx"),
     cn: text("cr_new"),
-    cr: text("cr_reason"),
-    cf: text("cf_reason"),
   };
 }
 
@@ -17123,8 +17132,6 @@ function viewRestore(v) {
     S.sxDraft = v.tx || "";
     S.drafts = {
       cr_new: v.cn || "",
-      cr_reason: v.cr || "",
-      cf_reason: v.cf || "",
     };
     render();
   });
@@ -20720,6 +20727,13 @@ function stepInputs(st) {
 }
 
 // آیا مرحله‌ی فرم کامل شده است.
+// مرحله‌ی سوخت حتی وقتی از خودروی قبلی پر شده رد نمی‌شود؛ چکمن با «بعدی» تأیید می‌کند
+function hasFuelPick(st) {
+  return st.els.some(function (e) {
+    return !!e.querySelector(".fuelpick");
+  });
+}
+
 function stepDone(st) {
   return (
     !st.req ||
@@ -20787,7 +20801,7 @@ function stepCreate() {
     S.cstep = isC ? n - 1 : 0;
     if (isC)
       for (i = 0; i < n; i++)
-        if (!stepDone(steps[i])) {
+        if (!stepDone(steps[i]) || hasFuelPick(steps[i])) {
           S.cstep = i;
           break;
         }
@@ -21725,9 +21739,11 @@ function fgroupHtml(x) {
     open +
     '"><b><bdi>' +
     esc(x.title) +
-    '</bdi></b><span class="fgn">' +
-    faDigits(x.rows.length) +
-    " مورد</span><i>" +
+    '</bdi></b><span class="fgn' +
+    (x.ok ? " ok" : "") +
+    '">' +
+    (x.ok ? "ثبت شد" : faDigits(x.rows.length) + " مورد") +
+    "</span><i>" +
     (open ? "▴" : "▾") +
     "</i></button>" +
     (open ? '<ul class="stepdef">' + x.rows.join("") + "</ul>" : "") +
@@ -21770,7 +21786,12 @@ function acGroup(d) {
       "<li>" + acTitle(id, it) + (place ? "<br>" + place : "") + whoWhen(it.by, it.at) + "</li>"
     );
   });
-  return { title: "گاز کولر", rows: rows.length ? rows : ["<li>گاز کولر ثبت نشده است.</li>"] };
+  var leakOpen = acChosen(d, AC_LEAK_ID) && !d.items[AC_LEAK_ID].closedAt;
+  return {
+    title: "گاز کولر",
+    ok: rows.length > 0 && !leakOpen,
+    rows: rows.length ? rows : ["<li>گاز کولر ثبت نشده است.</li>"],
+  };
 }
 
 function finalSummaryWiz(d) {
@@ -22956,6 +22977,7 @@ function noteBlock(d, id, it, edit) {
       it.photo +
       '" alt="عکس ایراد" style="max-width:100%;max-height:200px;border-radius:8px;margin:6px 0;display:block">';
   h += '<div class="m">' + whoWhen(it.by, it.at) + "</div>";
+  h += itemEditHtml(it);
   if (it.closedAt)
     h += '<div class="m">' + whoWhen(it.closedBy, it.closedAt, "بسته‌کننده") + "</div>";
   if (it.closeNote) h += '<div class="m">اقدام انجام‌شده: ' + esc(it.closeNote) + "</div>";
@@ -23111,7 +23133,7 @@ function returnedCard() {
       "»<p>" +
       esc(x.it.note || itemLabel(x.r, x.id, x.it)) +
       '</p><div class="m">' +
-      whoWhen(x.it.by, x.it.at) +
+      whoWhen(x.it.by, x.it.at) + itemEditHtml(x.it) +
       "</div></div>";
   });
   return h + "</div>";
@@ -23179,9 +23201,18 @@ function editPhotoPreview() {
   );
 }
 
+// وقتی چکمن دیگری مورد ثبت‌شده را باز می‌کند، ثبت‌کننده‌ی اولیه دیده شود
+function otherRegistrar(it) {
+  var other = it && it.r && it.by && it.byId && it.byId !== S.user.id;
+  return other
+    ? '<div class="hint">ثبت اولیه‌ی این مورد:' + whoWhen(it.by, it.at, "ثبت‌کننده") + "</div>"
+    : "";
+}
+
 function editBox(d, id, it, p) {
   return (
     '<div class="editbox">' +
+    otherRegistrar(it) +
     (S.editType === "ng"
       ? '<b style="font-size:13px">نوع ایراد را انتخاب کنید (چند مورد ممکن است)</b>' +
         ngChips(d, id)
@@ -23938,7 +23969,7 @@ function shortChipHtml(d) {
 }
 
 function regItemHtml(d, e) {
-  return rmLi(d, e.id, entryTxt(e) + whoWhen(e.it.by, e.it.at));
+  return rmLi(d, e.id, entryTxt(e) + whoWhen(e.it.by, e.it.at) + itemEditHtml(e.it));
 }
 
 // بخشی که فهرست ایرادهایش دیده می‌شود: بخش بازبینی‌شده، یا بخش جاری، یا هیچ (همه)
@@ -24197,7 +24228,9 @@ function stepCard(d, edit) {
 // جعبه‌ی ثبت نشتی: نوشتن محل نشتی الزامی است
 function acLeakBox(id, it) {
   return (
-    '<div class="editbox"><label class="f">نشتی از کدام اتصال کولر است؟ (الزامی)' +
+    '<div class="editbox">' +
+    otherRegistrar(it) +
+    '<label class="f">نشتی از کدام اتصال کولر است؟ (الزامی)' +
     '<textarea class="in" id="nt-' +
     id +
     '" placeholder="مثلاً: اتصال شلنگ کمپرسور، مهره‌ی کندانسور…">' +
@@ -24680,7 +24713,6 @@ function clickItemPanels(ev, el, a, id, d) {
   if (a === "corropen") return itemPanels_corropen(ev, el, a, id, d);
   if (a === "corrsel") return itemPanels_corrsel(ev, el, a, id, d);
   if (a === "corrback") return itemPanels_corrback(ev, el, a, id, d);
-  if (a === "corrrsn") return itemPanels_corrrsn(ev, el, a, id, d);
   if (a === "sview") {
     S.sview = S.sview === el.getAttribute("data-sec") ? "" : el.getAttribute("data-sec");
     render();
@@ -24809,16 +24841,6 @@ function itemPanels_corrback(ev, el, a, id, d) {
   return true;
 }
 
-// اقدام «corrrsn» از clickItemPanels
-function itemPanels_corrrsn(ev, el, a, id, d) {
-  var crt = document.getElementById(el.getAttribute("data-t"));
-  if (crt) crt.value = el.getAttribute("data-v");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-act=corrrsn]"), function (b) {
-    b.setAttribute("aria-pressed", b === el ? "true" : "false");
-  });
-  return true;
-}
-
 // اقدام «sitem» از clickItemPanels
 function itemPanels_sitem(ev, el, a, id, d) {
   S.sitem = id;
@@ -24901,6 +24923,17 @@ function submitAddedItems(el) {
     S.sxErr = (ADD_NAME[S.sxType] || ADD_NAME.ng) + " را بنویسید یا با میکروفن بگویید.";
     render();
     return;
+  }
+  if (S.sxType === "shortage") {
+    var have = openShortageParts(insp(S.sheet, S.key));
+    texts = texts.filter(function (t, i) {
+      return !have[t] && texts.indexOf(t) === i;
+    });
+    if (!texts.length) {
+      S.sxErr = "این کسری برای این خودرو قبلاً ثبت شده است.";
+      render();
+      return;
+    }
   }
   S.sxErr = "";
   S.sxOpen = "";
@@ -25072,6 +25105,35 @@ function itemMark_cancel(ev, el, a, id, d) {
   return true;
 }
 
+// متن قبلی مورد را به سابقه‌ی ویرایش اضافه می‌کند؛ نام، تاریخ و ساعت جدا نمایش داده می‌شوند
+function noteHistoryWith(prev) {
+  return (prev.hist || []).concat({
+    note: prev.note,
+    by: prev.editBy || prev.by,
+    at: prev.editAt || prev.at,
+  });
+}
+
+// ویرایش‌کننده و سابقه‌ی ویرایش یک مورد؛ فقط اگر ویرایشی بوده باشد چیزی نشان می‌دهد
+function itemEditHtml(it) {
+  return (it.editBy ? '<div class="m">' + whoWhen(it.editBy, it.editAt, "ویرایش‌کننده") + "</div>" : "") + noteHistoryHtml(it);
+}
+
+function noteHistoryHtml(it) {
+  if (!it.hist || !it.hist.length) return "";
+  return (
+    '<details class="m"><summary>سابقه‌ی ویرایش (' +
+    faDigits(it.hist.length) +
+    ")</summary>" +
+    it.hist
+      .map(function (h) {
+        return "<p>" + esc(h.note) + "</p>" + whoWhen(h.by, h.at);
+      })
+      .join("") +
+    "</details>"
+  );
+}
+
 // اقدام «savenote» از clickItemMark
 function itemMark_savenote(ev, el, a, id, d) {
   var free = fieldValue("nt-" + id),
@@ -25087,15 +25149,21 @@ function itemMark_savenote(ev, el, a, id, d) {
     render();
     return true;
   }
-  var m2 = {};
+  var prev = d.items && d.items[id],
+    keep = !!(prev && prev.r && prev.by && prev.byId && prev.byId !== S.user.id),
+    edited = !!(prev && prev.note && prev.note !== note),
+    m2 = {};
   m2[id] = {
     r: S.editType,
     note: note,
     picks: picks,
     free: free,
-    by: S.user.name,
-    byId: S.user.id,
-    at: nowIso(),
+    by: keep ? prev.by : S.user.name,
+    byId: keep ? prev.byId : S.user.id,
+    at: keep ? prev.at : nowIso(),
+    editBy: edited ? S.user.name : prev && prev.editBy ? prev.editBy : "",
+    editAt: edited ? nowIso() : prev && prev.editAt ? prev.editAt : "",
+    hist: edited ? noteHistoryWith(prev) : (prev && prev.hist) || [],
     closedAt: "",
     closedBy: "",
   };
@@ -25912,6 +25980,13 @@ function fuelLabel(d, l) {
   return (fuelOf(d) === "single" && SINGLE_RENAME[d.sheet] && SINGLE_RENAME[d.sheet][l]) || l;
 }
 
+// برگه‌هایی از خودرو که خودشان نوع سوخت ثبت کرده‌اند (شاسی، تزیینات)
+function fuelRecs(key) {
+  return carRecords(key).recs.filter(function (x) {
+    return x.fuel;
+  });
+}
+
 function fuelRaw(d) {
   if (!d) return "";
   if (d.fuel) return d.fuel;
@@ -26386,16 +26461,12 @@ function startEngineSheet(chassisRec) {
 /* ── اصلاح سوخت ── */
 
 function submitFuelCorrection() {
-  var chq = carRecords(S.key).recs.filter(function (x) {
-      return x.sheet === "chassis" && x.fuel;
-    })[0],
+  var chq = fuelRecs(S.key)[0],
     nf = fieldValue("cf_fuel"),
-    rf = fieldValue("cf_reason"),
     ef = "";
-  if (!chq) ef = "برگه شاسی با نوع سوخت پیدا نشد.";
+  if (!chq) ef = "برگه‌ای با نوع سوخت پیدا نشد.";
   else if (nf !== "single" && nf !== "dual") ef = "نوع سوخت درست را انتخاب کنید.";
   else if (nf === chq.fuel) ef = "نوع سوخت انتخابی با ثبت فعلی یکی است.";
-  else if (rf.length < 3) ef = "دلیل اصلاح را بنویسید.";
   if (ef) {
     S.corrErr = ef;
     render();
@@ -26407,7 +26478,6 @@ function submitFuelCorrection() {
       field: "fuel",
       oldVal: chq.fuel,
       newVal: nf,
-      reason: rf,
       sheet: S.sheet,
       key: S.key,
       chassisKey: chq.key,
@@ -26496,6 +26566,11 @@ function ceReportModel(d) {
           (SHEETS[it.origin] ? SHEETS[it.origin].name : String(it.origin)),
       );
     if (it.byId) a.push("کد بازرس: " + it.byId);
+    if (it.editBy) a.push(
+        "ویرایش توسط: " + it.editBy,
+        "تاریخ ویرایش: " + dateOnly(it.editAt),
+        "ساعت ویرایش: " + timeHM(it.editAt),
+      );
     return a.filter(Boolean).join("\n");
   }
   function v(field) {
@@ -26717,7 +26792,7 @@ function ceStampedOpenRows(m) {
       sg[0],
       "مهر بازدید",
       sg[2] ? "ثبت شد" : "بازدید نشده",
-      "تاریخ: " + (dateOnly(sg[3]) || "—") + "   ساعت: " + (timeHM(sg[3]) || "—"),
+      "تاریخ: " + (dateOnly(sg[3]) || "—") + "\nساعت: " + (timeHM(sg[3]) || "—"),
       sg[2] || "—",
     ]);
   });
@@ -26777,12 +26852,15 @@ function ceXlsx(m) {
     {
       name: "اطلاعات خودرو",
       headers: ["عنوان", "مقدار"],
-      rows: m.info.map(function (x) {
-        return [
-          /تاریخ و ساعت/.test(x[0]) ? x[0] + " (UTC)" : x[0],
-          /تاریخ و ساعت/.test(x[0]) ? date(x[1]) : x[1],
-        ];
-      }),
+      rows: m.info.reduce(function (acc, x) {
+        if (/تاریخ و ساعت/.test(x[0]))
+          acc.push(
+            [x[0].replace("تاریخ و ساعت", "تاریخ"), dateOnly(x[1]) || "—"],
+            [x[0].replace("تاریخ و ساعت", "ساعت"), timeHM(x[1]) || "—"],
+          );
+        else acc.push(x);
+        return acc;
+      }, []),
       widths: [30, 64],
       portrait: true,
     },
@@ -26794,11 +26872,13 @@ function ceXlsx(m) {
         "بند بازرسی",
         "نتیجه",
         "بازرس",
-        "تاریخ و ساعت (UTC)",
+        "تاریخ",
+        "ساعت",
         "توضیحات",
         "بارکد",
         "رفع‌کننده",
-        "تاریخ و ساعت رفع (UTC)",
+        "تاریخ رفع",
+        "ساعت رفع",
         "توضیحات رفع",
       ],
       rows: m.rows.map(function (r) {
@@ -26808,24 +26888,26 @@ function ceXlsx(m) {
           r.item,
           r.status,
           r.by,
-          date(r.at),
+          dateOnly(r.at) || "",
+          timeHM(r.at) || "",
           r.note,
           r.bc,
           r.closedBy,
-          date(r.closedAt),
+          dateOnly(r.closedAt) || "",
+          timeHM(r.closedAt) || "",
           r.closeNote,
         ];
       }),
-      widths: [18, 14, 44, 25, 25, 25, 52, 30, 28, 25, 48],
+      widths: [18, 14, 44, 25, 25, 14, 9, 52, 30, 28, 14, 9, 48],
       statusCol: 3,
     },
     {
       name: "تأییدها",
-      headers: ["بخش", "وضعیت", "تأییدکننده", "تاریخ و ساعت (UTC)"],
+      headers: ["بخش", "وضعیت", "تأییدکننده", "تاریخ", "ساعت"],
       rows: m.signs.map(function (r) {
-        return [r[0], r[1], r[2], date(r[3])];
+        return [r[0], r[1], r[2], dateOnly(r[3]) || "", timeHM(r[3]) || ""];
       }),
-      widths: [25, 25, 32, 28],
+      widths: [25, 25, 32, 16, 9],
       portrait: true,
       statusCol: 1,
     },
@@ -27774,26 +27856,6 @@ function awaitingFinal2Card() {
 
 /* ── دلیل اصلاح و مرحله‌ی سریال ── */
 
-function corrReasons(tid) {
-  return (
-    '<div class="f"><span>دلیل اصلاح (الزامی)</span></div><div class="corrreasons">' +
-    CORR_REASONS.map(function (r) {
-      return (
-        '<button type="button" class="pick" data-act="corrrsn" data-t="' +
-        tid +
-        '" data-v="' +
-        esc(r) +
-        '" aria-pressed="false">' +
-        esc(r) +
-        "</button>"
-      );
-    }).join("") +
-    '</div><textarea class="in" id="' +
-    tid +
-    '" rows="2" placeholder="یکی از دلیل‌ها را بزنید یا خودتان بنویسید"></textarea>'
-  );
-}
-
 /* v108: کسری رگلاتور / مخزن CNG / پالت مخزن، تست نشتی گاز را معوق می‌کند؛ قبل از مرحله‌ی نهایی باید انجام یا با دلیل عبور داده شود */
 var GAS_FINAL_SHEET = "comm";
 
@@ -28360,7 +28422,7 @@ function shortView() {
         '</b><small style="display:block">ایستگاه: ' +
         esc(stationTitle(x.d.sheet)) +
         '</small><span class="m">' +
-        whoWhen(x.it.by, x.it.at, "ثبت‌کننده") +
+        whoWhen(x.it.by, x.it.at, "ثبت‌کننده") + itemEditHtml(x.it) +
         "</span></span>" +
         (isCom() ? openCarButton(ser) : "") +
         "</div></div>";
@@ -28531,7 +28593,7 @@ function itemBody(x) {
         '" alt="عکس ایراد" style="max-width:100%;max-height:160px;border-radius:8px;margin:6px 0;display:block">'
       : "") +
     '<div class="hint">' +
-    whoWhen(x.it.by, x.it.at, "ثبت‌کننده") +
+    whoWhen(x.it.by, x.it.at, "ثبت‌کننده") + itemEditHtml(x.it) +
     "</div>"
   );
 }
@@ -28821,13 +28883,18 @@ function shortageList_shall(ev, el, a, id, d) {
 /* ── ثبت کسری و ایراد ── */
 
 // ثبت کسری‌های انتخاب‌شده یا تایپ‌شده.
-function submitShortages() {
-  var dd2 = insp(S.sheet, S.key),
-    have2 = {};
-  Object.keys((dd2 && dd2.items) || {}).forEach(function (id) {
-    var it = dd2.items[id];
-    if (it.r === "shortage" && !it.closedAt) have2[(it.part || it.note || "").trim()] = 1;
+// قطعه‌هایی که برای این خودرو کسری باز دارند
+function openShortageParts(d) {
+  var have = {};
+  Object.keys((d && d.items) || {}).forEach(function (id) {
+    var it = d.items[id];
+    if (it.r === "shortage" && !it.closedAt) have[(it.part || it.note || "").trim()] = 1;
   });
+  return have;
+}
+
+function submitShortages() {
+  var have2 = openShortageParts(insp(S.sheet, S.key));
   var parts = Object.keys(S.shSel || {});
   fieldValue("sn")
     .split(/[,،\n]+/)
@@ -28904,13 +28971,6 @@ function submitExtraDefect() {
    ════════════════════════════════════════════════════════════ */
 
 /* v92 (شاسی): اصلاح اشتباه از صفحه‌ی شناسایی برداشته شد؛ یک دکمه‌ی کوچک صفحه‌ی تک‌کاره‌ی اصلاح را باز می‌کند */
-var CORR_REASONS = [
-  "اشتباه تایپی",
-  "اسکن اشتباه",
-  "از روی برچسب اشتباه خوانده شد",
-  "اشتباه در ثبت اولیه",
-];
-
 /* ── صفحه‌ی درخواست اصلاح ── */
 
 function corrBtn(d) {
@@ -28927,9 +28987,7 @@ function corrPage(d) {
   var c = carRecords(d.key),
     I = c.I,
     k = S.corrOpen,
-    chRec = c.recs.filter(function (x) {
-      return x.sheet === "chassis" && x.fuel;
-    })[0];
+    chRec = fuelRecs(d.key)[0];
   var h =
     '<div class="sxpage corrpage"><div class="sxh"><b>اصلاح اشتباه</b><span class="num">' +
     esc(d.key) +
@@ -28947,7 +29005,7 @@ function corrPage(d) {
           esc(I[f]) +
           "</b></button>";
     });
-    if (chRec && d.sheet !== "trim")
+    if (chRec)
       h +=
         '<button type="button" class="corrbig" data-act="corrsel" data-f="fuel"><span>نوع سوخت</span><b>' +
         esc(fuelTxt(chRec.fuel)) +
@@ -28960,9 +29018,8 @@ function corrPage(d) {
       esc(fuelTxt(chRec.fuel)) +
       "</b></div>" +
       fuelPicker("cf_fuel", "", "نوع سوخت درست") +
-      corrReasons("cf_reason") +
       (S.corrErr ? '<p class="err">' + esc(S.corrErr) + "</p>" : "") +
-      '<div class="corrbtns"><button class="btn ok" type="submit">✓ ثبت اصلاح</button><button type="button" class="btn" data-act="corrback">▶ بازگشت</button></div><p class="hint">اصلاح فوری اعمال می‌شود و مقدار قبلی، دلیل، نام و زمان در سوابق می‌ماند.</p></form>';
+      '<div class="corrbtns"><button class="btn ok" type="submit">✓ ثبت اصلاح</button><button type="button" class="btn" data-act="corrback">▶ بازگشت</button></div><p class="hint">اصلاح فوری اعمال می‌شود و مقدار قبلی، نام و زمان در سوابق می‌ماند.</p></form>';
   } else if (k && I[k]) {
     h +=
       '<form data-form="corrreq" class="corrform"><input type="hidden" id="cr_f" value="' +
@@ -28974,11 +29031,10 @@ function corrPage(d) {
       '</b></div><label class="f">' +
       esc(NUM_LABEL[k]) +
       ' درست<div class="row" style="gap:8px;flex-wrap:nowrap"><input class="in num ltr" id="cr_new" inputmode="numeric" autocomplete="off" style="flex:1 1 auto;min-width:0"><button type="button" class="btn" data-act="livescan" data-scan="cr_new" style="flex:0 0 auto;min-height:48px">اسکن</button></div></label>' +
-      corrReasons("cr_reason") +
       (S.corrErr ? '<p class="err">' + esc(S.corrErr) + "</p>" : "") +
       '<div class="corrbtns"><button class="btn ok" type="submit">' +
       "✓ ثبت اصلاح" +
-      '</button><button type="button" class="btn" data-act="corrback">▶ بازگشت</button></div><p class="hint">اصلاح فوری اعمال می‌شود و شماره‌ی قبلی، دلیل، نام و زمان در سوابق می‌ماند.</p></form>';
+      '</button><button type="button" class="btn" data-act="corrback">▶ بازگشت</button></div><p class="hint">اصلاح فوری اعمال می‌شود و شماره‌ی قبلی، نام و زمان در سوابق می‌ماند.</p></form>';
   } else {
     S.corrOpen = "pick";
     return corrPage(d);
@@ -29047,9 +29103,8 @@ function corrLine(r) {
     '">' +
     corrStatusTxt(r) +
     "</span></span></div>" +
-    '<div class="m">دلیل: ' +
-    esc(r.reason) +
-    '</div><div class="m">' +
+    (r.reason ? '<div class="m">دلیل: ' + esc(r.reason) + "</div>" : "") +
+    '<div class="m">' +
     whoWhen(r.by, r.at, "درخواست‌کننده") +
     "</div>" +
     (r.decidedAt
@@ -29198,18 +29253,18 @@ function markCorrApplied(r, ts) {
 }
 
 function corrApplyFuel(r) {
-  var chassis = carRecords(r.chassisKey).recs.filter(function (x) {
-    return x.sheet === "chassis";
-  })[0];
-  if (!chassis) return Promise.reject(new Error("برگه شاسی پیدا نشد."));
+  var recs = fuelRecs(r.chassisKey);
+  if (!recs.length) return Promise.reject(new Error("برگه‌ای با نوع سوخت پیدا نشد."));
   var ts = nowIso(),
     corr = {};
   corr[r.id] = corrEntry(r, ts);
-  return store
-    .update("inspections", chassis.id, { fuel: r.newVal, corrections: corr })
-    .then(function () {
-      return markCorrApplied(r, ts);
-    });
+  return Promise.all(
+    recs.map(function (x) {
+      return store.update("inspections", x.id, { fuel: r.newVal, corrections: corr });
+    }),
+  ).then(function () {
+    return markCorrApplied(r, ts);
+  });
 }
 
 // شناسه‌هایی که شماره‌ی جدیدشان نباید «خودروی دیگر» حساب شود
@@ -29653,14 +29708,12 @@ function submitCorrRequest() {
     Iq = identity(S.key),
     fq = fieldValue("cr_f"),
     nq = digits(fieldValue("cr_new")),
-    rq3 = fieldValue("cr_reason"),
     oq = Iq[fq],
     eq = "";
   if (!dq || !fq || !oq) eq = "شماره‌ای که اشتباه است را انتخاب کنید.";
   else if (!nq) eq = "شماره‌ی درست را وارد کنید.";
   else if (numErr(fq, nq)) eq = numErr(fq, nq);
   else if (nq === oq) eq = "شماره‌ی جدید با شماره‌ی قبلی یکی است.";
-  else if (rq3.length < 3) eq = "دلیل اصلاح را بنویسید.";
   S.corrErr = eq;
   if (eq) {
     render();
@@ -29685,7 +29738,6 @@ function submitCorrRequest() {
         field: fq,
         oldVal: oq,
         newVal: nq,
-        reason: rq3,
         sheet: S.sheet,
         key: S.key,
         by: S.user.name,
@@ -30749,7 +30801,7 @@ function openItemCard(o, ro, arch) {
     "</div>" +
     (o.it.note ? "<p>" + esc(o.it.note) + "</p>" : "") +
     '<div class="m">' +
-    whoWhen(o.it.by, o.it.at, "ثبت‌کننده") +
+    whoWhen(o.it.by, o.it.at, "ثبت‌کننده") + itemEditHtml(o.it) +
     "</div>" +
     (ro || (arch && !arch.reopened && o.it.r !== "shortage")
       ? ""
@@ -31921,7 +31973,8 @@ function smpRegistryList() {
 
 function smpRowsOf(r) {
   return [
-    ["تاریخ و ساعت ثبت", when(r.at)],
+    ["تاریخ ثبت", dateOnly(r.at) || "—"],
+    ["ساعت ثبت", timeHM(r.at) || "—"],
     ["ثبت‌کننده", r.by || ""],
     ["ایستگاه خط", r.line || ""],
     ["دلیل نمونه‌زنی", r.reason || ""],
@@ -31948,9 +32001,9 @@ function buildSmpXlsx(r) {
       return [a, ""];
     }),
   );
-  var Hs = [["تاریخ و ساعت", "ثبت‌کننده", "وضعیت", "توضیح"]].concat(
+  var Hs = [["تاریخ", "ساعت", "ثبت‌کننده", "وضعیت", "توضیح"]].concat(
     (r.hist || []).map(function (x) {
-      return [when(x.at), x.by || "", x.status || "", x.note || ""];
+      return [dateOnly(x.at) || "", timeHM(x.at) || "", x.by || "", x.status || "", x.note || ""];
     }),
   );
   var Cx = [["شماره", "سریال", "شاسی", "موتور", "اتاق", "محصول", "سوخت"]].concat(smpSpecRows(r));
@@ -31959,13 +32012,13 @@ function buildSmpXlsx(r) {
     { n: "قطعه‌ها", r: Pp, w: [40, 12], h: [0] },
     { n: "خودروها", r: Cx, w: [14, 14, 14, 14, 14, 12, 14], h: [0] },
     { n: "حاضرین", r: H, w: [34, 34], h: [0] },
-    { n: "تاریخچه", r: Hs, w: [22, 22, 18, 40], h: [0] },
+    { n: "تاریخچه", r: Hs, w: [14, 9, 22, 18, 40], h: [0] },
   ];
   return packXlsx(sh);
 }
 
 function buildSmpPdf(r) {
-  var title = "نمونه‌زنی · " + when(r.at),
+  var title = "گزارش نمونه‌زنی",
     P = pdfPainter({
       fs: 22,
       lh: 32,
@@ -34099,9 +34152,11 @@ function elapsedTxt(ms) {
 /* ── شناسه‌ی خودرو و محصول ── */
 
 /* ---------- جمع‌آوری (یک بار برای هر تغییر داده) ---------- */
+// شماره‌ی یکتای خودرو؛ برگه‌های پیوندخورده (شاسی، تزیینات، سریال) یک خودرو حساب می‌شوند
 function carIdOf(r) {
-  var o = identOf(r);
-  return o.chassis || o.serial || o.room || o.engine || r.key;
+  var o = identOf(r),
+    I = identity(o.chassis || o.serial || o.room || o.engine || r.key);
+  return I.chassis || I.serial || I.room || I.engine || r.key;
 }
 
 /* محصول هر خودرو از برگه‌های شاسی/موتور/تزیینات؛ یک بار نمایه می‌شود تا برای هر رکورد کل داده پیمایش نشود */
@@ -39119,9 +39174,9 @@ function cmdRibbon(F, M) {
 function cmdContent(F, M, R, now) {
   if (F.detail) return cmdDetails(F, M);
   if (F.mode === "executive")
-    return cmdMiniBar(F, M) + cmdExecutive(F, M, cmdLive(F, now)) + cmdFollowListOnce();
+    return cmdMiniBar(F, M) + cmdExecutive(F, M, cmdLive(F, now));
   if (F.mode === "analytics") return cmdAnalytics(F, M);
-  if (F.mode === "ai") return cmdMiniBar(F, M) + cmdAdvisor(F, M) + cmdFollowListOnce();
+  if (F.mode === "ai") return cmdMiniBar(F, M) + cmdAdvisor(F, M);
   return cmdLegacy(F, R, now);
 }
 
@@ -41625,8 +41680,13 @@ function submitAiSwitch() {
 
 /* ── ادغام ایرادهای هم‌معنا ── */
 
+// کارهای مالک که به تنظیمات برنامه ربطی ندارد: مدیر، معاونت و رییس هم انجام می‌دهند
+function canActAsManager(perm) {
+  return !!S.user && (S.isOwner || isMgrUser(S.user) || (isCustomRole(S.user) && rolePerm(perm)));
+}
+
 function cmdMergeCanDecide() {
-  return !!S.user && (S.isOwner || (isCustomRole(S.user) && rolePerm("mrg")));
+  return canActAsManager("mrg");
 }
 
 function cmdMergeDocs(status) {
@@ -42681,7 +42741,7 @@ var CMD_FOLLOW_DUE = [
 ];
 
 function cmdFollowCanEdit() {
-  return !!S.user && (S.isOwner || (isCustomRole(S.user) && rolePerm("fup")));
+  return canActAsManager("fup");
 }
 
 function cmdFollowOpenDocs() {
@@ -42702,6 +42762,11 @@ function cmdFollowFor(key) {
   );
 }
 
+// ابلاغ‌شده و تا ۲۴ ساعت هنوز دیده نشده
+function cmdFollowUnanswered(doc, now) {
+  return cmdFollowStage(doc) === "new" && !!doc.at && now - new Date(doc.at).getTime() > DAY_MS;
+}
+
 function cmdFollowOverdue(doc, now) {
   return doc.due < dayStart(now);
 }
@@ -42711,22 +42776,25 @@ function cmdFollowOverdue(doc, now) {
 function cmdFollowSubmit(ev) {
   if (!cmdFollowCanEdit()) return false;
   var f = ev.target.elements,
-    owner = String(f.owner.value || "").trim(),
-    days = +f.due.value;
-  if (!owner) {
-    toast("نام مسئول را بنویسید");
+    days = +f.due.value,
+    ownerUser = cmdFollowUserById(f.owner.value);
+  if (!ownerUser) {
+    toast("مسئول را از فهرست انتخاب کنید");
     return false;
   }
-  var ownerUser = cmdFollowUserByName(owner),
+  var owner = ownerUser.name,
     fields = {
       kind: "followup",
       key: f.key.value,
       title: f.title.value,
       owner: owner,
-      ownerId: ownerUser ? ownerUser.id : "",
+      ownerId: ownerUser.id,
       due: dayStart(Date.now()) + days * DAY_MS,
       status: "open",
       stage: "new",
+      stageNote: "",
+      stageBy: "",
+      stageAt: "",
       by: S.user.name,
       byId: S.user.id,
       at: nowIso(),
@@ -42734,15 +42802,14 @@ function cmdFollowSubmit(ev) {
     old = cmdFollowFor(fields.key);
   save(function () {
     return old ? store.update("users", old.id, fields) : store.set("users", "alt_" + uid(), fields);
-  }, ownerUser ? "پیگیری ثبت شد و برای مسئول اعلان می‌شود" : "ثبت شد؛ این نام کاربر برنامه نیست و اعلانی دریافت نمی‌کند");
+  }, "پیگیری ثبت شد و در کارتابل مسئول می‌آید");
   return false;
 }
 
-// کاربری که نامش دقیقاً با نام مسئول یکی است؛ اعلان فقط برای همین کاربر می‌رود
-function cmdFollowUserByName(name) {
+function cmdFollowUserById(id) {
   return (
     (S.data.users || []).filter(function (u) {
-      return u.name && u.name === name;
+      return u.name && u.id === id;
     })[0] || null
   );
 }
@@ -42807,7 +42874,7 @@ function cmdFollowMineBar() {
 var CMD_FOLLOW_STAGES = {
   new: "ابلاغ شد؛ هنوز دیده نشده",
   seen: "مسئول دید",
-  ready: "مسئول اعلام کرد انجام شده؛ منتظر تأیید مدیر",
+  ready: "مسئول اعلام کرد انجام شده؛ منتظر تأیید پیگیری‌کننده",
 };
 
 function cmdFollowStage(doc) {
@@ -42826,14 +42893,21 @@ function cmdFollowAck(value) {
   });
   if (!mine && !cmdFollowCanEdit()) return false;
   save(function () {
-    return store.update("users", doc.id, { stage: parts[1], stageBy: S.user.name, stageAt: nowIso() });
-  }, parts[1] === "seen" ? "ثبت شد که دیدید" : "برای تأیید مدیر ثبت شد").then(render);
+    var upd = { stage: parts[1], stageBy: S.user.name, stageAt: nowIso() };
+    if (parts[1] === "ready") upd.stageNote = fieldValue("fup_note_" + doc.id);
+    return store.update("users", doc.id, upd);
+  }, parts[1] === "seen" ? "ثبت شد که دیدید" : "برای تأیید پیگیری‌کننده ثبت شد").then(render);
   return false;
 }
 
 function cmdFollowAckButtons(doc) {
   var st = cmdFollowStage(doc);
   return (
+    (st !== "ready"
+      ? '<input class="in" id="fup_note_' +
+        esc(doc.id) +
+        '" placeholder="توضیح برای پیگیری‌کننده (اختیاری)" autocomplete="off">'
+      : "") +
     '<div class="cmd-fup-acts">' +
     (st === "new" ? cmdAct("دیدم", "cmdfupack", doc.id + "|seen", "btn") : "") +
     (st !== "ready" ? cmdAct("انجام شد؛ منتظر تأیید", "cmdfupack", doc.id + "|ready", "btn") : "") +
@@ -42868,6 +42942,8 @@ function cmdFollowLines(doc, now) {
     '<p class="cmd-follow-line">وضعیت: <b>' +
     CMD_FOLLOW_STAGES[cmdFollowStage(doc)] +
     "</b></p>" +
+    (cmdFollowUnanswered(doc, now) ? '<p class="cmd-follow-line cmd-follow-late">بدون پاسخ بیش از ۲۴ ساعت</p>' : "") +
+    (doc.stageNote ? '<p class="cmd-follow-line">توضیح مسئول: <b>' + esc(doc.stageNote) + "</b></p>" : "") +
     (doc.stageBy ? whoWhen(doc.stageBy, doc.stageAt, "ثبت وضعیت") : "") +
     whoWhen(doc.by, doc.at, "ثبت‌کننده")
   );
@@ -42885,20 +42961,32 @@ function cmdFollowBadge(doc, now) {
   );
 }
 
-// فهرست نام‌ها برای فیلد مسئول؛ یک بار در هر صفحه
-function cmdFollowListOnce() {
-  return cmdFollowCanEdit() ? cmdFollowOwnerList() : "";
-}
-
-function cmdFollowOwnerList() {
+// کاربران برنامه به تفکیک بخش؛ هر بخش یک گروه در فهرست انتخاب مسئول
+function cmdFollowOwnerSelect() {
+  var groups = {};
+  (S.data.users || []).forEach(function (u) {
+    if (!u.name) return;
+    var g = stationLabel(u);
+    (groups[g] = groups[g] || []).push(u);
+  });
   return (
-    '<datalist id="cmd_owner_list">' +
-    (S.data.users || [])
-      .map(function (u) {
-        return '<option value="' + esc(u.name || "") + '">';
+    '<select class="in" name="owner" required><option value="">انتخاب مسئول…</option>' +
+    Object.keys(groups)
+      .map(function (g) {
+        return (
+          '<optgroup label="' +
+          esc(g) +
+          '">' +
+          groups[g]
+            .map(function (u) {
+              return '<option value="' + esc(u.id) + '">' + esc(u.name) + "</option>";
+            })
+            .join("") +
+          "</optgroup>"
+        );
       })
       .join("") +
-    "</datalist>"
+    "</select>"
   );
 }
 
@@ -42911,7 +42999,7 @@ function cmdFollowForm(key, title) {
     esc(key) +
     '"><input type="hidden" name="title" value="' +
     esc(title) +
-    '"><label class="f">مسئول<input class="in" name="owner" list="cmd_owner_list" autocomplete="off"></label>' +
+    '"><label class="f">مسئول' + cmdFollowOwnerSelect() + '</label>' +
     '<label class="f">موعد<select class="in" name="due">' +
     CMD_FOLLOW_DUE.map(function (d) {
       return '<option value="' + d[1] + '">' + d[0] + "</option>";
@@ -42990,7 +43078,7 @@ function cmdFollowOwnerCells(r) {
   return [esc(r.owner), cmdNum(r.open), cmdNum(r.late), cmdNum(r.ready), cmdNum(r.done)];
 }
 
-var CMD_OWNER_HEAD = ["مسئول", "باز", "از موعد گذشته", "منتظر تأیید مدیر", "بسته‌شده"];
+var CMD_OWNER_HEAD = ["مسئول", "باز", "از موعد گذشته", "منتظر تأیید", "بسته‌شده"];
 
 function cmdFollowOwnerTable(now) {
   var rows = cmdFollowOwnerRows(now);
@@ -47809,7 +47897,7 @@ try {
 
 document.addEventListener("input", function (ev) {
   var id = ev.target && ev.target.id;
-  if (id === "sx" || id === "cr_new" || id === "cr_reason" || id === "cf_reason") viewSave();
+  if (id === "sx" || id === "cr_new") viewSave();
 });
 
 ["click", "touchend", "pointerup", "keydown"].forEach(function (ev) {
