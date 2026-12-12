@@ -14780,6 +14780,40 @@ button.cmd-chip,
   color: var(--on-stamp);
 }
 
+
+/* ── v167.210 — لپ‌تاپ و کامپیوتر ── */
+@media (min-width: 900px) {
+  /* صفحه‌ی تأیید: تمام‌عرض و دو ستونه؛ ستون باریک وسط صفحه نباشد */
+  .donescr {
+    left: 0 !important;
+    right: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .donescr .dscroll {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 560px));
+    justify-content: center;
+    align-content: start;
+    align-items: start;
+    gap: 12px 20px;
+    padding: 16px 24px 24px;
+  }
+  .donescr .dscroll .dcard,
+  .donescr.inddone .dscroll .dcard {
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .donescr .dscroll > :not(.dcard) {
+    grid-column: 1 / -1;
+  }
+  /* نوار نسخه در هدر به اندازه‌ی نوشته‌اش بماند */
+  .wrap > .top .proto {
+    flex: 0 1 auto;
+  }
+}
 </style>
 </head>
 <body>
@@ -14801,7 +14835,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.209";
+var APP_VER = "v167.210";
 
 var AUTH_FN = "";
 
