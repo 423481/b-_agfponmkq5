@@ -10028,9 +10028,6 @@ body:has(.mohr-cmd) .wrap {
   margin: 10px 0;
 }
 @media (max-width: 1050px) {
-  .mohr-cmd .cmd-context {
-    display: none;
-  }
   .mohr-cmd .cmd-ribbon {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -10201,9 +10198,6 @@ body:has(.mohr-cmd) .wrap {
   }
   .mohr-cmd .cmd-factory-head p {
     font-size: 13px;
-  }
-  .mohr-cmd .cmd-outline-tag {
-    display: none;
   }
   .mohr-cmd .cmd-production {
     gap: 10px;
@@ -11122,16 +11116,6 @@ body:has(.mohr-cmd) .wrap {
   font-size: 13px !important;
 }
 @media (max-width: 700px) {
-  .mohr-cmd .cmd-art,
-  .mohr-cmd .cmd-brand p,
-  .mohr-cmd .cmd-context small,
-  .mohr-cmd .cmd-mode > small,
-  .mohr-cmd .cmd-brand > div > small,
-  .mohr-cmd .cmd-factory-head small,
-  .mohr-cmd .cmd-title small,
-  .mohr-cmd .cmd-dossier > small {
-    display: none;
-  }
   .mohr-cmd .cmd-brand {
     margin-bottom: 10px;
   }
@@ -14814,6 +14798,48 @@ button.cmd-chip,
     flex: 0 1 auto;
   }
 }
+
+/* ── v167.211 — فونت یکسان در داشبورد: عنوان چهار گزینه‌ی اصلی و «مشاور مُهر» هم با فونت برنامه (نقطه‌ی حروف هم‌اندازه) ── */
+.mohr-cmd .cmd-mode > b,
+.mohr-cmd .cmd-ai-status > span {
+  font-family: MOHRCEExport, Vazirmatn, Tahoma, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.mohr-cmd .cmd-backlog-car .cmd-backlog-parts {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mc-muted);
+}
+
+/* v167.211 — اتاق فرمان: بخش سرمه‌ای «نبض ثبت‌های کارخانه» بالای صفحه؛ مشاور: کارت «مرکز تحلیل و دانش» تمام‌عرض (بدون ستون خالی) */
+.mohr-cmd .cmd-executive > .cmd-factory {
+  order: 0;
+}
+.mohr-cmd .cmd-ai-layout > .ai90-panel {
+  grid-column: 1 / -1;
+}
+.mohr-cmd .cmd-trend-max { margin: 0 0 6px; }
+.mohr-cmd .cmd-patterns strong small { font-size: 12px; font-weight: 500; color: var(--mc-muted); }
+.dsum-period { display: block; margin-top: 4px; }
+.mohr-cmd details > summary { min-height: 40px; box-sizing: border-box; padding-block: 8px; cursor: pointer; }
+.mohr-cmd .hint { min-height: 40px; }
+.mohr-cmd .cmd-age { background: var(--mc-surface); border: 1px solid var(--mc-line); border-radius: var(--cmd-radius); padding: 22px; min-width: 0; }
+@media (max-width: 700px) { .mohr-cmd .cmd-age { padding: 14px; border-inline: 0; border-radius: 0; } }
+.mohr-cmd .cmd-flowtable td, .mohr-cmd .cmd-flowtable th { vertical-align: middle; }
+.mohr-cmd .cmd-analysis-intro { padding: 16px 22px; min-height: 64px; }
+.mohr-cmd :is(.cmd-report, .cmd-handover, .cmd-existing-tools, .cmd-hourly) { padding: 22px; min-width: 0; }
+.mohr-cmd .cmd-hourly:not(:is(.cmd-existing-tools *)) { box-sizing: border-box; }
+@media (max-width: 700px) { .mohr-cmd :is(.cmd-report, .cmd-handover, .cmd-existing-tools, .cmd-hourly) { padding: 14px; } }
+.mohr-cmd .cmd-handover { display: flex; flex-direction: column; gap: 12px; }
+.mohr-cmd .cmd-handover textarea { margin: 0; }
+.mohr-cmd :is(.cmd-report, .cmd-handover, .cmd-existing-tools, .cmd-hourly) { border-radius: var(--cmd-radius); }
+.mohr-cmd .cmd-handover > * + h3, .mohr-cmd .cmd-handover > * + h2 { margin-top: 10px; }
+@media (max-width: 700px) { .mohr-cmd :is(.cmd-report, .cmd-handover, .cmd-existing-tools, .cmd-hourly) { border-radius: 0; border-inline: 0; } }
+.mohr-cmd .cmd-shifts .cmd-empty { margin: 4px 0; padding: 0; }
+.mohr-cmd .cmd-shifts { display: flex; flex-direction: column; gap: 10px; }
 </style>
 </head>
 <body>
@@ -14835,7 +14861,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.210";
+var APP_VER = "v167.215";
 
 var AUTH_FN = "";
 
@@ -34551,8 +34577,9 @@ function dashSummary(F, R) {
     (F.station ? esc(SHEETS[F.station].name) : "همه ایستگاه‌ها") +
     " · " +
     (F.prod ? esc(PRODN[F.prod]) : "همه محصولات") +
-    "<br> " +
-    dashPeriodTxt(R.period)
+    '<span class="dsum-period">' +
+    dashPeriodTxt(R.period) +
+    "</span>"
   );
 }
 
@@ -34777,10 +34804,11 @@ function dashBar(label, n, max, extra, color) {
   return (
     '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' +
     label +
-    '</span><span class="num"><bdi>' +
+    '</span><span class="num" dir="rtl" style="direction:rtl"><bdi>' +
     faDigits(n) +
+    "</bdi><span>" +
     (extra || "") +
-    "</bdi></span></div>" +
+    "</span></span></div>" +
     '<div style="height:10px;background:#8883;border-radius:5px;overflow:hidden"><div style="width:' +
     pc +
     "%;height:100%;background:" +
@@ -34836,11 +34864,11 @@ function dashAnalysisCard(R) {
       esc(x.k),
       x.n,
       R.pareto[0].n,
-      " (" +
+      " · سهم <bdi>" +
         faDigits(Math.round((x.n * 100) / R.defTotal)) +
-        "٪ - تجمعی " +
+        "٪</bdi> · تجمعی <bdi>" +
         faDigits(Math.round((cum * 100) / R.defTotal)) +
-        "٪)",
+        "٪</bdi>",
     );
   });
   return h + "</div>";
@@ -36995,7 +37023,7 @@ function typeName(r) {
 
 function chartSvg(R, y, m) {
   var nd = m <= 6 ? 31 : m <= 11 ? 30 : 29,
-    W = 760,
+    W = window.innerWidth < 600 ? 400 : 760,
     H = 240,
     L = 36,
     B = 26,
@@ -37006,10 +37034,12 @@ function chartSvg(R, y, m) {
     var v = R.month[k];
     if (v) mx = Math.max(mx, v.c, v.x);
   }
+  var tickStep = Math.max(1, Math.ceil(mx / 4));
+  mx = Math.ceil(mx / tickStep) * tickStep;
   var sy = (H - B - T) / mx,
     o =
       '<svg class="bars" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="نمودار ماهانه">';
-  for (var g = 0; g <= mx && g <= 8; g += Math.max(1, Math.ceil(mx / 4))) {
+  for (var g = 0; g <= mx; g += tickStep) {
     var yy = H - B - g * sy;
     o +=
       '<line x1="' +
@@ -37024,7 +37054,7 @@ function chartSvg(R, y, m) {
       (L - 6) +
       '" y="' +
       (yy + 4) +
-      '" font-size="11" text-anchor="end" fill="currentColor">' +
+      '" font-size="12" text-anchor="end" fill="currentColor">' +
       faDigits(g) +
       "</text>";
   }
@@ -37060,7 +37090,7 @@ function chartSvg(R, y, m) {
         (L + (d - 0.5) * bw) +
         '" y="' +
         (H - 8) +
-        '" font-size="10" text-anchor="middle" fill="currentColor">' +
+        '" font-size="12" text-anchor="middle" fill="currentColor">' +
         faDigits(d) +
         "</text>";
   }
@@ -37164,13 +37194,13 @@ function paretoHtml(par, ngTotal) {
     h +=
       '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' +
       esc(x.k) +
-      '</span><span class="num">' +
+      '</span><span class="num" dir="rtl" style="direction:rtl">' +
       faDigits(x.n) +
-      " (" +
+      '<span> · سهم <bdi>' +
       faDigits(pc) +
-      "٪ - تجمعی " +
+      "٪</bdi> · تجمعی <bdi>" +
       faDigits(cp) +
-      '٪)</span></div><div style="height:10px;background:#8883;border-radius:5px"><div style="height:10px;width:' +
+      '٪</bdi></span></span></div><div style="height:10px;background:#8883;border-radius:5px"><div style="height:10px;width:' +
       (x.n * 100) / arr[0].n +
       '%;background:#c0392b;border-radius:5px"></div></div></div>';
   });
@@ -39453,7 +39483,7 @@ function cmdDecisionLine(M, k) {
     esc(SHEETS[k].name) +
     "</b><p>" +
     cmdStageText(M.stations[k], cmdShortCount(M, k)) +
-    " در نمودار فیلترشده؛ اولویت بر مبنای تعداد ثبت است، نه شدت ایمنی.</p></div>" +
+    " در نمودار فیلترشده.</p></div>" +
     cmdDrill("جزئیات", "station", k) +
     "</div>"
   );
@@ -39465,7 +39495,8 @@ function cmdDecisionCard(M) {
     '<section class="cmd-decision">' +
     cmdCardTitle("اولویت‌های امروز", "میز تصمیم و پیگیری", cmdDrill("شواهد ایرادهای باز ←", "open", "")) +
     (top.length
-      ? top.map(cmdDecisionLine.bind(null, M)).join("")
+      ? '<p class="cmd-note">اولویت بر مبنای تعداد ثبت است، نه شدت ایمنی.</p>' +
+        top.map(cmdDecisionLine.bind(null, M)).join("")
       : '<p class="cmd-empty">در فیلتر فعلی مورد بازی برای رتبه‌بندی ثبت نشده است؛ این نتیجه تأیید سلامت خط نیست.</p>') +
     cmdAttentionHtml(M) +
     "</section>"
@@ -39666,7 +39697,7 @@ function cmdPatternButton(g, i, maxCount) {
       Math.round((100 * g.n) / maxCount) +
       '%"></i></span><strong>' +
       cmdNum(g.n) +
-      "</strong>",
+      " <small>بار</small></strong>",
     "repeat",
     g.id,
     "cmd-pattern",
@@ -39694,7 +39725,7 @@ function cmdDayBar(d, i, count, maxN) {
   var showLabel = count <= 7 || i % Math.ceil(count / 7) === 0;
   return cmdDrill(
     "<b>" +
-      cmdNum(d.n) +
+      (d.n && (count <= 14 || d.n === maxN) ? cmdNum(d.n) : "") +
       '</b><span class="cmd-bar-space"><i style="height:' +
       Math.round((100 * d.n) / maxN) +
       '%"></i></span><small>' +
@@ -39731,7 +39762,9 @@ function cmdTrendCard(M) {
       "روند روزانه در بازه انتخابی",
       "<strong>" + cmdNum(M.defs.length) + " <small>مورد</small></strong>",
     ) +
-    '<div class="cmd-trend-chart">' +
+    '<p class="cmd-note cmd-trend-max">بیشترین در یک روز: ' +
+    cmdNum(maxN) +
+    ' مورد</p><div class="cmd-trend-chart">' +
     M.daily
       .map(function (d, i) {
         return cmdDayBar(d, i, M.daily.length, maxN);
@@ -39741,7 +39774,7 @@ function cmdTrendCard(M) {
     M.daily.map(cmdDayOption).join("") +
     "</select>" +
     cmdAct("مشاهده", "cmddaychoice", "", "cmd-secondary") +
-    '</div><p class="cmd-note">صفر یعنی در داده بارگذاری‌شده رخدادی دیده نشده است. ساعت دستگاه ثبت‌کننده تقریبی است. هر ستون قابل انتخاب است.</p></section>'
+    '</div><p class="cmd-note">ستون کوتاه و بدون عدد یعنی صفر (رخدادی در داده بارگذاری‌شده دیده نشده)؛ در بازه‌های بلند فقط عدد بیشترین روز نوشته می‌شود و عدد هر روز را با انتخاب ستون ببینید. ساعت دستگاه ثبت‌کننده تقریبی است. هر ستون قابل انتخاب است.</p></section>'
   );
 }
 
@@ -43955,8 +43988,10 @@ function cmdOldestByCar(defs, now) {
   var by = {};
   defs.forEach(function (d) {
     if (d.closedMs != null && !isNaN(d.closedMs)) return;
-    var c = by[d.x.car] || (by[d.x.car] = { car: d.x.car, ms: d.x.ms, n: 0, station: d.x.r.sheet });
+    var c = by[d.x.car] || (by[d.x.car] = { car: d.x.car, ms: d.x.ms, n: 0, station: d.x.r.sheet, parts: [] });
     c.n++;
+    var part = String(d.x.it.note || "").trim();
+    if (part && c.parts.indexOf(part) < 0) c.parts.push(part);
     if (d.x.ms < c.ms) {
       c.ms = d.x.ms;
       c.station = d.x.r.sheet;
@@ -44064,7 +44099,9 @@ function cmdBacklogCarHtml(c, now) {
     cmdNum(c.n) +
     " کسری</em><small>" +
     elapsedTxt(now - c.ms) +
-    "</small></li>"
+    "</small>" +
+    (c.parts.length ? '<p class="cmd-backlog-parts">قطعه‌ها: ' + c.parts.map(esc).join("، ") + "</p>" : "") +
+    "</li>"
   );
 }
 
