@@ -14853,6 +14853,18 @@ button.cmd-chip,
     -webkit-mask-image: none;
             mask-image: none;
   }
+  /* دو طرفِ پوستر با کشیدنِ لبه‌ی همان پوستر پر می‌شود تا کل صفحه را بپوشاند */
+  .lgp-st::before,
+  .lgp::after {
+    content: ""; position: absolute; width: 100%; height: 100%; pointer-events: none;
+    background: var(--img-login-wide) no-repeat; background-size: 3000% 100%; filter: blur(18px);
+  }
+  .lgp-st::before { top: 0; right: 100%; background-position: left center; }
+  .lgp::after {
+    --sw: min(100vw, calc(100svh * 16 / 9));
+    width: var(--sw); height: calc(var(--sw) * 9 / 16); background-position: right center;
+    top: calc(50% - var(--sw) * 9 / 32); left: calc(50% + var(--sw) / 2); z-index: 1;
+  }
   .lgp-st::after {
     content: "──  شرکت خودروسازی زامیاد  ──";
     position: absolute; left: 0; right: 0; bottom: 3.4%;
@@ -14904,9 +14916,78 @@ button.cmd-chip,
   .mgpage .mgform:has(.mgprod) > button { grid-column: 1 / -1; grid-row: 3; }
 }
 
-/* v167.223 — پنج کاشی مرکز مدیریت بدون ردیف نیمه‌خالی */
+/* v167.225 — پنج کاشی مرکز مدیریت بدون ردیف نیمه‌خالی */
 @media (min-width: 1000px) { .mgpage .mghub { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 999px) { .mgpage .mghub .mgtile:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* v167.225 — کارت‌های مرکز تحلیل به اندازه‌ی محتوا، و کد و ساعت خوانا در فهرست بازدیدها */
+@media (min-width: 900px) {
+  .mohr-cmd .cmd-analytics,
+  .mohr-cmd .cmd-ai-layout { align-items: start; gap: 14px; }
+  .mohr-cmd .cmd-analytics > section,
+  .mohr-cmd .cmd-ai-layout > section { padding: 18px; }
+}
+.tbl td small { font-size: 11.5px; }
+
+/* v167.225 — صفحه‌ی تأیید روی کامپیوتر: همه‌ی اطلاعات خودرو در سربرگ سبز؛ شمارنده‌ها، بخش‌ها و تأیید و خروجی هم‌اندازه و منظم */
+.donescr .dlay, .donescr .dident, .donescr .dmain, .donescr .dact { display: contents; }
+.donescr .dfields, .donescr.inddone .dstats-h { display: none; }
+@media (min-width: 900px) {
+  .donescr.inddone .dtop {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ring t stats" "ring k stats" "fields fields fields";
+    column-gap: 20px; row-gap: 18px; align-items: center; text-align: start;
+    padding: 22px max(32px, calc((100% - 1180px) / 2)) 26px;
+  }
+  .donescr.inddone .dtop .dchk { grid-area: ring; width: 72px; height: 72px; font-size: 38px; }
+  .donescr.inddone .dtop .dt { grid-area: t; font-size: 16px; font-weight: 700; opacity: 0.9; align-self: end; }
+  .donescr.inddone .dtop .dk { grid-area: k; align-self: start; font-size: 40px; font-weight: 900; letter-spacing: 3px; line-height: 1.1; }
+  .donescr.inddone .dtop .dk::before { content: attr(data-l) "  "; font-size: 14px; font-weight: 700; letter-spacing: 0; opacity: 0.8; margin-inline-end: 10px; }
+  .donescr.inddone .dtop .dm { display: none; }
+  .donescr .dfields {
+    grid-area: fields; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px;
+    background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; overflow: hidden;
+  }
+  .donescr .dfields > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; background: rgba(0, 60, 30, 0.28); }
+  .donescr .dfields span { font-size: 12px; font-weight: 700; opacity: 0.8; }
+  .donescr .dfields b { font-size: 18px; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .donescr .dscroll { display: block; max-width: 1180px; margin: 0 auto; padding: 0 32px 32px; box-sizing: border-box; width: 100%; }
+  .donescr.inddone .dscroll > .dstats { display: none; }
+  .donescr.inddone .dtop .dstats-h { display: grid; grid-area: stats; grid-template-columns: repeat(3, 120px); gap: 12px; margin: 0; max-width: none; }
+  .donescr.inddone .dtop .dstats-h > div { flex-direction: column; gap: 2px; padding: 10px 6px; }
+  .donescr.inddone .dtop .dstats-h b { font-size: 28px; font-weight: 800; }
+  .donescr.inddone .dtop .dstats-h span { font-size: 13px; }
+  .donescr.inddone .dscroll { padding-top: 24px; }
+  .donescr.inddone .dstats { max-width: none; gap: 16px; margin: 22px 0 18px; }
+  .donescr.inddone .dstats > div { flex-direction: row-reverse; justify-content: center; align-items: center; gap: 14px; padding: 12px; }
+  .donescr.inddone .dstats b { font-size: 34px; }
+  .donescr.inddone .dstats span { font-size: 15px; }
+  .donescr .dlay { display: flex; flex-direction: column; gap: 16px; }
+  .donescr .dident { display: none; }
+  .donescr .dmain { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+  .donescr .dmain > .dcard { flex: 1 1 calc(50% - 8px); min-width: 0; }
+  .donescr .dmain > .dcard.dng, .donescr .dmain > .dcard.dsh { flex-basis: 100%; }
+  .donescr .dact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .donescr .dlay .dcard { margin: 0; width: 100%; max-width: none; box-sizing: border-box; }
+  .donescr .dcard .drow.fold b { font-size: 17px; }
+  .donescr.inddone .dtop .dt, .donescr.inddone .dtop .dk { justify-self: start; text-align: start; }
+  .donescr.inddone .shead { display: flex; align-items: center; gap: 14px; }
+  .donescr.inddone .shead { padding: 12px 16px; }
+  .donescr.inddone .shead .who b { font-size: 17px; }
+  .donescr.inddone .shead .when b { font-size: 16px; font-weight: 800; color: var(--tz-ink); }
+  .donescr.inddone .shead .when small { font-size: 14px; font-weight: 700; color: var(--tz-mute); }
+  .donescr.inddone .shead .who { flex: 1; min-width: 0; text-align: start; align-items: flex-start; }
+  .donescr.inddone .shead .who small { display: block; }
+  .donescr.inddone .shead .when { text-align: end; }
+  .donescr.inddone .shead small { font-size: 12px; }
+  .donescr.inddone .shead b { font-size: 15px; }
+  .donescr .dact .dcard { padding: 14px 16px; justify-content: flex-start; gap: 10px; }
+  .donescr .dact .dcard > .drow { padding: 0; min-height: 0; }
+  .donescr .dact .dexp .exportbar { display: flex; gap: 12px; }
+  .donescr .dact .dexp .exportbar .btn { flex: 1; min-height: 46px; font-size: 15px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .donescr .dmain, .donescr .dact { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -14928,7 +15009,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.223";
+var APP_VER = "v167.225";
 
 var AUTH_FN = "";
 
@@ -17535,7 +17616,7 @@ function loginView() {
       '<p class="hint" style="margin-bottom:10px;color:var(--wait)">هنوز کاربری تعریف نشده است. مدیر برنامه باید کاربران را اضافه کند.</p>';
   if (S.forgot) {
     h +=
-      '<h3 style="margin:6px 0">رمزم را فراموش کردم</h3><p class="hint" style="margin-bottom:8px">به مدیر یا سرپرست شاسی بگویید «کد بازیابی» بدهد. کد را اینجا بنویسید و رمز جدید خودتان را بگذارید.</p><form data-form="forgot" style="display:flex;flex-direction:column;gap:12px"><label class="f">کد پرسنلی<input class="in num ltr" id="fc" inputmode="numeric" autocomplete="username"></label><label class="f">کد بازیابی (۶ رقم)<input class="in num ltr" id="fr" inputmode="numeric" autocomplete="off"></label><label class="f">رمز جدید (دست‌کم ۴ کاراکتر)<input class="in" id="fp1" type="password" autocomplete="new-password"></label><label class="f">تکرار رمز جدید<input class="in" id="fp2" type="password" autocomplete="new-password"></label><button class="btn primary" type="submit">ذخیره‌ی رمز جدید</button><button class="btn" type="button" data-act="forgotback">بازگشت به ورود</button></form>' +
+      '<h3 style="margin:6px 0">رمزم را فراموش کردم</h3><p class="hint" style="margin-bottom:8px">به مالک سیستم بگویید «کد بازیابی» بدهد. کد را اینجا بنویسید و رمز جدید خودتان را بگذارید.</p><form data-form="forgot" style="display:flex;flex-direction:column;gap:12px"><label class="f">کد پرسنلی<input class="in num ltr" id="fc" inputmode="numeric" autocomplete="username"></label><label class="f">کد بازیابی (۶ رقم)<input class="in num ltr" id="fr" inputmode="numeric" autocomplete="off"></label><label class="f">رمز جدید (دست‌کم ۴ کاراکتر)<input class="in" id="fp1" type="password" autocomplete="new-password"></label><label class="f">تکرار رمز جدید<input class="in" id="fp2" type="password" autocomplete="new-password"></label><button class="btn primary" type="submit">ذخیره‌ی رمز جدید</button><button class="btn" type="button" data-act="forgotback">بازگشت به ورود</button></form>' +
       (S.loginErr ? '<p class="err">' + esc(S.loginErr) + "</p>" : "") +
       "</div>";
     return h;
@@ -17607,7 +17688,7 @@ function lgForgotPage() {
     lgTheme() +
     lgMsgs() +
     '<div class="lgp-st"><form data-form="forgot" class="lgp-fgf"><h3>رمزم را فراموش کردم</h3>' +
-    "<p>کد بازیابی را از مدیر یا سرپرست بگیرید و رمز جدید بگذارید.</p>" +
+    "<p>کد بازیابی را از مالک سیستم بگیرید و رمز جدید بگذارید.</p>" +
     field("fc", "کد پرسنلی", 'inputmode="numeric" autocomplete="username"') +
     field("fr", "کد بازیابی (۶ رقم)", 'inputmode="numeric" autocomplete="off"') +
     field("fp1", "رمز جدید (دست‌کم ۴ کاراکتر)", 'type="password" autocomplete="new-password"') +
@@ -17834,6 +17915,7 @@ function clickUsersAndSession(ev, el, a, id, d) {
   if (a === "testsec" && S.isOwner && S.user && S.user.id === "owner")
     return usersAndSession_testsec(ev, el, a, id, d);
   if (a === "usec" && S.isOwner) return usersAndSession_usec(ev, el, a, id, d);
+  if (a === "ucom" && S.isOwner) return usersAndSession_ucom(ev, el);
   if (a === "teststation" && S.isOwner && S.user && S.user.id === "owner")
     return usersAndSession_teststation(ev, el, a, id, d);
   if (a === "udelask" && S.isOwner) {
@@ -17871,6 +17953,15 @@ function usersAndSession_usec(ev, el, a, id, d) {
         })
       : store.update("users", us2, { sec: sv });
   }, "بخش چکمن تغییر کرد");
+  return true;
+}
+
+function usersAndSession_ucom(ev, el) {
+  var uid = el.getAttribute("data-u"),
+    t = el.getAttribute("data-v") || "";
+  save(function () {
+    return store.update("users", uid, { comTitle: t });
+  }, "سمت تجاری تغییر کرد");
   return true;
 }
 
@@ -18957,9 +19048,12 @@ function tabsBar0() {
         (S.tab === "report") +
         '">گزارش</button><button class="tab" role="tab" data-act="tab" data-t="car" aria-selected="' +
         (S.tab === "car") +
-        '">پرونده خودرو</button><button class="tab" role="tab" data-act="tab" data-t="archive" aria-selected="' +
-        (S.tab === "archive") +
-        '">بایگانی</button>'
+        '">پرونده خودرو</button>' +
+        (archiveViewAllowed()
+          ? '<button class="tab" role="tab" data-act="tab" data-t="archive" aria-selected="' +
+            (S.tab === "archive") +
+            '">بایگانی</button>'
+          : "")
       : "") +
     corrPendTab() +
     (canQTeam() && !S.isOwner ? tabBtn("qteam", "تیم کیفیت") : "") +
@@ -19017,7 +19111,7 @@ function tabView() {
   if (t === "cpf" && cpfAllowed()) return cpfView();
   if (t === "short" && canShort()) return shortView() + pshOpenCard();
   if (t === "report" && (isCom() || rolePerm("report"))) return reportView();
-  if (t === "archive" && isCom()) return archiveView();
+  if (t === "archive" && isCom() && archiveViewAllowed()) return archiveView();
   return carAlertScreen() || inspectView();
 }
 
@@ -22224,27 +22318,42 @@ function doneHeader(v, fu, nb, d) {
     (nb ? ' data-act="donecl"' : "") +
     '><div class="dtop"><div class="dchk">✓</div><div class="dt">' +
     (v.wait ? "بخش شما تأیید شد" : "تأیید نهایی شد") +
-    '</div><div class="dk num">' +
+    '</div><div class="dk num" data-l="' +
+    (DONE_KEY_LABEL[v.sheet] || "شماره سریال") +
+    '">' +
     esc(v.key) +
     '</div><div class="dm">' +
     (isChs(v.sheet) && d ? doneChips(fu, d) : esc(fu)) +
     "</div>" +
+    (d ? doneHeaderFields(d) + doneStatStrip(d, " dstats-h") : "") +
     '</div><div class="dscroll">'
   );
 }
 
 // ردیف‌های شناسایی یکسان برای همه‌ی برگه‌ها؛ شماره‌ی خودِ برگه در سربرگ است و نیازی به تکرار ندارد
-function doneIdentRows(d, mm, dt) {
+function doneIdentList(d) {
+  var mm = mergedFor(d.sheet, d.key, d),
+    dt = "",
+    tm = "";
+  try {
+    dt = d.createdAt ? fmtD.format(new Date(d.createdAt)) : "";
+    tm = d.createdAt ? timeHM(d.createdAt) : "";
+  } catch (e) {}
   return [
     ["شماره شاسی", d.sheet !== "chassis" && mm.chassisNo, true],
     ["شماره موتور", d.sheet !== "engine" && mm.engine, true],
     ["شماره اتاق", d.sheet !== "trim" && mm.room, true],
     ["محصول", productShort(d), false],
+    ["سوخت", doneFuelLabel({ sheet: d.sheet, fuel: d.fuel }, d), false],
     ["تاریخ ثبت", dt, false],
-  ]
-    .filter(function (r) {
-      return r[1];
-    })
+    ["ساعت ثبت", tm, true],
+  ].filter(function (r) {
+    return r[1];
+  });
+}
+
+function doneIdentRows(d) {
+  return doneIdentList(d)
     .map(function (r) {
       return '<div class="drow"><span>' + r[0] + "</span><b" + (r[2] ? ' class="num"' : "") + ">" + esc(r[1]) + "</b></div>";
     })
@@ -22252,17 +22361,33 @@ function doneIdentRows(d, mm, dt) {
 }
 
 function doneIdentCard(d) {
-  var dt = "";
-  try {
-    dt = d.createdAt ? fmtD.format(new Date(d.createdAt)) : "";
-  } catch (e) {}
-  return '<div class="dcard">' + doneIdentRows(d, mergedFor(d.sheet, d.key, d), dt) + "</div>";
+  return '<div class="dcard dident-card">' + doneIdentRows(d) + "</div>";
+}
+
+// روی کامپیوتر همه‌ی اطلاعات خودرو در سربرگ سبز، هر مورد با برچسب جدا (نام، تاریخ و ساعت هرکدام یک خانه)
+var DONE_KEY_LABEL = { chassis: "شماره شاسی", engine: "شماره موتور", trim: "شماره اتاق" };
+
+function doneHeaderFields(d) {
+  return (
+    '<div class="dfields">' +
+    doneIdentList(d)
+      .map(function (r) {
+        return "<div><span>" + r[0] + "</span><b" + (r[2] ? ' class="num"' : "") + ">" + esc(r[1]) + "</b></div>";
+      })
+      .join("") +
+    "</div>"
+  );
 }
 
 // کارت تاشو: ردیف بزرگ (عنوان + وضعیت)؛ با لمس، نام/تاریخ/ساعت و فهرست باز می‌شود
 function foldOpen(key) {
   var v = S.fgOpen && S.fgOpen[key];
-  return !!v;
+  return v === undefined ? wideScreen() : !!v;
+}
+
+// روی کامپیوتر کارت‌های صفحه‌ی تأیید به‌طور پیش‌فرض باز است
+function wideScreen() {
+  return !!window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
 }
 
 function doneFold(key, cls, title, status, body) {
@@ -22297,9 +22422,7 @@ function doneSectionHead(d, sg) {
   if (!isChs(d.sheet) || !sg) return "";
   var by = sg.by || "—";
   return (
-    '<div class="shead"><div class="seal">' +
-    esc(by.charAt(0)) +
-    '</div><div class="who"><small>بازدید و تأیید توسط</small><b>' +
+    '<div class="shead"><div class="who"><small>بازدید و تأیید توسط</small><b>' +
     esc(by) +
     "</b></div><div class=\"when\"><b>" +
     esc(dateOnly(sg.at)) +
@@ -22310,7 +22433,7 @@ function doneSectionHead(d, sg) {
 }
 
 // سه شمارنده‌ی بالای صفحه: ایراد باز، کسری باز، بند سالم (تزیینات)
-function doneStatStrip(d) {
+function doneStatStrip(d, cls) {
   if (!isChs(d.sheet)) return "";
   var items = Object.keys(d.items || {}).map(function (k) {
     return d.items[k];
@@ -22329,7 +22452,7 @@ function doneStatStrip(d) {
     return '<div class="' + cls + '"><b>' + faDigits(n) + "</b><span>" + label + "</span></div>";
   }
   return (
-    '<div class="dstats">' +
+    '<div class="dstats' + (cls || "") + '">' +
     tile("ng", ng, "ایراد باز") +
     tile("sh", sh, "کسری باز") +
     tile("ok", ok, "بند سالم") +
@@ -22483,20 +22606,30 @@ function doneCpfCard(d) {
   );
 }
 
+function doneFinalCard(d) {
+  return d.final
+    ? '<div class="dcard"><div class="drow"><b>تأیید نهایی</b></div>' +
+        (isChs(d.sheet) ? doneSectionHead(d, d.final) : dsub(d, d.final.by, d.final.at)) +
+        "</div>"
+    : "";
+}
+
+// چیدمان: شمارنده‌ها، شناسه‌ی خودرو، بخش‌ها، و تأیید و خروجی؛ روی کامپیوتر ستون کناری و ستون اصلی
 function doneCards(d) {
   return (
     doneStatStrip(d) +
+    '<div class="dlay"><div class="dident">' +
     doneIdentCard(d) +
+    '</div><div class="dmain">' +
     doneCpfCard(d) +
     doneSectionCards(d) +
     doneEngineCard(d) +
     doneAcCard(d) +
     doneShortSampleCards(d) +
-    (d.final
-      ? '<div class="dcard"><div class="drow"><b>تأیید نهایی</b></div>' +
-        (isChs(d.sheet) ? doneSectionHead(d, d.final) : dsub(d, d.final.by, d.final.at)) +
-        "</div>"
-      : "")
+    '</div><div class="dact">' +
+    doneFinalCard(d) +
+    doneExportCard(d) +
+    "</div></div>"
   );
 }
 
@@ -22512,7 +22645,7 @@ function doneOv() {
     nb = v.sheet === "trim" || isChs(v.sheet);
   return (
     doneHeader(v, doneFuelLabel(v, d), nb, d) +
-    (d ? doneCards(d) + doneExportCard(d) : "") +
+    (d ? doneCards(d) : "") +
     "</div>" +
     (nb
       ? ""
@@ -29256,9 +29389,15 @@ function gasTestAllowed() {
   );
 }
 
-// پرونده‌ی بایگانی‌شده فقط برای واحد تجاری، مالک و نقش‌هایی که خودشان «پرونده خودرو» دارند
+var COM_TITLES = ["رییس", "سرپرست", "مسئول", "کاردان"],
+  COM_ARCHIVE_TITLES = ["رییس", "سرپرست"];
+
+// پرونده‌ی بایگانی‌شده فقط برای مالک و رییس یا سرپرست تجاری
 function archiveViewAllowed() {
-  return !carReadOnly();
+  return (
+    isOwnerNow() ||
+    (!!S.user && S.user.station === "commercial" && COM_ARCHIVE_TITLES.indexOf(S.user.comTitle) >= 0)
+  );
 }
 
 function qtWhoLine(u) {
@@ -31275,7 +31414,7 @@ function carView() {
   if (arch && !archiveViewAllowed())
     return (
       h +
-      '<div class="card"><p class="hint" style="margin:0">این خودرو بایگانی شده است. پرونده‌ی بایگانی فقط برای واحد تجاری باز است.</p></div>'
+      '<div class="card"><p class="hint" style="margin:0">این خودرو بایگانی شده است. پرونده‌ی بایگانی فقط برای رییس و سرپرست تجاری باز است.</p></div>'
     );
   var stages = stagesCard(c),
     open = carItems(c, false);
@@ -45308,6 +45447,24 @@ function secBtns(u) {
     .join(" ");
 }
 
+// سمت کاربر تجاری؛ فقط رییس و سرپرست پرونده‌ی بایگانی را می‌بینند
+function comBtns(u) {
+  if (u.station !== "commercial") return "";
+  return COM_TITLES.map(function (t) {
+    return (
+      '<button class="btn sm" data-act="ucom" data-u="' +
+      esc(u.id) +
+      '" data-v="' +
+      t +
+      '" aria-pressed="' +
+      ((u.comTitle || "") === t) +
+      '">' +
+      t +
+      "</button>"
+    );
+  }).join(" ");
+}
+
 function stationLabel(u) {
   if (isCustomRole(u)) return roleSheetsTxt(u);
   if (isMgrUser(u))
@@ -45381,6 +45538,7 @@ function userRow(u) {
     "</span>" +
     '</summary><div class="mgu-body">' +
     row("بخش چکمن", sb) +
+    row("سمت تجاری", comBtns(u)) +
     row("رمز", pw) +
     row("", del) +
     "</div></details>"
