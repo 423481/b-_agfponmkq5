@@ -15192,7 +15192,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.237";
+var APP_VER = "v167.239";
 
 var AUTH_FN = "";
 
@@ -18742,7 +18742,7 @@ function whoLines(u) {
     '<span class="whoin whoin3"><span class="nm">' +
     esc(u.name) +
     "</span><small>" +
-    (isMgrUser(u) ? "سمت: " + esc(stationLabel(u)) : "ایستگاه: " + esc(STATION_NAME[u.station]) + sec) +
+    (isMgrUser(u) || isCustomRole(u) ? "سمت: " + esc(stationLabel(u)) : "ایستگاه: " + esc(STATION_NAME[u.station]) + sec) +
     "</small>" +
     qtWhoLine(u) +
     "<small>کد پرسنلی: " +
@@ -29106,7 +29106,7 @@ function ownsItemSheet(sheet) {
 // تعیین می‌کند چه کسی اجازه‌ی بستن ایراد/کسری را دارد (حساس: دسترسی).
 function canCloseItem(type, sheet) {
   return (
-    !!S.user && !isMgrUser(S.user) && (S.user.id === "owner" || permClose(S.user.station, type) || ownsItemSheet(sheet))
+    !!S.user && !isMgrUser(S.user) && !isCustomRole(S.user) && (S.user.id === "owner" || permClose(S.user.station, type) || ownsItemSheet(sheet))
   );
 }
 
@@ -45603,22 +45603,27 @@ function mgrAddForm(formName, inputId, label) {
   );
 }
 
-function mgrCard() {
-  var body =
-    '<h3 style="margin:0 0 6px;font-size:15px">سمت‌ها</h3><div class="mgtags">' +
+// فهرست سمت‌ها و بخش‌های «افزودن کاربر ← مدیریتی»؛ حذف یک مورد حساب‌های ساخته‌شده را تغییر نمی‌دهد
+function mgrListsBody() {
+  return (
+    '<h3 style="margin:8px 0 6px;font-size:15px">سمت‌ها</h3><div class="mgtags">' +
     mgrChips("mgrTitles", mgrTitles()) +
     "</div>" +
-    mgrAddForm("mgraddt", "mgt_in", "سمت تازه (مثلاً مدیرعامل)") +
+    mgrAddForm("mgraddt", "mgt_in", "سمت تازه (مثلاً مدیر)") +
     '<h3 style="margin:16px 0 6px;font-size:15px">بخش‌ها</h3><div class="mgtags">' +
     mgrChips("mgrUnits", mgrUnits()) +
     "</div>" +
-    mgrAddForm("mgraddu", "mgu_in", "بخش تازه");
-  return mgCard(
-    "users",
-    "سمت‌ها و بخش‌های مدیریتی",
-    "این فهرست‌ها در فرم «افزودن کاربر ← مدیریتی» دیده می‌شود. حذف یک مورد فقط از انتخاب‌های بعدی برمی‌دارد و حساب‌های ساخته‌شده را عوض نمی‌کند. دست‌کم یک سمت بماند.",
-    body,
+    mgrAddForm("mgraddu", "mgu_in", "بخش تازه")
   );
+}
+
+// همان فهرست، زیر فرم «افزودن کاربر مدیریتی» تا لازم نباشد به تنظیمات رفت
+function mgrListsBlock() {
+  return '<details class="mgbulk" open><summary>سمت‌ها و بخش‌های مدیریتی (افزودن یا حذف)</summary>' + mgrListsBody() + "</details>";
+}
+
+function mgrCard() {
+  return mgCard("users", "سمت‌ها و بخش‌های مدیریتی", "این فهرست‌ها در فرم «افزودن کاربر ← مدیریتی» دیده می‌شود. حذف یک مورد فقط از انتخاب‌های بعدی برمی‌دارد و حساب‌های ساخته‌شده را عوض نمی‌کند. دست‌کم یک سمت بماند.", mgrListsBody());
 }
 
 /* افزودن/حذف یک مورد از فهرست سمت‌ها یا بخش‌ها (ذخیره در سند فهرست‌ها) */
@@ -46004,6 +46009,7 @@ function usersCard() {
   var add =
     (open
       ? addUserForm() +
+        (S.ukind === "mgr" ? mgrListsBlock() : "") +
         '<details class="mgbulk"' +
         (S.bulkMsg ? " open" : "") +
         "><summary>افزودن گروهی کاربران</summary>" +
