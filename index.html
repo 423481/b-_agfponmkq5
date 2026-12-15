@@ -15192,7 +15192,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.239";
+var APP_VER = "v167.240";
 
 var AUTH_FN = "";
 
@@ -47375,7 +47375,7 @@ function roleArchiveButtons(r) {
     );
   if (S.roleDel === r.id)
     return (
-      '<label class="f">دلیل آرشیو<input class="in" id="ls_letter" maxlength="120"></label><button type="button" class="btn sm danger" data-act="roledelyes" data-id="' +
+      '<label class="f">دلیل آرشیو<input class="in" id="ls_letter" maxlength="120" value="حذف نقش"></label><button type="button" class="btn sm danger" data-act="roledelyes" data-id="' +
       esc(r.id) +
       '">تأیید آرشیو</button><button type="button" class="btn sm" data-act="roledelno">انصراف</button>'
     );
