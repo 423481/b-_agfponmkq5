@@ -15059,116 +15059,117 @@ button.cmd-chip,
   .donescr .dmain, .donescr .dact { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* v167.230 — شاسی: طراحی جدید صفحه‌ی تأیید نهایی (گوشی و کامپیوتر)؛ کارت‌ها هم‌رنگ تم، شمارنده‌ها قرص، تاریخ و ساعت جدا با برچسب */
-.donescr.inddone.dchs { --tz-line: rgba(20, 33, 46, 0.13); }
+/* v167.234 — شاسی: صفحه‌ی تأیید نهایی (کلاس dn)؛ نمای روشن با رنگ‌های سبز-خاکستری و نمای تیره همان قبلی؛ چیدمان یکسان */
+.donescr.dn {
+  --dn-pg: #e7edea; --dn-card: #f7f9f8; --dn-ink: #13222c; --dn-mute: #56666f; --dn-line: rgba(19, 34, 44, 0.12);
+  --dn-ico: #4b5c68; --dn-ring: #1b7a46; --dn-seg: #0f5f4b; --dn-segtx: #ffffff; --dn-tag: #1f9a57; --dn-shadow: 0 1px 4px rgba(19, 34, 44, 0.1);
+  --dn-xl: #0f6b58; --dn-pdf: #bf2b2f; --dn-chip: #dfe6e3;
+  background: var(--dn-pg) !important; color: var(--dn-ink) !important; font-variant-numeric: tabular-nums;
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .donescr.inddone.dchs {
-    --tz-card: #17283b; --tz-ink: #e9eff6; --tz-mute: #9db0c4; --tz-line: rgba(255, 255, 255, 0.12);
+  :root:not([data-theme="light"]) .donescr.dn {
+    --dn-pg: #0a141d; --dn-card: #223b54; --dn-ink: #ffffff; --dn-mute: #d3e0ec; --dn-line: rgba(255, 255, 255, 0.34);
+    --dn-ico: #3ff0dc; --dn-ring: #3ff0dc; --dn-seg: #3ff0dc; --dn-segtx: #06312d; --dn-tag: #1b9b5a; --dn-shadow: none;
+    --dn-xl: #12786f; --dn-pdf: #c9302c; --dn-chip: #14202d;
   }
 }
-:root[data-theme="dark"] .donescr.inddone.dchs {
-  --tz-card: #17283b; --tz-ink: #e9eff6; --tz-mute: #9db0c4; --tz-line: rgba(255, 255, 255, 0.12);
+:root[data-theme="dark"] .donescr.dn {
+  --dn-pg: #0a141d; --dn-card: #223b54; --dn-ink: #ffffff; --dn-mute: #d3e0ec; --dn-line: rgba(255, 255, 255, 0.34);
+  --dn-ico: #3ff0dc; --dn-ring: #3ff0dc; --dn-seg: #3ff0dc; --dn-segtx: #06312d; --dn-tag: #1b9b5a; --dn-shadow: none;
+  --dn-xl: #12786f; --dn-pdf: #c9302c; --dn-chip: #14202d;
 }
-html:has(.donescr.dchs), body:has(.donescr.dchs), .donescr.inddone.dchs, .donescr.inddone.dchs .dscroll { background: #e9eff5 !important; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) :is(html:has(.donescr.dchs), body:has(.donescr.dchs), .donescr.inddone.dchs, .donescr.inddone.dchs .dscroll) { background: #0e1e2c !important; }
+.dn .dnbody {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 10px 12px;
 }
-:root[data-theme="dark"] :is(body:has(.donescr.dchs), .donescr.inddone.dchs, .donescr.inddone.dchs .dscroll), :root[data-theme="dark"]:has(.donescr.dchs) { background: #0e1e2c !important; }
-.donescr.dchs .dfstrip { display: none; }
-.donescr.inddone.dchs .dstats { display: flex; gap: 8px; max-width: none; margin: 14px 12px 12px; }
-.donescr.inddone.dchs .dstats > div {
-  flex: 1 1 0; flex-direction: row-reverse; justify-content: center; align-items: center; gap: 7px; padding: 8px 4px;
-  border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow: none;
-}
-.donescr.inddone.dchs .dstats b { font-size: 22px; }
-.donescr.inddone.dchs .dstats span { font-size: 12px; white-space: nowrap; }
-.donescr.inddone.dchs .dstats > div { gap: 5px; padding-inline: 2px; }
-.donescr.inddone.dchs .dscroll .dcard {
-  border: 1px solid var(--tz-line) !important; border-radius: 16px; box-shadow: inset -6px 0 0 var(--rail);
-}
-.donescr.inddone.dchs .shead { background: color-mix(in srgb, var(--tz-ink) 6%, transparent); border: 1px solid var(--tz-line); }
-.donescr.inddone.dchs .shead .when { gap: 2px; align-items: stretch; }
-.donescr.inddone.dchs .shead .when > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.donescr.inddone.dchs .shead .when b { font-size: 15px; font-variant-numeric: tabular-nums; }
-.donescr.inddone.dchs .shead .who { padding-inline-end: 12px; border-inline-end: 1px solid var(--tz-line); }
-.donescr.inddone.dchs .dstats { width: calc(100% - 24px); box-sizing: border-box; align-self: center; }
-.donescr.inddone.dchs .ngrows li { background: color-mix(in srgb, var(--tz-red) 15%, var(--tz-card)); }
-.donescr.inddone.dchs .ngrows li b, .donescr.inddone.dchs .ngrows li span { color: var(--tz-ink); }
-.donescr.inddone.dchs .dident-card .drow, .donescr.inddone.dchs .dexp > b { color: var(--tz-ink); }
+.dn .dni { width: 24px; height: 24px; flex: none; color: var(--dn-ico); }
+.dn .dntop, .dn .dnc, .dn .dnn, .dn .dnseg, .dn .dnr { background: var(--dn-card); border: 1px solid var(--dn-line); box-shadow: var(--dn-shadow); }
+.dn .dntop { flex: none; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 14px; border-radius: 14px; }
+.dn .dntop b { font-size: 20px; font-weight: 800; color: var(--dn-ring); }
+.dn .dnring { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--dn-ring); color: var(--dn-ring); font-size: 17px; font-weight: 900; line-height: 1; }
+.dn .dnchip { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: var(--dn-chip); font-size: 13px; }
+.dn .dnchip span { color: var(--dn-mute); font-weight: 700; } .dn .dnchip b { font-size: 13px; font-weight: 800; color: var(--dn-ink); } .dn .dnchip .dni { width: 16px; height: 16px; }
+.dn .dnspecs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
+.dn .dnc { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 8px 12px; border-radius: 12px; }
+.dn .dnc .dni { width: 30px; height: 30px; }
+.dn .dnc > div { min-width: 0; }
+.dn .dnc span { display: block; font-size: 12px; font-weight: 700; color: var(--dn-mute); }
+.dn .dnc b { display: block; font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
+.dn .dnnums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
+.dn .dnn { display: flex; align-items: center; gap: 6px; direction: ltr; padding: 9px 12px; border-radius: 12px; min-width: 0; }
+.dn .dnn .dni { width: 34px; height: 34px; }
+.dn .dnn > div { margin-left: auto; direction: rtl; text-align: right; min-width: 0; }
+.dn .dnn span { display: block; font-size: 13px; font-weight: 700; color: var(--dn-mute); }
+.dn .dnn b { display: block; font-size: 23px; line-height: 1.15; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; }
+.dn .dnseg { flex: none; display: flex; align-items: center; overflow: hidden; border-radius: 12px; padding: 5px; font-size: 13.5px; font-weight: 800; }
+.dn .dnseg > div { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 2px; border-radius: 9px; white-space: nowrap; }
+.dn .dnseg > div + div { border-inline-start: 1px solid var(--dn-line); border-radius: 0; }
+.dn .dnseg b { font-size: 16px; } .dn .dnseg i { width: 9px; height: 9px; border-radius: 50%; }
+.dn .s-ng { color: #c9302c; } .dn .s-ng i { background: #c9302c; } .dn .s-sh { color: #b8620f; } .dn .s-sh i { background: #e8801f; }
+:root[data-theme="dark"] .dn .s-ng, :root[data-theme="dark"] .dn .s-sh { color: var(--dn-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dn .s-ng, :root:not([data-theme="light"]) .dn .s-sh { color: var(--dn-ink); } }
+.dn .dnseg .s-ok { background: var(--dn-seg); color: var(--dn-segtx); border: 0; border-radius: 9px; } .dn .s-ok .dni { color: var(--dn-segtx); width: 19px; height: 19px; }
+.dn .dnrows { display: flex; flex-direction: column; gap: 8px; }
+.dn .dnr { border-radius: 12px; }
+.dn .dnr.ng { border-color: #c9302c; }
+.dn .dnh { display: flex; align-items: center; gap: 10px; direction: ltr; width: 100%; padding: 10px 12px; background: none; border: 0; color: var(--dn-ink); font: inherit; cursor: pointer; }
+.dn .dnh .dni { width: 28px; height: 28px; }
+.dn .dnr.ng .dnh .dni { color: #c9302c; }
+.dn .dnh > i { font-style: normal; font-size: 20px; color: var(--dn-mute); }
+.dn .dnh b { font-size: 17px; font-weight: 800; direction: rtl; }
+.dn .dnt { margin-left: auto; padding: 3px 12px; border-radius: 8px; background: var(--dn-tag); color: #fff; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.dn .dnr.ng .dnt { background: #c9302c; } .dn .dnr.sh .dnt { background: #b8620f; }
+.dn .dnb { padding: 0 12px 10px; }
+.dn .dnwho { display: grid; grid-template-columns: 1.2fr 1.2fr 0.8fr; padding-top: 8px; border-top: 1px solid var(--dn-line); }
+.dn .dnwho .dnc { padding: 0 8px; gap: 6px; border: 0; border-radius: 0; background: none; box-shadow: none; border-inline-start: 1px solid var(--dn-line); }
+.dn .dnwho .dnc:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.dn .dnwho .dni { width: 20px; height: 20px; color: var(--dn-mute); }
+.dn .dnwho .dnc b { font-size: 14px; }
+.dn .dnb ul, .dn .dnb .ngrows { margin: 8px 0 0; padding: 0; list-style: none; }
+.dn .dnb li { padding: 7px 10px; margin-top: 5px; border-radius: 8px; font-size: 14px; background: color-mix(in srgb, var(--dn-mute) 14%, transparent); }
+.dn .dnb .ngrows li { background: color-mix(in srgb, #c9302c 18%, var(--dn-card)); }
+.dn .dnb li b { display: block; font-size: 15px; } .dn .dnb li span { display: block; color: var(--dn-mute); font-size: 13px; }
+.dn .dnb .hint { margin: 8px 0 0; font-size: 14px; color: var(--dn-mute); text-align: center; }
+.dn .dnexp { flex: none; padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 10px); background: var(--dn-card); border-top: 1px solid var(--dn-line); }
+.dn .dnexp > b { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 800; }
+.dn .exportbar { display: flex; gap: 8px; direction: ltr; margin: 0; padding: 0; }
+.donescr.dn .exportbar .btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; min-height: 0; border: 0 !important; border-radius: 12px; color: #fff !important; font-size: 20px !important; font-weight: 800 !important; }
+.dn .exportbar .btn::before { content: ""; width: 28px; height: 28px; background: center / contain no-repeat; }
+.donescr.dn .exportbar .btn[data-act="xlsx"] { background: var(--dn-xl) !important; order: -1; }
+.donescr.dn .exportbar .btn[data-act="pdf"] { background: var(--dn-pdf) !important; }
+.dn .exportbar .btn[data-act="pdf"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2.5h8l4.5 4.5v14.5H6z' fill='%23fff'/%3E%3Ctext x='12.2' y='17.5' text-anchor='middle' font-size='6.5' font-weight='900' fill='%23c9302c' font-family='Arial'%3EPDF%3C/text%3E%3C/svg%3E"); }
+.dn .exportbar .btn[data-act="xlsx"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='3' width='15' height='18' rx='2' fill='%23fff'/%3E%3Crect x='2' y='8' width='10' height='9' rx='1.5' fill='%2312786f'/%3E%3Cpath d='M4.8 10.5l4.4 4M9.2 10.5l-4.4 4' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E"); }
 @media (min-width: 900px) {
-  .donescr.inddone.dchs .dtop {
-    grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ring t k" "ring m k"; row-gap: 4px; align-items: center;
-  }
-  .donescr.inddone.dchs .dtop .dm { display: flex; grid-area: m; margin: 0; align-self: start; }
-  .donescr.inddone.dchs .dtop .dk { justify-self: end; text-align: end; align-self: center; font-size: 44px; }
-  .donescr.inddone.dchs .dtop .dk::before { display: block; margin: 0 0 2px; font-size: 13px; letter-spacing: 0; }
-  .donescr.inddone.dchs .dtop .dt { align-self: end; font-size: 20px; opacity: 1; }
-  .donescr.dchs .dfstrip {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 20px 0 0;
-    background: var(--tz-line); border: 1px solid var(--tz-line); border-radius: 14px; overflow: hidden;
-  }
-  .donescr.dchs .dfstrip > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 18px; background: var(--tz-card); }
-  .donescr.dchs .dfstrip span { font-size: 12.5px; font-weight: 700; color: var(--tz-mute); }
-  .donescr.dchs .dfstrip b { font-size: 19px; font-weight: 800; color: var(--tz-ink); }
-  .donescr.inddone.dchs .dscroll > .dstats { display: flex; max-width: 560px; margin: 16px auto; }
-  .donescr.inddone.dchs .dstats b { font-size: 26px; }
-  .donescr.inddone.dchs .dstats span { font-size: 14px; }
-  .donescr.inddone.dchs .dscroll { display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start !important; max-width: none; gap: 14px; padding: 18px clamp(20px, 2.4vw, 48px) 22px; }
-  .donescr.inddone.dchs .dtop { padding-inline: clamp(20px, 2.4vw, 48px); padding-block: 20px 26px; }
-  .donescr.inddone.dchs .dtop .dk { font-size: clamp(44px, 4.4vw, 68px); }
-  .donescr.inddone.dchs .dtop .dt { font-size: clamp(22px, 2vw, 30px); }
-  .donescr.dchs .dfstrip { margin: 0; }
-  .donescr.dchs .dfstrip > div { padding: 14px 22px; }
-  .donescr.dchs .dfstrip span { font-size: 14px; }
-  .donescr.dchs .dfstrip b { font-size: clamp(19px, 1.6vw, 26px); }
-  .donescr.inddone.dchs .dscroll > .dstats { max-width: 760px; width: 100%; margin: 0 auto; }
-  .donescr.inddone.dchs .dstats > div { padding: 10px 6px; }
-  .donescr.inddone.dchs .dstats b { font-size: 30px; }
-  .donescr.inddone.dchs .dstats span { font-size: 16px; }
-  .donescr.inddone.dchs .dlay { flex: 1 1 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; align-content: stretch; gap: 14px; align-items: stretch; }
-  .donescr.inddone.dchs .dmain, .donescr.inddone.dchs .dact { display: contents; }
-  .donescr.inddone.dchs .dlay .dcard { padding: 6px 4px 12px; }
-  .donescr.inddone.dchs .dlay .drow.fold b { font-size: clamp(20px, 1.7vw, 26px); }
-  .donescr.inddone.dchs .dlay .drow.fold span { font-size: 16px; padding: 6px 18px; }
-  .donescr.inddone.dchs .dlay .shead .who b { font-size: clamp(18px, 1.5vw, 23px); }
-  .donescr.inddone.dchs .dlay .shead .when b { font-size: clamp(16px, 1.3vw, 20px); }
-  .donescr.inddone.dchs .dlay .shead small { font-size: 14px; }
-  .donescr.inddone.dchs .dlay .ngrows li b { font-size: 18px; }
-  .donescr.inddone.dchs .dlay .hint, .donescr.inddone.dchs .dlay li { font-size: 16px; }
-  .donescr.inddone.dchs .dlay .dcard > .drow:not(.fold) { padding: 10px 18px 4px; font-size: clamp(20px, 1.7vw, 26px); min-height: 0; }
-  .donescr.inddone.dchs .dlay .dcard > .shead { margin: 4px 14px 8px; }
-  .donescr.inddone.dchs .dlay .dcard { justify-content: flex-start; padding: 2px 0 8px; }
-  .donescr.inddone.dchs .dlay .drow.fold { min-height: 52px; padding: 8px 18px; }
-  .donescr.inddone.dchs .dlay .shead { padding: 8px 12px; margin-bottom: 8px; }
-  .donescr.inddone.dchs .dlay .dbody { padding: 0 14px 8px; }
-  .donescr.inddone.dchs .dtop { padding-block: 12px 20px; }
-  .donescr.dchs .dfstrip, .donescr.inddone.dchs .dscroll > .dstats { flex: none; }
-  .donescr.dchs .dfstrip > div { padding: 8px 22px; gap: 1px; }
-  .donescr.inddone.dchs .dstats > div { padding-block: 5px; }
-  .donescr.inddone.dchs .dtop { padding-block: 10px 18px; }
-  .donescr.inddone.dchs .dscroll { gap: 12px; padding-block: 14px 16px; }
-  .donescr.inddone.dchs .dlay { gap: 12px; }
-  .donescr.inddone.dchs .dscroll > .dexp { flex: none; display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 18px; margin: 0; max-width: none; width: 100%; box-sizing: border-box; }
-  .donescr.inddone.dchs .dexp > b { font-size: 22px; }
-  .donescr.inddone.dchs .dexp .exportbar { display: flex; gap: 12px; }
-  .donescr.inddone.dchs .dexp .exportbar .btn { flex: 0 0 190px; min-height: 48px; font-size: 16px; }
+  .dn .dnbody { gap: 10px; padding: 12px 14px; }
+  .dn .dntop { min-height: 66px; padding-inline: 20px; gap: 14px; }
+  .dn .dntop b { font-size: clamp(24px, 2.2vw, 30px); } .dn .dnring { width: 40px; height: 40px; font-size: 23px; }
+  .dn .dnchip { padding: 7px 14px; font-size: 14px; } .dn .dnchip b { font-size: 14px; }
+  .dn .dnspecs { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .dn .dnc { gap: 12px; padding: 12px 16px; } .dn .dnc .dni { width: 38px; height: 38px; }
+  .dn .dnc span { font-size: 14px; } .dn .dnc b { font-size: clamp(18px, 1.6vw, 23px); }
+  .dn .dnnums { gap: 12px; }
+  .dn .dnn { gap: 16px; padding: 12px 26px; } .dn .dnn .dni { width: 70px; height: 70px; }
+  .dn .dnn span { font-size: 17px; } .dn .dnn b { font-size: clamp(32px, 3.4vw, 46px); letter-spacing: 2px; }
+  .dn .dnseg { font-size: 18px; padding: 7px; } .dn .dnseg b { font-size: 21px; } .dn .dnseg > div { padding: 9px 4px; } .dn .s-ok .dni { width: 24px; height: 24px; }
+  .dn .dnrows { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 10px; }
+  .dn .dnr { min-height: 84px; display: flex; flex-direction: column; justify-content: center; }
+  .dn .dnh { padding: 14px 18px; gap: 14px; } .dn .dnh .dni { width: 40px; height: 40px; }
+  .dn .dnh b { font-size: clamp(22px, 2vw, 28px); } .dn .dnh > i { font-size: 26px; }
+  .dn .dnt { font-size: 17px; padding: 4px 16px; }
+  .dn .dnb { padding: 0 18px 14px; }
+  .dn .dnwho .dnc b { font-size: 20px; } .dn .dnwho .dnc span { font-size: 14px; } .dn .dnwho .dni { width: 26px; height: 26px; }
+  .dn .dnb li { font-size: 16px; } .dn .dnb li b { font-size: 18px; }
+  .dn .dnexp { display: flex; align-items: center; gap: 20px; padding: 10px 20px; }
+  .dn .dnexp > b { margin: 0; font-size: 22px; flex: none; }
+  .donescr.dn .exportbar { flex: 1; } .donescr.dn .exportbar .btn { height: 56px; font-size: 24px !important; }
+  .dn .exportbar .btn::before { width: 34px; height: 34px; }
+  .donescr.dn .exportbar .btn[data-act="xlsx"] { order: 0; }
 }
 @media (min-width: 900px) and (max-height: 830px) {
-  .donescr.inddone.dchs .dtop { padding-block: 6px 14px; }
-  .donescr.inddone.dchs .dtop .dchk { width: 54px; height: 54px; font-size: 28px; }
-  .donescr.inddone.dchs .dtop .dk { font-size: 40px; }
-  .donescr.dchs .dfstrip > div { padding: 5px 18px; }
-  .donescr.dchs .dfstrip b { font-size: 19px; }
-  .donescr.inddone.dchs .dstats > div { padding-block: 2px; }
-  .donescr.inddone.dchs .dstats b { font-size: 24px; }
-  .donescr.inddone.dchs .dscroll { gap: 8px; padding-block: 8px 10px; }
-  .donescr.inddone.dchs .dlay { gap: 8px; }
-  .donescr.inddone.dchs .dlay .drow.fold { min-height: 42px; padding-block: 4px; }
-  .donescr.inddone.dchs .dlay .dcard > .drow:not(.fold) { padding-block: 6px 2px; }
-  .donescr.inddone.dchs .dlay .shead { padding: 5px 10px; margin-bottom: 4px; }
-  .donescr.inddone.dchs .dlay .ngrows li { padding-block: 4px; }
-  .donescr.inddone.dchs .dscroll > .dexp { padding: 6px 16px; }
-  .donescr.inddone.dchs .dexp .exportbar .btn { min-height: 40px; }
+  .dn .dntop { min-height: 56px; } .dn .dnc { padding-block: 8px; } .dn .dnc .dni { width: 32px; height: 32px; }
+  .dn .dnn { padding-block: 7px; } .dn .dnn .dni { width: 56px; height: 56px; } .dn .dnn b { font-size: clamp(28px, 2.8vw, 38px); }
+  .dn .dnseg > div { padding-block: 5px; } .dn .dnr { min-height: 70px; } .dn .dnh { padding-block: 10px; }
+  .donescr.dn .exportbar .btn { height: 48px; }
 }
 </style>
 </head>
@@ -15191,7 +15192,7 @@ var SUPA_URL = "https://kdpmscvzavrdwwoprkfi.supabase.co",
 /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
 var API_URL = "";
 
-var APP_VER = "v167.230";
+var APP_VER = "v167.237";
 
 var AUTH_FN = "";
 
@@ -17361,6 +17362,7 @@ function sessSave(u) {
         station: u.station,
         role: u.role || "",
         sec: u.sec || "",
+        mgrTitle: u.mgrTitle || "",
         mgrUnit: u.mgrUnit || "",
       }
     : null;
@@ -17422,6 +17424,7 @@ function sessRestore() {
         station: q.u.station,
         role: q.u.role,
         sec: q.u.sec,
+        mgrTitle: q.u.mgrTitle,
         mgrUnit: q.u.mgrUnit,
       },
       q.at,
@@ -18738,9 +18741,8 @@ function whoLines(u) {
   return (
     '<span class="whoin whoin3"><span class="nm">' +
     esc(u.name) +
-    "</span><small>ایستگاه: " +
-    esc(STATION_NAME[u.station]) +
-    sec +
+    "</span><small>" +
+    (isMgrUser(u) ? "سمت: " + esc(stationLabel(u)) : "ایستگاه: " + esc(STATION_NAME[u.station]) + sec) +
     "</small>" +
     qtWhoLine(u) +
     "<small>کد پرسنلی: " +
@@ -19298,7 +19300,7 @@ function tabView() {
   if (t === "qteam" && canQTeam()) return qteamView();
   if (t === "list") return listView();
   if (t === "car" && carTabAllowed()) return carView();
-  if (t === "stop" && canStop()) return stopView();
+  if (t === "stop" && (canStop() || isMgrUser(S.user))) return stopView();
   if (t === "psh" && canPlanShort()) return pshView();
   if (t === "cpf" && cpfAllowed()) return cpfView();
   if (t === "short" && canShort()) return shortView() + pshOpenCard();
@@ -22506,7 +22508,6 @@ function doneHeader(v, fu, nb, d) {
     '<div class="donescr' +
     (nb ? " nobtn" : "") +
     (isChs(v.sheet) ? " inddone" : "") +
-    (v.sheet === "chassis" ? " dchs" : "") +
     '" role="dialog"' +
     (nb ? ' data-act="donecl"' : "") +
     '><div class="dtop"><div class="dchk">✓</div><div class="dt">' +
@@ -22518,7 +22519,7 @@ function doneHeader(v, fu, nb, d) {
     '</div><div class="dm">' +
     (isChs(v.sheet) && d ? doneChips(fu, d) : esc(fu)) +
     "</div>" +
-    (d && v.sheet !== "chassis" ? doneHeaderFields(d) + doneStatStrip(d, " dstats-h") : "") +
+    (d ? doneHeaderFields(d) + doneStatStrip(d, " dstats-h") : "") +
     '</div><div class="dscroll">'
   );
 }
@@ -22575,7 +22576,7 @@ function doneHeaderFields(d) {
 // کارت تاشو: ردیف بزرگ (عنوان + وضعیت)؛ با لمس، نام/تاریخ/ساعت و فهرست باز می‌شود
 function foldOpen(key) {
   var v = S.fgOpen && S.fgOpen[key];
-  return v === undefined ? wideScreen() : !!v;
+  return v === undefined ? key.indexOf("dn:") !== 0 && wideScreen() : !!v;
 }
 
 // روی کامپیوتر کارت‌های صفحه‌ی تأیید به‌طور پیش‌فرض باز است
@@ -22614,12 +22615,6 @@ function doneSectionStatus(nOpen, nShort) {
 function doneSectionHead(d, sg) {
   if (!isChs(d.sheet) || !sg) return "";
   var by = sg.by || "—";
-  if (d.sheet === "chassis")
-    return (
-      '<div class="shead"><div class="who"><small>بازرس</small><b>' + esc(by) + '</b></div><div class="when">' +
-      "<div><small>تاریخ</small><b>" + esc(dateOnly(sg.at)) + "</b></div>" +
-      "<div><small>ساعت</small><b>" + esc(timeHM2(sg.at)) + "</b></div></div></div>"
-    );
   return (
     '<div class="shead"><div class="who"><small>بازدید و تأیید توسط</small><b>' +
     esc(by) +
@@ -22632,29 +22627,34 @@ function doneSectionHead(d, sg) {
 }
 
 // سه شمارنده‌ی بالای صفحه: ایراد باز، کسری باز، بند سالم (تزیینات)
-function doneStatStrip(d, cls) {
-  if (!isChs(d.sheet)) return "";
+function doneCounts(d) {
   var items = Object.keys(d.items || {}).map(function (k) {
-    return d.items[k];
-  }),
-    ng = items.filter(function (t) {
-      return t && t.r === "ng" && !t.closedAt;
-    }).length,
-    ok = items.filter(function (t) {
+      return d.items[k];
+    }),
+    en = engineDoneBlock(d);
+  return {
+    ng:
+      items.filter(function (t) {
+        return t && t.r === "ng" && !t.closedAt;
+      }).length + en.ng,
+    sh: openShortSample(d).shl.length + en.sh,
+    ok: items.filter(function (t) {
       return t && t.r === "ok";
     }).length,
-    sh = openShortSample(d).shl.length,
-    en = engineDoneBlock(d);
-  ng += en.ng;
-  sh += en.sh;
+  };
+}
+
+function doneStatStrip(d, cls) {
+  if (!isChs(d.sheet)) return "";
+  var c = doneCounts(d);
   function tile(cls, n, label) {
     return '<div class="' + cls + '"><b>' + faDigits(n) + "</b><span>" + label + "</span></div>";
   }
   return (
     '<div class="dstats' + (cls || "") + '">' +
-    tile("ng", ng, "ایراد باز") +
-    tile("sh", sh, "کسری باز") +
-    tile("ok", ok, "بند سالم") +
+    tile("ng", c.ng, "ایراد باز") +
+    tile("sh", c.sh, "کسری باز") +
+    tile("ok", c.ok, "بند سالم") +
     "</div>"
   );
 }
@@ -22699,13 +22699,6 @@ function doneSectionCard(d, sc) {
     (isChs(d.sheet) ? doneSectionHead(d, sg) : sg ? dsub(d, sg.by, sg.at) : "") +
       list,
   );
-}
-
-// موتور (پیش‌مونتاژ) کارت جدا و هم‌شکل بخش‌ها
-function doneEngineCard(d) {
-  var eng = engineDoneBlock(d);
-  if (!eng.html) return "";
-  return doneFold("eng", eng.ng ? "dng" : "dsh", "موتور (پیش‌مونتاژ)", doneSectionStatus(eng.ng, eng.sh), eng.html);
 }
 
 function doneSectionCards(d) {
@@ -22813,39 +22806,21 @@ function doneFinalCard(d) {
     : "";
 }
 
-// نوار اطلاعات خودرو (فقط کامپیوتر، فقط شاسی): هر مورد با برچسب جدا
-function doneFieldStrip(d) {
-  if (d.sheet !== "chassis") return "";
-  return (
-    '<div class="dfstrip">' +
-    doneIdentList(d)
-      .map(function (r) {
-        return "<div><span>" + r[0] + "</span><b" + (r[2] ? ' class="num"' : "") + ">" + esc(r[1]) + "</b></div>";
-      })
-      .join("") +
-    "</div>"
-  );
-}
-
 // چیدمان: شمارنده‌ها، شناسه‌ی خودرو، بخش‌ها، و تأیید و خروجی؛ روی کامپیوتر ستون کناری و ستون اصلی
 function doneCards(d) {
-  var chs = d.sheet === "chassis";
   return (
-    doneFieldStrip(d) +
     doneStatStrip(d) +
     '<div class="dlay"><div class="dident">' +
     doneIdentCard(d) +
     '</div><div class="dmain">' +
     doneCpfCard(d) +
     doneSectionCards(d) +
-    doneEngineCard(d) +
     doneAcCard(d) +
     doneShortSampleCards(d) +
-    (chs ? doneFinalCard(d) : "") +
     '</div><div class="dact">' +
-    (chs ? "" : doneFinalCard(d) + doneExportCard(d)) +
-    "</div></div>" +
-    (chs ? doneExportCard(d) : "")
+    doneFinalCard(d) +
+    doneExportCard(d) +
+    "</div></div>"
   );
 }
 
@@ -22855,10 +22830,133 @@ function doneExportCard(d) {
   return bar ? '<div class="dcard dexp"><b>خروجی برگه</b>' + bar + "</div>" : "";
 }
 
+/* ── صفحه‌ی تأیید نهایی شاسی (v233): سربرگ کوتاه، مشخصات، شماره‌ها، شمارنده‌ها و بخش‌های تاشو (پیش‌فرض بسته) ── */
+var DN_ICONS = {
+  car: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  fuel: '<path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3.5 21h13"/><rect x="7.5" y="6" width="5" height="4" rx=".7"/><path d="M15 9h2a2 2 0 012 2v5a1.6 1.6 0 003.2 0V9L19.5 5.5"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><g fill="currentColor" stroke="none"><circle cx="8" cy="13.5" r=".9"/><circle cx="12" cy="13.5" r=".9"/><circle cx="16" cy="13.5" r=".9"/><circle cx="8" cy="17" r=".9"/><circle cx="12" cy="17" r=".9"/></g>',
+  clk: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.2"/>',
+  usr: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0114 0"/>',
+  eng: '<path d="M3 10v5M21 10v5M6 9h3V6.5h6V9h3l1.5 2v5.5L17 19H8L6 16.5z"/><path d="M10.2 14l1.1-1.9h1.8l1.1 1.9-1.1 1.9h-1.8z"/>',
+  chs: '<path d="M3 8h18M3 16h18M7 8v8M17 8v8M12 8v8"/><rect x="2" y="7" width="3" height="2" rx=".5"/><rect x="19" y="7" width="3" height="2" rx=".5"/><rect x="2" y="15" width="3" height="2" rx=".5"/><rect x="19" y="15" width="3" height="2" rx=".5"/>',
+  warn: '<path d="M12 3.5l9.5 16.5h-19z" stroke-width="2"/><path d="M12 9.5v5M12 17.3v.2" stroke-width="2.4"/>',
+  shield: '<path d="M12 2.8l7.5 3v5.4c0 5-3.2 8.3-7.5 10-4.3-1.7-7.5-5-7.5-10V5.8z"/><path d="M8.5 12l2.5 2.5L15.8 9.6" stroke-width="2.2"/>',
+  box: '<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9M8 6l8 4"/>',
+};
+
+function dnIco(name) {
+  return (
+    '<svg class="dni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    DN_ICONS[name] +
+    "</svg>"
+  );
+}
+
+// خانه‌ی آیکون‌دار: برچسب بالا، مقدار پایین
+function dnCell(icon, label, val, num) {
+  return (
+    '<div class="dnc">' + dnIco(icon) + "<div><span>" + label + "</span><b" + (num ? ' class="num"' : "") + ">" + esc(val || "—") + "</b></div></div>"
+  );
+}
+
+function dnNumber(icon, label, val) {
+  return '<div class="dnn">' + dnIco(icon) + "<div><span>" + label + '</span><b class="num">' + esc(val || "—") + "</b></div></div>";
+}
+
+// بازرس، تاریخ و ساعت هرکدام یک خانه‌ی جدا
+function dnWho(sg) {
+  return sg && sg.by
+    ? '<div class="dnwho">' + dnCell("usr", "بازرس", sg.by) + dnCell("cal", "تاریخ", dateOnly(sg.at), true) + dnCell("clk", "ساعت", timeHM2(sg.at), true) + "</div>"
+    : "";
+}
+
+function dnSeg(d) {
+  var c = doneCounts(d);
+  return (
+    '<div class="dnseg"><div class="s-ok">' + dnIco("shield") + "بند سالم: <b>" + faDigits(c.ok) +
+    '</b></div><div class="s-sh">کسری باز: <b>' + faDigits(c.sh) +
+    '</b><i></i></div><div class="s-ng">ایراد باز: <b>' + faDigits(c.ng) + "</b><i></i></div></div>"
+  );
+}
+
+function dnStatus(nOpen, nShort) {
+  return { cls: nOpen ? "ng" : nShort ? "sh" : "ok", txt: doneSectionStatus(nOpen, nShort) };
+}
+
+// ردیف تاشو: آیکون، فلش، وضعیت، عنوان؛ جزئیات فقط با لمس باز می‌شود
+function dnRow(key, icon, title, st, body) {
+  var open = foldOpen(key);
+  return (
+    '<div class="dnr ' + st.cls + (open ? " open" : "") +
+    '"><button type="button" class="dnh" data-act="fgtog" data-g="' + esc(key) + '" aria-expanded="' + open + '">' +
+    dnIco(icon) + "<i>" + (open ? "▴" : "▾") + '</i><span class="dnt">' + st.txt + "</span><b>" + title + "</b></button>" +
+    (open ? '<div class="dnb">' + body + "</div>" : "") +
+    "</div>"
+  );
+}
+
+function dnSectionRows(d) {
+  return secsOf(d.sheet, prodOf(d))
+    .filter(function (x) {
+      return !x.choice && (d.final || secOK(x.id, d.sheet));
+    })
+    .map(function (sc) {
+      var df = secDefects(d, sc),
+        nOpen = df.filter(function (e) {
+          return !e.it.closedAt;
+        }).length;
+      return dnRow("dn:" + sc.id, nOpen ? "warn" : "shield", "بخش " + esc(sc.name), dnStatus(nOpen, 0), dnWho(d.signs && d.signs[sc.id]) + (df.length ? doneDefectList(d, df) : ""));
+    })
+    .join("");
+}
+
+// ردیف موتور (پیش‌مونتاژ): بازرس و زمان از برگه‌ی موتور همین خودرو
+function dnEngineRow(d) {
+  var e = d.engine ? insp("engine", d.engine) : null;
+  if (!e) return "";
+  var eng = engineDoneBlock(d);
+  return dnRow("dn:eng", eng.ng ? "warn" : "eng", "موتور (پیش‌مونتاژ)", dnStatus(eng.ng, eng.sh), dnWho(e.signs && e.signs.ewt1) + eng.html);
+}
+
+function dnShortRows(d) {
+  var o = openShortSample(d),
+    n = o.shl.length;
+  return (
+    dnRow("dn:short", "box", "کسری", { cls: n ? "sh" : "ok", txt: n ? "⚠ " + faDigits(n) + " مورد" : "✓ ندارد" }, n ? doneBulletList(o.shl, "⚠ ") : '<p class="hint">کسری ثبت نشده است.</p>') +
+    (o.smp.length ? dnRow("dn:smp", "box", "نمونه", { cls: "sh", txt: "◇ " + faDigits(o.smp.length) + " مورد" }, doneBulletList(o.smp, "◇ ")) : "")
+  );
+}
+
+function dnCpfRow(d) {
+  var live = cpfForCar(carRecords(d.key), true);
+  return live.length ? dnRow("dn:cpf", "shield", "حفاظت از مشتری", { cls: "ng", txt: "🛡 " + faDigits(live.length) + " فرم" }, live.map(cpfBrief).join("")) : "";
+}
+
+function doneChassisOv(v, d) {
+  var m = {},
+    bar = exportCard(d),
+    by = (d.final && d.final.by) || (S.user && S.user.name) || "";
+  doneIdentList(d).forEach(function (r) {
+    m[r[0]] = r[1];
+  });
+  return (
+    '<div class="donescr dn" role="dialog" data-act="donecl"><div class="dnbody"><div class="dntop"><span class="dnring">✓</span><b>' +
+    (v.wait ? "بخش شما تأیید شد" : "تأیید نهایی شد") +
+    '</b><span class="dnchip">' + dnIco("usr") + "<span>بازرس</span><b>" + esc(by) + '</b></span></div><div class="dnspecs">' +
+    dnCell("car", "محصول:", m["محصول"]) + dnCell("fuel", "سوخت:", m["سوخت"]) + dnCell("cal", "تاریخ ثبت:", m["تاریخ ثبت"], true) + dnCell("clk", "ساعت ثبت:", m["ساعت ثبت"], true) +
+    '</div><div class="dnnums">' +
+    dnNumber("chs", "شماره شاسی:", d.key) + dnNumber("eng", "شماره موتور:", m["شماره موتور"]) +
+    "</div>" + dnSeg(d) + '<div class="dnrows">' +
+    dnCpfRow(d) + dnSectionRows(d) + dnEngineRow(d) + dnShortRows(d) +
+    "</div></div>" + (bar ? '<div class="dnexp"><b>خروجی برگه</b>' + bar + "</div>" : "") + "</div>"
+  );
+}
+
 function doneOv() {
   var v = S.doneScr,
     d = insp(v.sheet || "chassis", v.key),
     nb = v.sheet === "trim" || isChs(v.sheet);
+  if (v.sheet === "chassis" && d) return doneChassisOv(v, d);
   return (
     doneHeader(v, doneFuelLabel(v, d), nb, d) +
     (d ? doneCards(d) : "") +
@@ -26249,6 +26347,7 @@ function makeUser(u) {
       station: st,
       sec: u.sec || "",
       role: u.role || "",
+      mgrTitle: u.mgrTitle || "",
       mgrUnit: u.mgrUnit || "",
     };
   if (hasPick(st)) me.pick = pickLoad(me);
@@ -29007,7 +29106,7 @@ function ownsItemSheet(sheet) {
 // تعیین می‌کند چه کسی اجازه‌ی بستن ایراد/کسری را دارد (حساس: دسترسی).
 function canCloseItem(type, sheet) {
   return (
-    !!S.user && (S.user.id === "owner" || permClose(S.user.station, type) || ownsItemSheet(sheet))
+    !!S.user && !isMgrUser(S.user) && (S.user.id === "owner" || permClose(S.user.station, type) || ownsItemSheet(sheet))
   );
 }
 
@@ -33113,7 +33212,7 @@ function samples_smpstat(ev, el, a, id, d) {
 
 /* ---------- ثبت توقف خط (واحد برنامه‌ریزی) ---------- */
 function canStop() {
-  return !!S.user && S.user.station === "planning";
+  return !!S.user && S.user.station === "planning" && !isMgrUser(S.user);
 }
 
 function openStops() {
@@ -33367,7 +33466,7 @@ function stopView() {
         return x.endAt;
       })
       .slice(0, 15);
-  var h =
+  var h = !canStop() ? "" :
     '<div class="card"><h2>ثبت توقف خط</h2><form data-form="stopadd" data-stp="1" class="mgform">' +
     '<label class="f" data-step="خط و دلیل توقف">خط<select class="in" id="st_line">' +
     stopOptions(listK("stopLines")) +
@@ -33386,7 +33485,7 @@ function stopView() {
     (open.length
       ? open
           .map(function (x) {
-            return stopItem(x, now, true);
+            return stopItem(x, now, canStop());
           })
           .join("")
       : '<p class="hint" style="margin:0">توقف بازی نیست.</p>') +
