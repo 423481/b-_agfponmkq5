@@ -18140,6 +18140,117 @@ html[data-tsz] .wrap:has(:is(.lgp, .lgs)) {
 html {
   background: var(--bg);
 }
+/* v167.267 — داشبورد و مدیریت روی صفحه‌ی بزرگ (لپ‌تاپ ۱۹ تا ۲۰ اینچ و بزرگ‌تر) کناره‌ی خالی نداشته باشند؛ فقط این دو صفحه، سقف ۲۰۰۰ پیکسل */
+@media (min-width: 1400px) {
+  body:has(.mohr-cmd),
+  body:has(.mgpage) {
+    --page-w: min(calc(100vw - 64px), 2000px);
+  }
+}
+/* v167.268 — مدیریت در کامپیوتر: همه‌ی گزینه‌ها باز و دیده می‌شوند و «پیشرفته» دکمه‌ی بی‌اثر نیست */
+@media (min-width: 900px) {
+  .mgpage .mgmore > summary {
+    display: none;
+  }
+  .mgpage .mgrows {
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+}
+/* v167.269 — سربرگ مدیریت هم‌شکل بنر داشبورد: آرم M، عنوان، تصویر کارخانه، خط طلایی پایین */
+.mgpage .mghero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 96px;
+  padding: 18px 18px 18px 112px;
+  overflow: hidden;
+  border-radius: 22px;
+  border-bottom: 3px solid #d9b45f;
+  background:
+    radial-gradient(circle at 12% 120%, rgba(217, 180, 95, 0.2), transparent 45%),
+    linear-gradient(120deg, #08192b 0%, #0f2f50 55%, #164a78 100%);
+  box-shadow: 0 14px 30px -18px #08192b;
+}
+.mgpage .mglogo {
+  position: relative;
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 46px;
+  height: 50px;
+  border-radius: 12px 12px 4px 12px;
+  background: linear-gradient(145deg, #d9b45f, #b8923c);
+  color: #0a1b2d;
+  font: 800 26px/1 Arial;
+  box-shadow: 0 6px 18px #00000040;
+}
+.mgpage .mglogo span {
+  position: absolute;
+  top: 4px;
+  right: 7px;
+  font-size: 20px;
+}
+.mgpage .mghero h1 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.6;
+}
+.mgpage .mghero p {
+  margin: 0;
+  color: #b9d3ea;
+  font-size: 13px;
+  font-weight: 550;
+  opacity: 1;
+}
+.mgpage .mgart {
+  position: absolute;
+  left: 8px;
+  bottom: 18px;
+  width: 96px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px #00000055);
+}
+@media (min-width: 900px) {
+  .mgpage .mghero {
+    min-height: 130px;
+    padding: 22px 24px 22px 230px;
+    gap: 16px;
+  }
+  .mgpage .mghero h1 {
+    font-size: 28px;
+  }
+  .mgpage .mgart {
+    left: 18px;
+    width: 190px;
+  }
+}
+@media (max-width: 360px) {
+  .mgpage .mghero {
+    padding-left: 92px;
+  }
+  .mgpage .mghero h1 {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  .mgpage .mgart {
+    width: 80px;
+  }
+}
+/* v167.270 — نوار عنوان زیرصفحه‌های مدیریت هم‌رنگ و هم‌شکل بنر مرکز مدیریت */
+.mgpage .mgtop {
+  padding: 10px 14px;
+  border-radius: 18px;
+  border-bottom: 3px solid #d9b45f;
+  background:
+    radial-gradient(circle at 12% 140%, rgba(217, 180, 95, 0.2), transparent 45%),
+    linear-gradient(120deg, #08192b 0%, #0f2f50 55%, #164a78 100%);
+}
+.mgpage .mgtop b {
+  font-size: 18px;
+}
 </style>
 </head>
 <body>
@@ -18642,7 +18753,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.266";
+  var APP_VER = "v167.270";
 
   var AUTH_FN = "";
 
@@ -22537,12 +22648,21 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     r.setAttribute("data-glove", prefGet("cm_glove", "0"));
   }
 
+  // عنوان نوار بالا در تب‌های مدیریتی؛ بقیه‌ی تب‌ها «ثبت عیوب چکمن» می‌مانند.
+  var TAB_TITLES = { admin: "مدیریت مُهر", dash: "داشبورد مُهر" };
+
+  // مدیر برنامه در زیرصفحه‌های مدیریت (فهرست‌ها، نمونه‌زنی، بایگانی، تیم کیفیت) هم عنوان مدیریت را می‌بیند.
+  function barTitle() {
+    if (ownerHome() && MGMT_VIEWS.indexOf(S.tab) >= 0) return TAB_TITLES.admin;
+    return TAB_TITLES[S.tab] || "ثبت عیوب چکمن";
+  }
+
   // نوار بالای برنامه: نام برنامه، منو، کاربر و وضعیت همگام‌سازی.
   function topBar() {
     var u = S.user;
     return (
       '<div class="top"><div class="brand"><h1>' +
-      (S.tab === "admin" ? "مدیریت مُهر" : "ثبت عیوب چکمن") +
+      barTitle() +
       '</h1><span class="proto"><span class="pw">نسخه آزمایشی · </span>' +
       APP_VER +
       "</span>" +
@@ -45106,11 +45226,10 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return (
       '<header class="cmd-brand"><div class="cmd-logo" aria-hidden="true">M<span>•</span></div><div><h1>' +
       CMD_MODE_NAMES[F.mode] +
-      '</h1><p>یک دید مشترک؛ از رخداد تا تصمیم مستند</p></div><div class="cmd-context"><span class="cmd-dot"></span> داده‌های مجاز بارگذاری‌شده' +
+      '</h1><p>وضعیت خطوط، ایرادها و کسری‌ها در یک نگاه</p></div>' +
       (S.connErr
-        ? "<small>اتصال برقرار نیست؛ داده ممکن است ناقص باشد.</small>"
+        ? '<div class="cmd-context"><span class="cmd-dot"></span><small>اتصال برقرار نیست؛ داده ممکن است ناقص باشد.</small></div>'
         : "") +
-      "</div>" +
       cmdHeroArt(F.mode) +
       "</header>"
     );
@@ -51534,11 +51653,13 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   function hubView() {
     var h =
-      '<div class="mghero"><h1>مرکز مدیریت</h1><p>' +
+      '<div class="mghero"><div class="mglogo" aria-hidden="true">M<span>•</span></div><div class="mgherotxt"><h1>مرکز مدیریت</h1><p>' +
       faDigits(S.data.users.length) +
       " کاربر · " +
       faDigits(totalOpen()) +
-      " مورد باز</p></div>";
+      " مورد باز</p></div>" +
+      cmdHeroArt("executive").replace("cmd-art", "mgart") +
+      "</div>";
     h +=
       '<div class="mghub">' +
       MG_GROUPS.map(function (g) {
@@ -51563,7 +51684,11 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       "</div>";
     return (
       h +
-      '<details class="mgmore"><summary>پیشرفته</summary><div class="mgrows">' +
+      '<details class="mgmore"' +
+        (window.matchMedia && matchMedia("(min-width: 900px)").matches
+          ? " open"
+          : "") +
+        '><summary>پیشرفته</summary><div class="mgrows">' +
       MG_ADV.map(function (x) {
         return mgRow(x[1], x[2], x[3], 'data-act="mg" data-t="' + x[0] + '"');
       }).join("") +
