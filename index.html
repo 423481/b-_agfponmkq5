@@ -430,32 +430,6 @@ textarea {
   margin: 0;
   font-size: 15px;
 }
-.accbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  min-height: 56px;
-  margin-top: 10px;
-  padding: 10px 16px;
-  border-radius: 14px;
-  border: 2px solid var(--wait);
-  background: var(--wait-soft);
-  color: var(--wait);
-  font: inherit;
-  font-size: 18px;
-  font-weight: 900;
-  cursor: pointer;
-}
-.accbar.smpbar {
-  border-color: var(--stamp);
-  background: var(--stamp-soft);
-  color: var(--stamp);
-}
-.accbar.open {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
 .carinfo {
   display: flex;
   align-items: baseline;
@@ -488,21 +462,6 @@ textarea {
 }
 .wst.sh span {
   color: #b86200;
-}
-.thmrow {
-  display: flex;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-.thmrow .btn {
-  flex: 1 1 0;
-  min-height: 44px;
-  font-size: 15px;
-}
-.tiles {
-  display: flex;
-  gap: 12px;
-  margin: 12px 0;
 }
 .tile {
   flex: 1 1 0;
@@ -567,13 +526,6 @@ textarea {
 body:has(.botbar) .toast {
   bottom: calc(var(--toast-lift, 88px) + env(safe-area-inset-bottom, 0px));
 }
-.smpcard {
-  margin-top: 14px;
-  padding: 12px;
-  border: 2px solid var(--stamp);
-  border-radius: 14px;
-  background: var(--stamp-soft);
-}
 .carinfo {
   display: block !important;
 }
@@ -611,17 +563,6 @@ body:has(.botbar) .toast {
   font-size: 15px !important;
   font-weight: 800 !important;
   min-height: 44px !important;
-}
-.smpcard {
-  max-width: 86%;
-  margin-inline: auto;
-}
-.smpcard .stepng {
-  width: 72%;
-  margin-inline: auto;
-  display: flex;
-  min-height: 48px !important;
-  font-size: 16px !important;
 }
 .dcard.dng {
   background: rgba(255, 255, 255, 0.24);
@@ -705,9 +646,6 @@ body:has(.botbar) .toast {
   font-size: 17px;
   font-weight: 700;
 }
-.stepbar .crow {
-  font-size: 16px;
-}
 .stepbar .cl,
 .stepbar .ct {
   font-size: 16px;
@@ -756,10 +694,6 @@ body:has(.botbar) .toast {
   justify-content: center;
   text-align: center;
   line-height: 1.4;
-}
-.tiles {
-  gap: 14px;
-  justify-content: center;
 }
 .tile {
   flex: 0 1 42% !important;
@@ -810,8 +744,7 @@ li.rmli > span:first-child {
   margin-top: 12px;
   text-align: center;
 }
-.smpmini .sxbox,
-.smpmini .editbox {
+.smpmini .editbox{
   text-align: start;
 }
 .smpbtn {
@@ -1010,12 +943,6 @@ li.fixedli small {
   color: var(--muted, inherit) !important;
   font-weight: 600 !important;
 }
-.accbody {
-  padding: 10px 12px;
-  border: 2px solid var(--line);
-  border-top: 0;
-  border-radius: 0 0 14px 14px;
-}
 .stepdef.smp {
   color: var(--stamp);
 }
@@ -1082,18 +1009,6 @@ li.fixedli small {
   min-height: 56px !important;
   font-size: 17px !important;
   border-radius: 14px;
-}
-.stepcur.fillc .tiles {
-  flex: 1 1 auto;
-  margin: 0;
-  gap: 0;
-  min-height: 170px;
-}
-.stepcur.fillc .tiles.one .tile {
-  flex: 1 1 100% !important;
-  min-height: 170px !important;
-  font-size: 26px !important;
-  border-radius: 18px;
 }
 .stepcur.fillc .tile b {
   font-size: 34px !important;
@@ -1232,18 +1147,6 @@ body:has(.stepbar.chs) .botspace {
 .stepcur.shs .chipsbox {
   min-height: 0;
 }
-.ngbar {
-  width: 100%;
-  min-height: 60px;
-  border: 2px solid #e04848;
-  border-radius: 16px;
-  background: color-mix(in srgb, #e04848 15%, var(--surface));
-  color: var(--ink);
-  font: inherit;
-  font-size: 18px;
-  font-weight: 900;
-  cursor: pointer;
-}
 .stepcur.shs .chips .pick {
   min-height: 56px !important;
   font-size: 17px !important;
@@ -1342,29 +1245,6 @@ body:has(.stepbar.chs) .botspace {
   font-size: 26px;
   font-weight: 800;
 }
-.corrreasons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-}
-.corrreasons .pick {
-  flex: 1 1 calc(50% - 8px);
-  min-height: 46px;
-  font-size: 15px;
-  font-weight: 800;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-  padding: 6px 10px;
-}
-.corrreasons .pick[aria-pressed="true"] {
-  border-color: var(--stamp);
-  background: var(--stamp-soft);
-  color: var(--stamp);
-}
 .corrbtns {
   display: flex;
   gap: 12px;
@@ -1384,20 +1264,6 @@ body:has(.stepbar.chs) .botspace {
 }
 .wizcard {
   padding: 14px 10px 6px;
-}
-.focusbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 4px 10px;
-  font-size: 14px;
-  flex-wrap: wrap;
-}
-.focusbar .num {
-  font-size: 18px;
-  letter-spacing: 0.04em;
-  flex: 1 1 90px;
-  min-width: 0;
 }
 
 /* فصل 4 — ادامه‌ی ویزارد، انتخاب‌گرها، تب‌های بالا
@@ -1422,10 +1288,6 @@ body:has(.stepbar.chs) .botspace {
   min-height: 66px !important;
   font-size: 20px !important;
   border-radius: 14px;
-}
-.stepng.sm2 {
-  border-color: var(--wait);
-  color: var(--wait);
 }
 .stepitemsbtn {
   width: 100%;
@@ -1494,38 +1356,17 @@ body:has(.stepbar.chs) .botspace {
   padding: 12px 14px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
-.stephead {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-bottom: 6px;
-}
 .steplb {
   font-size: 22px;
   font-weight: 900;
   line-height: 1.55;
   margin: 6px 0 10px;
 }
-.stepseg {
-  gap: 10px;
-}
-.stepseg button {
-  flex: 1;
-  min-height: 68px;
-  font-size: 22px;
-  border-radius: 14px;
-}
 .stepok {
   width: 100%;
   min-height: 64px;
   font-size: 19px;
   margin: 6px 0;
-}
-.stepnav {
-  margin-top: 8px;
-  gap: 8px;
 }
 .stepbtns {
   gap: 10px;
@@ -1538,12 +1379,6 @@ body:has(.stepbar.chs) .botspace {
 .stepng.sh {
   border-color: var(--wait);
   color: var(--wait);
-}
-.moreblock {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 12px;
 }
 .stepcur .stepok {
   margin: 10px 0 8px;
@@ -1578,15 +1413,6 @@ body:has(.stepbar.chs) .botspace {
   font-weight: 700;
   font-size: 15px;
 }
-.cdet {
-  font-size: 13px;
-  color: var(--muted);
-  padding: 2px 12px 6px;
-}
-.cdet ul {
-  margin: 4px 0 0;
-  padding-inline-start: 20px;
-}
 .stepdone {
   max-height: 24vh;
   overflow-y: auto;
@@ -1598,50 +1424,6 @@ body:has(.stepbar.chs) .botspace {
 }
 .stepdone.after {
   margin: 8px 0 0;
-}
-.crow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 40px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  text-align: right;
-  flex: none;
-}
-.crow .cl {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.crow .ct {
-  font-weight: 900;
-  white-space: nowrap;
-}
-.crow.ok {
-  background: var(--ok-soft);
-  color: var(--ok);
-  border-color: var(--ok);
-}
-.crow.ng {
-  background: var(--open-soft);
-  color: var(--open);
-  border-color: var(--open);
-}
-.crow.wip {
-  background: var(--wait-soft);
-  color: var(--wait);
-  border-color: var(--wait);
-}
-.crow.fresh {
-  animation: crin 0.28s ease-out;
 }
 @keyframes crin {
   from {
@@ -1874,15 +1656,6 @@ textarea.in {
   margin: 0;
   font-weight: 600;
 }
-.formfoot {
-  text-align: center;
-  font-weight: 900;
-  font-size: 16px;
-  color: var(--ink);
-  padding: 12px 0 4px;
-  margin-top: 4px;
-  border-top: 2px solid var(--ink);
-}
 .err {
   color: var(--open);
   font-size: 13px;
@@ -1894,78 +1667,9 @@ textarea.in {
   max-width: 560px;
   margin-inline: auto;
   width: 100%;
-}
-.lgw {
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
-  margin-top: -16px;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
-}
-.lgh {
-  position: relative;
-  background: linear-gradient(160deg, #101a3a, #1d2f6b 70%, #2a44b0);
-  color: #fff;
-  padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px 64px;
-  text-align: center;
-  overflow: hidden;
-}
-
-/* فصل 5 — صفحه‌ی ورود
+}/* فصل 5 — صفحه‌ی ورود
    ترتیب فایل‌های CSS مهم است (قاعده‌ی پایینی روی بالایی غلبه می‌کند). جابه‌جا نکنید. */
 
-.lgh svg.bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.13;
-}
-.lgh .car {
-  position: relative;
-  width: min(300px, 76%);
-  margin: 6px auto 8px;
-  display: block;
-  opacity: 0.95;
-}
-.lgh h1 {
-  position: relative;
-  font-size: 22px;
-  font-weight: 800;
-  margin: 4px 0 2px;
-  color: #fff;
-}
-.lgh .fc {
-  position: relative;
-  font-size: 13px;
-  opacity: 0.8;
-  letter-spacing: 0.5px;
-}
-.lgh .thm {
-  position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
-  inset-inline-start: 12px;
-  z-index: 2;
-  display: flex;
-  gap: 4px;
-}
-.lgh .thm button {
-  min-height: 34px;
-  min-width: 34px;
-  padding: 0 8px;
-  border-radius: 17px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  font-size: 15px;
-  cursor: pointer;
-}
-.lgh .thm button[aria-pressed="true"] {
-  background: #fff;
-  color: #1d2f6b;
-}
 .lgc {
   position: relative;
   z-index: 1;
@@ -1985,13 +1689,6 @@ textarea.in {
   min-height: 56px;
   text-align: center;
   letter-spacing: 3px;
-}
-.lgc .pwr {
-  position: relative;
-}
-.lgc .pwr .in {
-  min-height: 56px;
-  padding-inline-end: 64px;
 }
 .lgc .eye {
   position: absolute;
@@ -2102,23 +1799,6 @@ textarea.in {
   background: linear-gradient(90deg, #0b3a82, #2a44b0);
   border: 0;
 }
-.lgu {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 0;
-  margin: 16px 12px 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.lgu span {
-  padding: 0 12px;
-  border-inline-start: 1px solid var(--line);
-}
-.lgu span:last-child {
-  border-inline-start: 0;
-}
 .lgf {
   text-align: center;
   padding: 18px 12px 24px;
@@ -2126,23 +1806,6 @@ textarea.in {
   font-size: 13px;
 }
 @media (min-width: 900px) and (orientation: landscape) {
-  .lgw {
-    flex-direction: row-reverse;
-    min-height: 100vh;
-  }
-  .lgh {
-    flex: 1.1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 40px;
-  }
-  .lgh .car {
-    width: min(440px, 80%);
-  }
-  .lgh h1 {
-    font-size: 30px;
-  }
   .lgside {
     flex: 1;
     display: flex;
@@ -2155,55 +1818,6 @@ textarea.in {
   .lgc {
     margin: 0 24px;
   }
-}
-
-.lgw {
-  background: linear-gradient(180deg, #0e2250, #091737);
-  margin-bottom: -40px;
-  padding-bottom: 40px;
-}
-.lgh {
-  background: linear-gradient(180deg, #bfe0fb 0%, #7fb4e6 55%, #4f86c6 100%);
-  padding: calc(env(safe-area-inset-top, 0px) + 56px) 20px 120px;
-  min-height: 400px;
-}
-.lgh .sc {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 78%;
-  opacity: 1;
-}
-.lgh h1 {
-  color: #0e2a66;
-  font-size: 24px;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-.lgh .fc {
-  color: #23407f;
-  opacity: 1;
-  font-weight: 700;
-  font-size: 14px;
-}
-.lgh .car {
-  position: absolute;
-  bottom: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(240px, 62%);
-  margin: 0;
-  z-index: 1;
-}
-.lgh .thm button {
-  border-color: rgba(14, 42, 102, 0.35);
-  background: rgba(255, 255, 255, 0.55);
-  color: #0e2a66;
-}
-.lgh .thm button[aria-pressed="true"] {
-  background: #0e2a66;
-  color: #fff;
 }
 .lgc {
   margin: -70px 14px 0;
@@ -2223,15 +1837,6 @@ textarea.in {
   color: #9fb4dc;
 }
 @media (min-width: 900px) and (orientation: landscape) {
-  .lgh {
-    min-height: 100vh;
-    justify-content: flex-start;
-    padding-top: 90px;
-  }
-  .lgh .car {
-    width: min(380px, 60%);
-    bottom: 90px;
-  }
   .lgc {
     margin: 0 24px;
   }
@@ -2321,14 +1926,6 @@ textarea.in {
   padding: 0 12px;
   width: 100%;
 }
-.lgh h1 {
-  font-size: 21px;
-  font-weight: 700;
-}
-.lgh .fc {
-  font-size: 12.5px;
-  font-weight: 500;
-}
 .lgf {
   font-size: 11.5px;
   font-weight: 400;
@@ -2339,36 +1936,8 @@ textarea.in {
     margin: 0 40px;
   }
 }
-.lgh .cars {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  object-position: 50% 70%;
-  z-index: 1;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 38%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 38%);
-}
-.lgh {
-  padding-bottom: 170px;
-  min-height: 440px;
-}
-.lgh .cars {
-  height: 170px;
-  object-position: 50% 80%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 22%);
-}
 .lgc {
   margin-top: -26px;
-}
-@media (min-width: 900px) and (orientation: landscape) {
-  .lgh .cars {
-    height: 300px;
-  }
 }
 
 /* فصل 6 — قالب دسکتاپ، جدول‌ها، نوار پیشرفت
@@ -2377,49 +1946,6 @@ textarea.in {
 @media (min-width: 900px) and (orientation: landscape) {
   .lgc {
     margin-top: 0;
-  }
-  .lgh {
-    min-height: 100vh;
-  }
-}
-.lgseal {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  width: 92px;
-  height: 92px;
-  z-index: 2;
-  pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
-}
-.lgseal svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-@media (min-width: 900px) and (orientation: landscape) {
-  .lgseal {
-    width: 120px;
-    height: 120px;
-  }
-}
-.lgh {
-  background: linear-gradient(180deg, #78b0e6 0%, #a9cdee 45%, #d3e5f5 75%);
-}
-.lgh {
-  padding-bottom: 230px;
-  min-height: 410px;
-}
-.lgh .cars {
-  height: 245px;
-  object-position: 40% 8%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 14%);
-}
-@media (min-width: 900px) and (orientation: landscape) {
-  .lgh .cars {
-    height: 340px;
-    object-position: 30% 8%;
   }
 }
 
@@ -2488,36 +2014,12 @@ textarea.in {
 .bar .big {
   font-size: 17px;
   font-weight: 900;
-}
+}/* checklist */
 
-/* checklist */
-.sechead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-.sechead h2 {
-  margin: 0;
-}
 .prog {
   font-size: 13px;
   color: var(--muted);
   font-weight: 700;
-}
-.meter {
-  height: 6px;
-  border-radius: 99px;
-  background: var(--surface-2);
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-.meter i {
-  display: block;
-  height: 100%;
-  background: var(--stamp);
 }
 .items {
   display: flex;
@@ -2595,22 +2097,6 @@ textarea.in {
 .bcv {
   font-weight: 700;
 }
-.carbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  margin: 10px 0;
-}
-.carbar .cbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
 .cb {
   border: 1.5px solid var(--line);
   border-radius: 999px;
@@ -2635,17 +2121,6 @@ button.cb {
 }
 .cb.cur {
   outline: 2px solid var(--text, #111);
-}
-.cbn {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.cbn.bad {
-  color: var(--open);
-}
-.cbn.warn {
-  color: var(--wait);
 }
 .seg button {
   min-height: 44px;
@@ -2817,22 +2292,6 @@ button.cb {
 .stamp.empty small {
   font-size: 11px;
 }
-
-.formhead {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-  padding-bottom: 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-.formhead b {
-  color: var(--ink);
-}
 .vh {
   position: absolute;
   width: 1px;
@@ -2965,10 +2424,6 @@ tr.link:hover {
   padding: 6px 14px;
   font-size: 14px;
 }
-.kv b.dna {
-  font-size: 15px;
-  letter-spacing: 0;
-}
 .kvs {
   grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
 }
@@ -2977,32 +2432,6 @@ tr.link:hover {
 }
 .row > .hint.grow {
   flex: 1 1 100%;
-}
-.bignum b {
-  font-size: 30px;
-  letter-spacing: 0.06em;
-  overflow-wrap: anywhere;
-}
-.bignum {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 14px;
-  margin: 0 0 12px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-}
-.bignum small {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.bignum b {
-  font-size: 38px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
 }
 .fuelpick {
   display: flex;
@@ -3186,16 +2615,6 @@ div.f .row .in {
 div.f .row .btn {
   flex: 0 0 auto;
 }
-.cfgrow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 10px;
-  margin: 8px 0;
-}
-.cfgrow .in {
-  width: 90px;
-}
 /* v99 (فقط شاسی): لایه‌ی طراحی یکدست — توکن‌ها، هم‌ترازی، اندازه‌ی لمس ۵۲، آیکون SVG */
 :root {
   --sp-1: 4px;
@@ -3220,11 +2639,10 @@ div.f .row .btn {
 }
 .stepbar.chs .btn,
 .stepbar.chs .pick,
-.stepbar.chs .ngbar,
 .stepbar.chs .smppill,
 .stepbar.chs .fixb,
 .stepbar.chs .rmx,
-.botbar.chs .btn {
+.botbar.chs .btn{
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3233,8 +2651,7 @@ div.f .row .btn {
   text-align: center;
 }
 .stepbar.chs .btn,
-.stepbar.chs .pick,
-.stepbar.chs .ngbar {
+.stepbar.chs .pick{
   min-height: var(--tap) !important;
   border-radius: var(--r-md);
 }
@@ -3300,8 +2717,7 @@ div.f .row .btn {
   align-items: center;
   font-size: var(--fs-sm);
 }
-.stepbar.chs .stepitemsbtn,
-.stepbar.chs .ngbar {
+.stepbar.chs .stepitemsbtn{
   font-size: var(--fs-md);
 }
 .botbar.chs {
@@ -3611,19 +3027,6 @@ div.f .row .btn {
   padding: 2px 12px;
   font-size: 14px;
 }
-.lgh h1 {
-  font-size: 44px;
-  font-weight: 800;
-  margin: 0;
-  line-height: 1.3;
-}
-.lgh .sub {
-  position: relative;
-  color: #0e2a66;
-  font-weight: 700;
-  font-size: 15px;
-  margin: 0 0 4px;
-}
 .pickcols {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3642,15 +3045,9 @@ div.f .row .btn {
 }
 .lkpick.first {
   order: 0;
-}
-
-/* فصل 8 — مدیریت، داشبورد، نمونه‌زنی، برنامه‌ریزی
+}/* فصل 8 — مدیریت، داشبورد، نمونه‌زنی، برنامه‌ریزی
    ترتیب فایل‌های CSS مهم است (قاعده‌ی پایینی روی بالایی غلبه می‌کند). جابه‌جا نکنید. */
 
-.lgh .fc {
-  font-size: 13px;
-  font-weight: 500;
-}
 .subtabs {
   display: flex;
   gap: 6px;
@@ -3725,9 +3122,6 @@ div.f .row .btn {
   gap: 6px;
   margin-top: 8px;
 }
-.tbgrid.g3 {
-  grid-template-columns: repeat(3, 1fr);
-}
 .tbgrid .btn {
   width: 100%;
   min-height: 42px;
@@ -3765,48 +3159,6 @@ div.f .row .btn {
 }
 .lssech h2 {
   margin: 0;
-}
-.dsticky {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: var(--bg);
-  margin: 0 -16px 8px;
-  padding: 6px 16px 0;
-  border-bottom: 1px solid var(--line);
-}
-.dsticky .dchips {
-  margin: 0 0 4px;
-}
-.dsticky .subtabs {
-  margin-top: 0;
-  padding-bottom: 8px;
-}
-.dcards .kv {
-  position: relative;
-  padding-inline-start: 14px;
-}
-.dcards .kv::before {
-  content: "";
-  position: absolute;
-  inset-block: 8px;
-  inset-inline-start: 0;
-  width: 4px;
-  border-radius: 4px;
-  background: var(--line);
-}
-.dcards .kv.bad {
-  background: var(--open-soft);
-  border-color: var(--open);
-}
-.dcards .kv.bad::before {
-  background: var(--open);
-}
-.dcards .kv.good::before {
-  background: var(--ok);
-}
-.dcards .kv.info::before {
-  background: var(--stamp);
 }
 .dl-hero {
   display: grid;
@@ -4175,27 +3527,12 @@ body.scrolled .totop {
   font-weight: 800;
   margin: 0 0 12px;
 }
-.dhead .dsum {
-  margin: 8px 0 0;
-}
 .dnote {
   margin-top: 8px;
 }
 .dnote summary {
   cursor: pointer;
   min-height: 36px;
-}
-.dcards .kvs {
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.dcards .kv {
-  padding: 8px 10px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-}
-.dcards .kv b {
-  font-size: 22px;
 }
 .donescr .fxmeta {
   color: #fff;
@@ -4401,18 +3738,6 @@ body.scrolled .totop {
 .mgu[open] {
   border-color: var(--ink);
 }
-.mgav {
-  flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--stamp-soft);
-  color: var(--stamp);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-}
 .mgu-main {
   flex: 1;
   min-width: 0;
@@ -4499,58 +3824,9 @@ body.scrolled .totop {
 .dg {
   display: contents;
 }
-.dshgrid {
-  min-width: 0;
-  max-width: 100%;
-}
 @media (min-width: 1100px) {
   body:has(.dshgrid) .wrap {
     max-width: 1360px;
-  }
-  .dshgrid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 16px;
-    align-items: stretch;
-  }
-  .dshgrid > .dg {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-width: 0;
-  }
-  .dg-head,
-  .dg-nav,
-  .dg-body {
-    grid-column: 1 / -1;
-  }
-  .dg-hero {
-    grid-column: span 4;
-  }
-  .dg-trio {
-    grid-column: span 8;
-  }
-  .dg-hours {
-    grid-column: span 8;
-  }
-  .dg-side {
-    grid-column: span 4;
-  }
-  .dshgrid > .dg > .card,
-  .dshgrid > .dg > .dl-trio {
-    flex: 1 1 auto;
-    margin: 0;
-  }
-  .dg-trio .dl-trio {
-    height: 100%;
-  }
-  .dg-head .dhead .dsum br {
-    display: none;
-  }
-  .dshgrid > .dg-body {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
-    align-items: start;
   }
   .dfrows {
     display: grid;
@@ -4558,39 +3834,12 @@ body.scrolled .totop {
     gap: 10px 14px;
     align-items: start;
   }
-  .dg-head .dhead {
-    padding-block: 12px;
-  }
-  .dg-head .dhead .dsum {
-    margin: 2px 0 0;
-  }
-  .dg-head .dhead details {
-    margin: 4px 0 0;
-  }
-  .dg-nav .dsticky {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .dg-body .card form.row {
-    flex-wrap: nowrap;
-    align-items: flex-end;
-  }
 }
 
 /* فصل 9 — دسکتاپ، ورود نسخه‌ی جدید، مرکز مدیریت، منو، حالت دستکش، فرم‌های مرحله‌ای
    ترتیب فایل‌های CSS مهم است (قاعده‌ی پایینی روی بالایی غلبه می‌کند). جابه‌جا نکنید. */
 
 @media (min-width: 900px) and (orientation: landscape) {
-  .lgw {
-    padding-bottom: 0;
-  }
-  .lgh .cars {
-    height: 58vh;
-    object-position: 50% 78%;
-  }
   .botbar {
     max-width: 1032px;
     margin-inline: auto;
@@ -5107,17 +4356,6 @@ form.row > .btn {
 .menu .btn.danger {
   color: var(--open);
   border-color: var(--open);
-}
-.menurow {
-  display: flex;
-  flex-wrap: wrap;
-  padding-block: 8px;
-  border-block: 1px solid var(--line);
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 14px;
 }
 .menu .seg {
   display: flex;
@@ -5716,15 +4954,6 @@ details.info > summary {
   font-size: 16px;
   font-weight: 800;
   box-shadow: var(--shadow);
-}
-.ngbar {
-  min-height: 54px;
-  border: 2px solid var(--open);
-  border-radius: 12px;
-  background: var(--open-soft);
-  color: var(--open);
-  font-weight: 800;
-  font-size: 17px;
 }
 .stepfix {
   border-radius: 12px;
@@ -6590,8 +5819,7 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
   background: var(--stamp-soft);
   color: var(--stamp);
 }
-#app[data-ce-design]:not([data-ce-design=""]) .ngbar,
-#app[data-ce-design]:not([data-ce-design=""]) .stepng {
+#app[data-ce-design]:not([data-ce-design=""]) .stepng{
   min-height: 52px;
   border: 1px solid color-mix(in srgb, var(--open) 35%, var(--line));
   background: var(--open-soft);
@@ -6887,8 +6115,7 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
   border-radius: 5px;
   font-size: 12px;
 }
-#app[data-ce-design]:not([data-ce-design=""]) .tblwrap,
-#app[data-ce-design]:not([data-ce-design=""]) .tablewrap {
+#app[data-ce-design]:not([data-ce-design=""]) .tablewrap{
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -6949,9 +6176,6 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
   border-color: var(--line);
   box-shadow: var(--shadow);
 }
-#app[data-ce-design]:not([data-ce-design=""]) .menurow {
-  padding: 12px 0;
-}
 #app[data-ce-design]:not([data-ce-design=""]) .menu .btn {
   min-height: 44px;
 }
@@ -6989,11 +6213,6 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
   }
 }
 @media (min-width: 1000px) {
-  #app[data-ce-design]:not([data-ce-design=""]) .sxpage:not(.corrpage) .sxmain {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
   #app[data-ce-design]:not([data-ce-design=""]) form[data-form="ids"] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7518,17 +6737,6 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
   border-color: var(--stamp);
   background: var(--stamp-soft);
 }
-#app[data-ce-design]:not([data-ce-design=""]) .regsum {
-  gap: 10px;
-  margin: 0;
-}
-#app[data-ce-design]:not([data-ce-design=""]) .regsum button {
-  min-height: 46px;
-  border-radius: 9px;
-  font-size: 13px;
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
 #app[data-ce-design]:not([data-ce-design=""]) .histbar {
   font-size: 12px;
 }
@@ -7748,9 +6956,8 @@ html[data-glove="1"] #app[data-ce-design]:not([data-ce-design=""]) .btn.sm {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   }
 }
-#app[data-ce-design]:not([data-ce-design=""]) .stepcur.shs .ngbar,
 #app[data-ce-design]:not([data-ce-design=""]) .stepcur.shs .stepng,
-#app[data-ce-design]:not([data-ce-design=""]) .stepng.sh {
+#app[data-ce-design]:not([data-ce-design=""]) .stepng.sh{
   color: var(--wait);
   background: var(--wait-soft);
   border-color: color-mix(in srgb, var(--wait) 35%, var(--line));
@@ -7814,8 +7021,7 @@ html[data-glove="1"] #app[data-ce-design]:not([data-ce-design=""]) .btn.sm {
   max-height: calc(100dvh - 140px);
   overflow-y: auto;
 }
-#app[data-ce-design]:not([data-ce-design=""]) .top > .menu .menurow,
-#app[data-ce-design]:not([data-ce-design=""]) .top > .menu .danger {
+#app[data-ce-design]:not([data-ce-design=""]) .top > .menu .danger{
   grid-column: 1/-1;
 }
 #app[data-ce-design]:not([data-ce-design=""]) .top > .menu .btn {
@@ -11732,43 +10938,6 @@ body:has(.mohr-cmd) .wrap {
 .mgnav::-webkit-scrollbar {
   display: none;
 }
-.mgnav-btn {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: transparent;
-  color: #cbd7e6;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.mgnav-btn .mgi {
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  background: none;
-  color: inherit;
-}
-.mgnav-btn:hover {
-  background: var(--mg-navy-2);
-  color: #fff;
-}
-.mgnav-btn[aria-current="page"] {
-  background: var(--mg-gold);
-  border-color: var(--mg-gold);
-  color: var(--mg-gold-ink);
-}
-.mgnav-btn:focus-visible {
-  outline: 2px solid var(--mg-gold);
-  outline-offset: 2px;
-}
 
 /* ── زیرتب‌ها ── */
 
@@ -11807,9 +10976,6 @@ body:has(.mohr-cmd) .wrap {
 @media (max-width: 899px) {
   .mgnav {
     margin-inline: -4px;
-  }
-  .mgnav-btn {
-    padding: 0 12px;
   }
 }
 
@@ -12207,16 +11373,12 @@ body:has(.mohr-cmd) .wrap {
   color: var(--tr-white);
 }
 /* عنوان «بخش‌هایی که خودم بازدید می‌کنم» از کادر بیرون نزند */
-#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .pickbar,
-#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .scopebar {
+#app[data-ind="1"][data-ce-design]:not([data-ce-design=""]) .scopebar{
   flex-wrap: wrap;
 }
 #app[data-ind="1"][data-ce-design]:not([data-ce-design=""])
-  .pickbar
-  > :first-child,
-#app[data-ind="1"][data-ce-design]:not([data-ce-design=""])
   .scopebar
-  > :first-child {
+  > :first-child{
   flex: 1 1 100%;
   white-space: normal;
 }
@@ -13230,21 +12392,6 @@ body:has(.mohr-cmd) .wrap {
 .mgpage .mgu > summary {
   min-height: 64px;
   padding: 10px 14px;
-}
-.mgpage .mgu .mgav {
-  width: 42px;
-  height: 42px;
-  font-size: 17px;
-  background: var(--surface-2);
-  color: var(--ink);
-}
-.mgpage .mgu .mgav.g-sup {
-  background: var(--mg-gold);
-  color: var(--mg-gold-ink);
-}
-.mgpage .mgu .mgav.g-mgr {
-  background: var(--mg-navy);
-  color: var(--mg-gold);
 }
 .mgpage .mgu-main b {
   font-size: 15px;
@@ -18239,6 +17386,98 @@ html {
     display: block;
   }
 }
+
+/* v167.275 — صفحه‌ی کاربران: فیلتر ایستگاه‌ها شبکه‌ی مرتب و همیشه دیدنی (به‌جای نوار پیمایشی) */
+.mgpage .mgstat .mgfdet {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.mgpage .mgstat .mgftitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+.mgpage .mgstat .mgftitle::-webkit-details-marker {
+  display: none;
+}
+.mgpage .mgstat .mgftitle span {
+  flex: 1;
+}
+.mgpage .mgstat .mgftitle b {
+  color: var(--ink);
+}
+.mgpage .mgstat .mgftitle::after {
+  content: "▾";
+}
+.mgpage .mgstat .mgfdet[open] > .mgftitle::after {
+  content: "▴";
+}
+.mgpage .mgstat .mgfdet > .mgchips {
+  margin-top: 8px;
+}
+.mgpage .mgstat .mgchips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-auto-rows: minmax(48px, auto);
+  gap: 8px;
+  overflow: visible;
+  padding: 0;
+  scroll-snap-type: none;
+}
+.mgpage .mgstat .mgchips .mgfilter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  min-height: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  text-align: start;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: normal;
+}
+.mgpage .mgstat .mgchips .mgfilter b {
+  flex: none;
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 12px;
+  text-align: center;
+}
+.mgpage .mgstat .mgchips .mgfilter[aria-pressed="true"] b {
+  background: rgba(0, 0, 0, 0.18);
+  color: inherit;
+}
+@media (min-width: 1400px) {
+  .mgpage .mgulist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .mgpage .mgstat .mgchips {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+  .mgpage .mgstat .mgftitle {
+    display: none;
+  }
+  .mgpage .mgstat .mgfdet > .mgchips {
+    margin-top: 0;
+  }
+}
 </style>
 </head>
 <body>
@@ -18767,7 +18006,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.273";
+  var APP_VER = "v167.275";
 
   var AUTH_FN = "";
 
@@ -22891,8 +22130,19 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       });
   }
 
+  // «بیشتر» فقط در عرض گوشی؛ در کامپیوتر همه‌ی تب‌ها دیده می‌شوند و دکمه ساخته نمی‌شود.
+  var NARROW_TABS = window.matchMedia
+    ? window.matchMedia("(max-width: 699px)")
+    : null;
+  if (NARROW_TABS && NARROW_TABS.addEventListener)
+    NARROW_TABS.addEventListener("change", function () {
+      S.moreOpen = false;
+      render();
+    });
+
   // تب‌های اضافه را زیر دکمه‌ی «بیشتر» جمع می‌کند.
   function tabsWithMore(html) {
+    if (NARROW_TABS && !NARROW_TABS.matches) return html;
     var m = html.match(/^(<div class="tabs main"[^>]*>)([\s\S]*)<\/div>\s*$/);
     var tabs = m
       ? m[2].match(/<button class="tab"[\s\S]*?<\/button>/g) || []
@@ -32097,7 +31347,6 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var pages = [];
     var ctx;
     var y;
-    var headCols = [];
     var lastHead = null;
     var palette = {
       ink: "#203548",
@@ -42039,21 +41288,6 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var h = reportHead(rep);
     return h.main + " · " + h.num;
   }
-
-  /* شماره‌های مرتبط با هر ایستگاه در مشخصات خروجی */
-  var REPORT_IDS = {
-    chassis: ["chassis", "engine"],
-    engine: ["engine"],
-    trim: ["room"],
-    final1: ["serial", "chassis", "engine", "room"],
-    final2: ["serial", "chassis", "engine", "room"],
-    gas: ["serial", "chassis", "engine"],
-    mech: ["serial", "chassis", "engine", "room"],
-    mech2: ["serial", "chassis", "engine", "room"],
-    roll: ["serial", "chassis", "engine", "room"],
-    road: ["serial", "chassis", "engine", "room"],
-    comm: ["serial", "chassis", "engine", "room"],
-  };
 
   var ID_LABEL = {
     serial: "شماره سریال",
@@ -52037,12 +51271,27 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         );
       })
       .join("");
+    var all =
+      '<button type="button" class="mgpill mgfilter" data-act="ufilter" data-id="" aria-pressed="' +
+      !S.uFilter +
+      '">همه <b>' +
+      faDigits(us.length) +
+      "</b></button>";
     return (
       '<div class="mgstat"><div class="mgbig"><b>' +
       faDigits(us.length) +
-      '</b><span>کاربر ثبت‌شده</span></div><div class="mgchips">' +
-      (chips || '<span class="hint">هنوز کاربری اضافه نشده است.</span>') +
-      "</div></div>"
+      "</b><span>کاربر ثبت‌شده</span></div>" +
+      (chips
+        ? '<details class="mgfdet"' +
+          (wideScreen() ? " open" : "") +
+          '><summary class="mgftitle"><span>نمایش بر اساس ایستگاه یا نقش</span><b>' +
+          esc(S.uFilter || "همه") +
+          '</b></summary><div class="mgchips">' +
+          all +
+          chips +
+          "</div></details>"
+        : '<span class="hint">هنوز کاربری اضافه نشده است.</span>') +
+      "</div>"
     );
   }
 
@@ -52128,7 +51377,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   function usersList(us) {
     if (!us.length) return "";
-    return '<div id="mgulist">' + usersGrouped(us) + "</div>";
+    return '<div id="mgulist" class="mgulist">' + usersGrouped(us) + "</div>";
   }
 
   /* ── فرم‌های افزودن کاربر ── */
