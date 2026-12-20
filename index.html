@@ -17478,6 +17478,115 @@ html {
     margin-top: 0;
   }
 }
+/* v167.276 در حال اتصال */
+.lgp-msg.conn-wait{background:rgba(16,52,120,.88)!important;border-color:rgba(255,255,255,.35)!important}
+.conn-wait{display:flex;align-items:center;gap:8px;justify-content:center}
+.conn-wait .spn,.lgp-msg.conn-wait::before{content:'';width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:spn276 .8s linear infinite;flex:none}
+@keyframes spn276{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.conn-wait .spn,.lgp-msg.conn-wait::before{animation-duration:2.4s}}
+/* v167.277 — «ادامه — خودروی بعدی» در یک ردیف با PDF و Excel؛ متن «خروجی برگه» حذف شد */
+.dn .dnfoot.dnact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+.donescr.dn .dnfoot.dnact .dnnext {
+  flex: 1 1 100%;
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+.dn .dnfoot.dnact .exportbar {
+  flex: 1 1 100%;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.donescr.dn .dnfoot.dnact .exportbar .btn {
+  flex: 1 1 0;
+  height: 46px;
+}
+@media (min-width: 520px) {
+  .dn .dnfoot.dnact {
+    flex-wrap: nowrap;
+  }
+  .donescr.dn .dnfoot.dnact .dnnext {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .dn .dnfoot.dnact .exportbar {
+    flex: 0 1 340px;
+  }
+  .donescr.dn .dnfoot.dnact .exportbar .btn {
+    height: 56px;
+  }
+}
+@media (min-width: 900px) {
+  .dn .dnfoot.dnact {
+    justify-content: center;
+  }
+  .donescr.dn .dnfoot.dnact .dnnext {
+    flex: 0 1 420px;
+  }
+  .dn .dnfoot.dnact .exportbar {
+    flex: 0 1 380px;
+  }
+}
+
+/* v167.277 — صفحه‌ی «فراموشی رمز»: روی گوشی کارت همیشه در دید و قابل پیمایش؛ روی کامپیوتر کارت وسط صفحه با نوشته‌ی خوانا */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 6/5) {
+  .lgp-fgf {
+    position: fixed;
+    left: 4%;
+    right: 4%;
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    max-height: calc(100% - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    justify-content: flex-start;
+  }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 6/5) {
+  .lgp-fgf {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    width: min(440px, 92%);
+    box-sizing: border-box;
+    padding: 28px 32px;
+    gap: 12px;
+    border-width: 2px;
+    border-radius: 22px;
+    container-type: normal;
+    box-shadow:
+      0 0 0 100vmax rgba(6, 22, 56, 0.55),
+      0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+  .lgp-fgf h3 {
+    font-size: 22px;
+  }
+  .lgp-fgf p {
+    font-size: 14px;
+    margin: 0 0 4px;
+  }
+  .lgp-fgf .fgi {
+    height: 46px;
+    font-size: 16px;
+    border-radius: 12px;
+    padding-inline: 16px;
+  }
+  .lgp-fgf .fgb,
+  .lgp-fgf .fgx {
+    height: 48px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+}
 </style>
 </head>
 <body>
@@ -18006,7 +18115,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.275";
+  var APP_VER = "v167.277";
 
   var AUTH_FN = "";
 
@@ -19143,15 +19252,42 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     };
   }
 
+  /* v276: مهلت هر درخواست ۴ ثانیه؛ اگر تا ۲ ثانیه جواب نیامد درخواست دوم بدون قطع اولی فرستاده می‌شود و اولین موفق برنده است */
   function probeSupa() {
-    return sbFetch("inspections?select=id&limit=1", { probe: true }, 6000).then(
-      function () {
-        return makeSupabase();
-      },
-      function () {
-        return null;
-      },
-    );
+    return new Promise(function (resolve) {
+      var pend = 0,
+        fin = false,
+        sent2 = false,
+        timer = null;
+      function one() {
+        pend++;
+        sbFetch("inspections?select=id&limit=1", { probe: true }, 4000).then(
+          function () {
+            if (fin) return;
+            fin = true;
+            clearTimeout(timer);
+            resolve(makeSupabase());
+          },
+          function () {
+            pend--;
+            if (fin) return;
+            if (!sent2) launch2();
+            else if (pend <= 0) {
+              fin = true;
+              resolve(null);
+            }
+          },
+        );
+      }
+      function launch2() {
+        if (sent2 || fin) return;
+        sent2 = true;
+        clearTimeout(timer);
+        one();
+      }
+      one();
+      timer = setTimeout(launch2, 2000);
+    });
   }
 
   // بین حالت محلی و سرور انتخاب می‌کند و بانک داده‌ی نهایی را برمی‌گرداند.
@@ -19909,7 +20045,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
           if (sb) use(offWrap(sb));
           else connFail();
         });
-      }, 8000);
+      }, 3000);
     }
     window.addEventListener("hashchange", function () {
       if (!S.user) render();
@@ -20784,7 +20920,11 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         : '<span class="lgn-seal">' +
           LG_SEAL +
           '</span><div class="lgn-head"><h2>سامانه مُهر</h2></div>');
-    if (!S.data.users.length && !AUTH_FN)
+    if (!S.usersReady && !S.data.users.length) {
+      if (!S.connErr)
+        h +=
+          '<p class="hint conn-wait" style="margin-bottom:10px"><span class="spn" aria-hidden="true"></span>در حال اتصال به سرور…</p>';
+    } else if (!S.data.users.length && !AUTH_FN)
       h +=
         '<p class="hint" style="margin-bottom:10px;color:var(--wait)">هنوز کاربری تعریف نشده است. مدیر برنامه باید کاربران را اضافه کند.</p>';
     if (S.forgot) {
@@ -20806,26 +20946,34 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         "</p>";
     if (S.connErr)
       h +=
-        '<p class="err">اتصال به سرور برقرار نیست. اگر قبلاً روی همین گوشی با اینترنت وارد شده‌اید، یک‌بار با اینترنت وارد شوید تا ورود بدون اینترنت فعال شود. برنامه هر ۸ ثانیه دوباره تلاش می‌کند.</p>';
+        '<p class="err">اتصال به سرور برقرار نیست. اگر قبلاً روی همین گوشی با اینترنت وارد شده‌اید، یک‌بار با اینترنت وارد شوید تا ورود بدون اینترنت فعال شود. برنامه هر ۳ ثانیه دوباره تلاش می‌کند.</p>';
     if (ownerSetupOpen()) h += ownerSetupForm();
     return h + "</div>";
   }
 
   // پیام‌های بالای صفحه‌ی ورود را می‌سازد.
   function lgMsgs() {
-    var m = [];
-    if (!S.data.users.length && !AUTH_FN)
+    var m = [],
+      wait = false;
+    if (!S.usersReady && !S.data.users.length) {
+      if (!S.connErr) {
+        wait = true;
+        m.push("در حال اتصال به سرور…");
+      }
+    } else if (!S.data.users.length && !AUTH_FN)
       m.push(
         "هنوز کاربری تعریف نشده است. مدیر برنامه باید کاربران را اضافه کند.",
       );
     if (S.sessWhy) m.push("ورود قبلی پاک شد؛ دلیل: " + S.sessWhy);
     if (S.connErr)
       m.push(
-        "اتصال به سرور برقرار نیست؛ برنامه هر ۸ ثانیه دوباره تلاش می‌کند.",
+        "اتصال به سرور برقرار نیست؛ برنامه هر ۳ ثانیه دوباره تلاش می‌کند.",
       );
     if (S.loginErr) m.push(S.loginErr);
     return m.length
-      ? '<div class="lgp-msg" role="alert">' +
+      ? '<div class="lgp-msg' +
+          (wait ? " conn-wait" : "") +
+          '" role="alert">' +
           m.map(esc).join("<br>") +
           "</div>"
       : "";
@@ -26166,8 +26314,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       (d.sheet === "chassis" ? dnEngineRow(d) : "") +
       dnShortRows(d) +
       "</div></div>" +
-      (bar ? '<div class="dnexp"><b>خروجی برگه</b>' + bar + "</div>" : "") +
-      '<div class="dnfoot"><button type="button" class="btn dnnext" data-act="donecl">ادامه — خودروی بعدی</button></div>' +
+      '<div class="dnfoot dnact"><button type="button" class="btn dnnext" data-act="donecl">ادامه — خودروی بعدی</button>' +
+      bar +
+      "</div>" +
       "</div>"
     );
   }
