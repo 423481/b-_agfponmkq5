@@ -17601,6 +17601,52 @@ html {
     border-radius: 14px;
   }
 }
+
+/* v167.280 — فیلترهای اتاق فرمان: هر گروه یک خانه، دکمه‌ها هم‌اندازه و بدون بیرون‌زدگی */
+.mohr-cmd .cmd-filter-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.mohr-cmd .cmd-filter-fields > div,
+.mohr-cmd .cmd-filter-fields > label.f {
+  margin: 0 !important;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--mc-line);
+  border-radius: 12px;
+}
+.mohr-cmd .cmd-filter-fields > div > b,
+.mohr-cmd .cmd-filter-fields > label.f {
+  font-size: 13px;
+  font-weight: 700;
+}
+.mohr-cmd .cmd-filter-fields .dchips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mohr-cmd .cmd-filter-fields .dchips > .pick {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  margin: 0;
+  white-space: normal;
+  text-align: center;
+}
+.mohr-cmd .cmd-filter-fields select.in {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+}
+.mohr-cmd .cmd-filter-fields > div > p.hint {
+  margin: 0 !important;
+}
 </style>
 <script>window.__mohrP=Date.now()</script>
 <div id="toastbox"></div>
@@ -18129,7 +18175,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.278";
+  var APP_VER = "v167.280";
 
   var AUTH_FN = "";
 
@@ -30035,6 +30081,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   // نام طراحی فعال برای صفحه‌ی جاری؛ رشته‌ی خالی یعنی طراحی قدیمی
   function ceDesignName() {
     if (!S.user) return "";
+    // نمونه‌زنی داخل مدیریت (کنار بایگانی) همان قاب صفحات مدیریت را دارد تا هنگام جابه‌جایی نپرد؛ مراحل ثبت نمونه‌زنی ظاهر قبلی را نگه می‌دارد
+    if (ownerHome() && MGMT_VIEWS.indexOf(S.tab) >= 0 && S.sw == null)
+      return "";
     if (CE_FORM_TABS.indexOf(S.tab) >= 0) return "form";
     if (CE_PLAN_TABS.indexOf(S.tab) >= 0) return "plan";
     return isCeSheet(S.sheet) && CE_STATION_TABS.indexOf(S.tab) >= 0
@@ -44799,11 +44848,11 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return (
       '<div class="cmd-view-switch">' +
       cmdAct(
-        F.simple ? "نمای کامل" : "نمای ساده",
+        F.simple || F.meeting ? "نمای کامل" : "نمای ساده",
         "cmdsimple",
         "",
         "cmd-chip cmd-simple-toggle",
-        'aria-pressed="' + !!F.simple + '"',
+        'aria-pressed="' + !!(F.simple || F.meeting) + '"',
       ) +
       cmdAct(
         F.meeting ? "خروج از نمای جلسه" : "نمای جلسه",
@@ -44859,7 +44908,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   function cmdFactoryCard(M, L, focus) {
     return (
-      '<section class="cmd-factory"><div class="cmd-factory-head"><div><h2>نبض ثبت‌های کارخانه</h2><p>نقشه شماتیک ایستگاه‌ها؛ موقعیت زنده خودرو یا مسیر فیزیکی خط نیست.</p></div><span class="cmd-outline-tag">مشاهده و پیگیری</span></div>' +
+      '<section class="cmd-factory"><div class="cmd-factory-head"><div><h2>نبض ثبت‌های کارخانه</h2><p>هر کارت یک ایستگاه است و عددها خودروهای ثبت‌شده در بازه‌ی انتخابی‌اند.</p></div><span class="cmd-outline-tag">مشاهده و پیگیری</span></div>' +
       cmdProductionStrip(L) +
       '<div class="cmd-factory-workspace">' +
       cmdStationRail(M, focus) +
@@ -45838,7 +45887,12 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       return true;
     },
     cmdsimple: function (F) {
-      F.simple = F.simple ? "" : "1";
+      /* «نمای کامل» داخل نمای جلسه یعنی خروج از هر دو نمای ساده‌شده (یک لمس کافی است) */
+      if (F.meeting) {
+        F.meeting = "";
+        F.simple = "";
+        cmdMeetingRefresh(F);
+      } else F.simple = F.simple ? "" : "1";
       cmdSaveSimple(F.simple);
       return true;
     },
