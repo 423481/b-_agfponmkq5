@@ -13608,7 +13608,7 @@ button.cmd-chip,
     grid-column: span 5;
   }
   .mohr-cmd .cmd-ai-layout > .cmd-daily {
-    order: 4;
+    order: 0;
   }
   .mohr-cmd .cmd-ai-layout > .cmd-question {
     order: 5;
@@ -17647,6 +17647,67 @@ html {
 .mohr-cmd .cmd-filter-fields > div > p.hint {
   margin: 0 !important;
 }
+
+/* v167.281 — اتاق فرمان: گزارش روز بالاتر، ردیف‌های مدت هم‌اندازه، منوی ⋯ جمع‌وجور */
+@media (min-width: 900px) {
+  .mohr-cmd .cmd-age {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mohr-cmd .cmd-age > .cmd-acc,
+  .mohr-cmd .cmd-age:has(> .cmd-acc:nth-child(9):last-child) > .cmd-acc:nth-child(n + 8),
+  .mohr-cmd .cmd-age:has(> .cmd-acc:nth-child(8):last-child) > .cmd-acc:nth-child(n + 7) {
+    grid-column: auto;
+  }
+  .mohr-cmd .cmd-age > .cmd-acc[open] {
+    grid-column: 1 / -1 !important;
+  }
+}
+.mohr-cmd .cmd-age > .cmd-acc > summary {
+  min-height: 52px;
+}
+.mohr-cmd .cmd-acc > summary::after {
+  flex: 0 0 18px;
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1;
+}
+.mohr-cmd .cmd-acc > summary > span {
+  line-height: 1.5;
+}
+html #app#app .top > .menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 6px;
+  padding: 8px;
+}
+html #app#app .top > .menu .btn {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  justify-content: center;
+  text-align: center;
+}
+
+/* v167.282 — مرحله ۱: زیرتب‌های مدیریت (نمونه‌زنی/بایگانی) هم‌شکل تب‌های اصلی: زمینه‌ی کارتی، انتخاب‌شده سرمه‌ای با خط طلایی */
+.mgpage .mgseg {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.mgpage .mgseg button {
+  color: var(--muted);
+}
+.mgpage .mgseg button[aria-selected="true"] {
+  background: var(--nav-navy);
+  color: var(--nav-gold);
+  box-shadow: inset 0 -3px var(--nav-gold);
+}
+
+/* v167.282 — مرحله ۲: کارت‌های مدیریت یک‌شکل (حاشیهٔ یکسان، بدون نوار طلایی بالا) */
+.mgpage .card:not(.testbar){border:1px solid var(--line);border-top:1px solid var(--line);}
+/* v167.282 — مرحله ۳: نوار «حالت آزمایشی» همیشه بالای صفحه‌ی مدیریت (هم مرکز، هم زیرصفحه‌ها) */
+.mgpage > .card.testbar{order:-1;}
 </style>
 <script>window.__mohrP=Date.now()</script>
 <div id="toastbox"></div>
@@ -18175,7 +18236,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.280";
+  var APP_VER = "v167.282";
 
   var AUTH_FN = "";
 
@@ -45502,11 +45563,11 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       '<div class="cmd-ai-status"><span>مشاور مُهر</span><b>موتور تحلیل محلی فعال</b><small>' +
       esc(CMD_GATEWAY_STATE.text) +
       ' · اطلاعات به سرویس خارجی ارسال نمی‌شود.</small></div><div class="cmd-ai-layout">' +
+      cmdDailySection(F, M) +
       cmdQuestionSection(F) +
       cmdHandoverSection(F, M) +
       cmdFollowOwnerTable(M.now) +
       cmdEffectCard(M) +
-      cmdDailySection(F, M) +
       ai121Panel(F, M) +
       cmdBriefSection(M) +
       cmdAssuranceAside(M) +
