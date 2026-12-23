@@ -17690,7 +17690,7 @@ html #app#app .top > .menu .btn {
   text-align: center;
 }
 
-/* v167.288 — مرحله ۱: زیرتب‌های مدیریت (نمونه‌زنی/بایگانی) هم‌شکل تب‌های اصلی: زمینه‌ی کارتی، انتخاب‌شده سرمه‌ای با خط طلایی */
+/* v167.292 — مرحله ۱: زیرتب‌های مدیریت (نمونه‌زنی/بایگانی) هم‌شکل تب‌های اصلی: زمینه‌ی کارتی، انتخاب‌شده سرمه‌ای با خط طلایی */
 .mgpage .mgseg {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -17704,47 +17704,47 @@ html #app#app .top > .menu .btn {
   box-shadow: inset 0 -3px var(--nav-gold);
 }
 
-/* v167.288 — مرحله ۲: کارت‌های مدیریت یک‌شکل (حاشیهٔ یکسان، بدون نوار طلایی بالا) */
+/* v167.292 — مرحله ۲: کارت‌های مدیریت یک‌شکل (حاشیهٔ یکسان، بدون نوار طلایی بالا) */
 .mgpage .card:not(.testbar){border:1px solid var(--line);border-top:1px solid var(--line);}
-/* v167.288 — مرحله ۳: نوار «حالت آزمایشی» همیشه بالای صفحه‌ی مدیریت (هم مرکز، هم زیرصفحه‌ها) */
+/* v167.292 — مرحله ۳: نوار «حالت آزمایشی» همیشه بالای صفحه‌ی مدیریت (هم مرکز، هم زیرصفحه‌ها) */
 .mgpage > .card.testbar{order:-1;}
 
-/* v167.288 — مرحله ۱: چیپ‌های انتخاب‌شده‌ی داشبورد مثل تب‌های اصلی و زیرتب‌های مدیریت */
+/* v167.292 — مرحله ۱: چیپ‌های انتخاب‌شده‌ی داشبورد مثل تب‌های اصلی و زیرتب‌های مدیریت */
 .mohr-cmd .pick[aria-pressed="true"],.mohr-cmd .dchips .pick[aria-pressed="true"]{background:var(--nav-navy);color:var(--nav-gold);border-color:var(--nav-navy);box-shadow:inset 0 -3px var(--nav-gold);}
 
-/* v167.288 — مرحله ۲: کارت‌های داشبورد و مدیریت: همان رنگ حاشیه و همان گردی گوشه */
+/* v167.292 — مرحله ۲: کارت‌های داشبورد و مدیریت: همان رنگ حاشیه و همان گردی گوشه */
 .mohr-cmd .cmd-operations,.mohr-cmd .cmd-backlog,.mohr-cmd .cmd-summary,.mohr-cmd .cmd-carsearch,.mohr-cmd .cmd-filter{border-color:var(--line);}
 .mohr-cmd .cmd-summary,.mohr-cmd .cmd-carsearch,.mohr-cmd .cmd-filter,.mgpage .card:not(.testbar){border-radius:16px;}
 
-/* v167.288 — مرحله ۱: گردی ۱۲ پیکسل برای دکمه‌ها و ورودی‌های داشبورد، مثل مدیریت */
+/* v167.292 — مرحله ۱: گردی ۱۲ پیکسل برای دکمه‌ها و ورودی‌های داشبورد، مثل مدیریت */
 .mohr-cmd .cmd-mode,.mohr-cmd .cmd-secondary,.mohr-cmd .cmd-primary,.mohr-cmd .cmd-link,.mohr-cmd .cmd-chip,.mohr-cmd .cmd-stage,.mohr-cmd .cmd-model-name,.mohr-cmd .pick,.mohr-cmd .subtab,.mohr-cmd .btn,.mohr-cmd select.in,.mohr-cmd input.in:not(.num),.mohr-cmd .cmd-carsearch input{border-radius:12px;}
 .mohr-cmd .cmd-carsearch input{min-height:48px;}
 @media (min-width:900px){.mohr-cmd .cmd-carsearch input{font-size:18px;}}
 .mgpage .mgseg button{border-radius:12px;}
 html #app .mohr-cmd .cmd-chip,html #app .mohr-cmd .cmd-simple-toggle{border-radius:12px;}
 
-/* v167.288 — مرحله ۲: دکمه‌ی اصلی و عنوان کارت‌ها یک‌اندازه در داشبورد و مدیریت */
+/* v167.292 — مرحله ۲: دکمه‌ی اصلی و عنوان کارت‌ها یک‌اندازه در داشبورد و مدیریت */
 html #app .mohr-cmd .cmd-primary{background:var(--nav-navy);color:var(--nav-gold);border:1px solid var(--nav-navy);font-size:14px;font-weight:800;min-height:48px;}
 html #app .mohr-cmd .btn.primary{font-size:14px;min-height:48px;}
 html #app .mohr-cmd .cmd-card h2,html #app .mohr-cmd section > h2,html #app .mohr-cmd section > header h2,html #app .mohr-cmd .cmd-sub-title,html #app .mohr-cmd article > h3,html #app .mohr-cmd section > h3{font-size:18px;}
 .mgpage .card:not(.testbar) > h2{font-size:18px;}
 html #app .mohr-cmd .cmd-ui-section h3,html #app .mohr-cmd .cmd-ai-assurance h3,html #app .mohr-cmd .card > h2,html #app .mohr-cmd .cmd-analysis-intro h2{font-size:18px;}
 
-/* v167.288 — صفحه‌های مرور مالک و مدیران (گزارش، پرونده خودرو، همه بازدیدها، کسری‌ها، حفاظت از مشتری) با پالت داشبورد و مدیریت */
+/* v167.292 — صفحه‌های مرور مالک و مدیران (گزارش، پرونده خودرو، همه بازدیدها، کسری‌ها، حفاظت از مشتری) با پالت داشبورد و مدیریت */
 html #app[data-ce-design=""] > :not(.mohr-cmd):not(.mgpage) .btn.primary{background:var(--nav-navy);color:var(--nav-gold);border:1px solid var(--nav-navy);border-radius:12px;}
 html #app[data-ce-design=""] > :not(.mohr-cmd):not(.mgpage) .pick[aria-pressed="true"],html #app[data-ce-design=""] > :not(.mohr-cmd):not(.mgpage) .pickgrp [aria-pressed="true"]{background:var(--nav-navy);color:var(--nav-gold);border-color:var(--nav-navy);border-radius:12px;box-shadow:inset 0 -3px var(--nav-gold);}
 
-/* v167.288 — آیکون‌های خطی منوی ⋯ (به‌جای ایموجی) مثل آیکون‌های داشبورد و مدیریت */
+/* v167.292 — آیکون‌های خطی منوی ⋯ (به‌جای ایموجی) مثل آیکون‌های داشبورد و مدیریت */
 .menu .btn .mgi{width:18px;height:18px;margin-inline-end:6px;vertical-align:-4px;flex:none;}
 .tabs .tab .mgi{width:16px;height:16px;margin-inline-end:6px;vertical-align:-3px;flex:none;}
 
-/* v167.288 — ۱: مالک و مدیران در همه‌ی تب‌ها عرض یکسان (ردیف بالا بین تب‌ها تغییر اندازه نمی‌دهد) */
+/* v167.292 — ۱: مالک و مدیران در همه‌ی تب‌ها عرض یکسان (ردیف بالا بین تب‌ها تغییر اندازه نمی‌دهد) */
 @media (min-width: 1400px) {
   body:has(#app[data-wide="1"]) {
     --page-w: min(calc(100vw - 64px), 2000px);
   }
 }
-/* v167.288 — ۲: منوی ⋯ : ردیف‌های هم‌اندازه، آیکون + نوشته کنار هم، «خروج» همان قد */
+/* v167.292 — ۲: منوی ⋯ : ردیف‌های هم‌اندازه، آیکون + نوشته کنار هم، «خروج» همان قد */
 html #app#app .top > .menu {
   grid-template-columns: 1fr;
   gap: 8px;
@@ -17766,7 +17766,7 @@ html #app#app .top > .menu .btn {
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   }
 }
-/* v167.288 — ۳: فهرست‌های مدیریت در کامپیوتر دو ستون متوازن، بدون جای خالی */
+/* v167.292 — ۳: فهرست‌های مدیریت در کامپیوتر دو ستون متوازن، بدون جای خالی */
 @media (min-width: 900px) {
   .mgpage .mgrows {
     display: block;
@@ -17786,7 +17786,7 @@ html #app#app .top > .menu .btn {
   }
 }
 
-/* v167.288 — قاب بالای مالک (هدر + تب‌ها + نوار آزمایشی) در همه‌ی تب‌ها، حتی صفحه‌ی ایستگاه در حالت آزمایشی، یکی است */
+/* v167.292 — قاب بالای مالک (هدر + تب‌ها + نوار آزمایشی) در همه‌ی تب‌ها، حتی صفحه‌ی ایستگاه در حالت آزمایشی، یکی است */
 html #app#app[data-wide="1"][data-ce-design]:not([data-ce-design=""]) > .top {
   grid-column: 2;
   width: 100%;
@@ -17815,6 +17815,89 @@ html #app#app[data-wide="1"][data-ce-design]:not([data-ce-design=""]) > .top {
     margin-inline: 16px;
     width: calc(100% - 32px);
   }
+}
+
+/* ═══ v289 مرحله ۱: حالت خالی یکپارچه ═══ */
+.mohr-cmd .cmd-executive > .cmd-decision:has(.cmd-empty){align-self:start}
+.mohr-cmd .cmd-empty{
+  margin:10px 0;padding:14px 16px;text-align:center;
+  background:var(--mc-blue-soft);border:1px dashed var(--mc-line);border-radius:12px;
+  color:var(--mc-muted);font-size:14px;line-height:1.9}
+.mohr-cmd .cmd-shifts .cmd-empty{margin:4px 0;padding:12px 16px}
+@media (min-width: 900px) {
+  .mohr-cmd .cmd-executive:has(> .cmd-decision .cmd-empty) > .cmd-decision{grid-column:1/-1}
+  .mohr-cmd .cmd-executive:has(> .cmd-decision .cmd-empty) > .cmd-col{
+    grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .mohr-cmd .cmd-executive:has(> .cmd-decision .cmd-empty) > .cmd-col > section{grid-column:auto}
+}
+.mohr-cmd .cmd-backlog > svg{display:block;width:100%!important;height:84px!important}
+
+/* ═══ v289 مرحله ۲: قاب یکسان کارت‌های داشبورد (بدون نوار رنگی بالا؛ طلایی فقط برای انتخاب‌شده) ═══ */
+html #app .mohr-cmd :is(.cmd-executive > section:not(.cmd-factory), .cmd-content > section:not(.cmd-factory), .cmd-col > section, .cmd-analytics > section, .cmd-ai-layout > section, .cmd-daily, .cmd-ribbon){
+  background:var(--mc-surface);
+  border:1px solid var(--mc-line);
+  border-top:1px solid var(--mc-line);
+  border-radius:16px;
+  box-shadow:0 1px 3px #12293f12;
+}
+.mohr-cmd .cmd-factory-head{flex-wrap:wrap}
+.mohr-cmd .cmd-factory-head > div{flex:1 1 220px;min-width:0}
+
+/* ═══ v289 مرحله ۳: نوار عنوان زیرصفحه‌ها هم‌شکل بنر مرکز مدیریت ═══ */
+.mgpage .mgtop{border-radius:22px;padding:12px 16px;background:linear-gradient(120deg,#08192b 0%,#0f2f50 55%,#164a78 100%)}
+.mgpage .mgtop .mgcrumb{color:#b9d3ea;font-weight:600;font-size:14px;margin-inline-end:4px}
+
+/* ═══ v289 مرحله ۴: گزارش روزانه بدون جعبه‌ی تودرتو؛ ردیف‌های مرکز مدیریت هم‌شکل کاشی‌ها ═══ */
+.mohr-cmd .cmd-kg{padding:0;border:0;background:transparent;margin:0 0 16px}
+.mohr-cmd .cmd-kgt{display:flex;align-items:center;gap:8px;font-size:15px}
+.mohr-cmd .cmd-kgt::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--mc-muted,#6b7785)}
+.mohr-cmd .cmd-kg-ng .cmd-kgt::before{background:var(--mc-red,#c9302c)}
+.mohr-cmd .cmd-kg-sh .cmd-kgt::before{background:var(--mc-amber,#d9690a)}
+.mgpage .mgrows > .mgrow2{border:1px solid var(--line);border-radius:14px;background:var(--surface);min-height:64px}
+.mgpage .mgrow2 .mgi{background:var(--mg-navy);color:var(--mg-gold)}
+.mgpage .mgrows:has(> .mgrow2){border:0;background:transparent;box-shadow:none}
+.mohr-cmd .cmd-note,.mohr-cmd .cmd-empty,.mohr-cmd .cmd-kgt+*{font-size:14px}
+
+/* ═══ v290: انتخاب نفر و مهلت با دکمه‌های کوچک ═══ */
+.cmd-follow-form .flab{display:block;margin-bottom:8px;font-size:15px;font-weight:800}
+.fpick{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:10px;background:var(--surface)}
+.fpick-grp>b{display:block;margin-bottom:6px;font-size:13px;color:var(--muted,#667)}
+.fpick-grp>div,.fpick-due{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{position:relative;margin:0}
+.fchip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fchip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:600;background:var(--surface);color:var(--ink)}
+.fchip input:checked+span{background:#12293f;border-color:#12293f;color:#d9b45f;box-shadow:inset 0 -3px 0 #d9b45f}
+.fchip input:focus-visible+span{outline:2px solid #d9b45f;outline-offset:2px}
+
+/* ═══ v291: پنجره‌ی انتخاب فشرده به‌جای فهرست بزرگ گوشی ═══ */
+#app .mohr-cmd select,#app .mgpage select,#app .testbar select{pointer-events:none}
+#app label:has(> select){cursor:pointer}
+.mpick{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center}
+.mpick-scrim{position:absolute;inset:0;background:#0a1626b3}
+.mpick-sheet{position:relative;width:100%;max-width:440px;max-height:min(72vh,560px);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0a162655;padding-bottom:env(safe-area-inset-bottom,0px);font-family:inherit}
+.mpick-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px 6px 8px;border-bottom:1px solid var(--line);font-size:16px}
+.mpick-x{min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.mpick-list{overflow:auto;padding:8px;display:flex;flex-direction:column;gap:4px}
+.mpick-list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.mpick-o{display:flex;align-items:center;width:100%;min-height:46px;padding:0 14px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:600 16px/1.4 inherit;font-family:inherit;text-align:start;cursor:pointer}
+.mpick-list.grid .mpick-o{justify-content:center;padding:0 6px;border-color:var(--line)}
+.mpick-o:hover:not(.on){background:#12293f14}
+.mpick-o.on{background:#12293f;color:#d9b45f;border-color:#12293f;box-shadow:inset 0 -3px 0 #d9b45f}
+.mpick-o:focus-visible:not(.on){outline:2px solid #d9b45f;outline-offset:2px}
+.mpick-o.on:focus-visible{outline:none}
+.mpick-o:disabled{opacity:.45}
+.mpick-g{padding:10px 14px 2px;font-size:13px;color:var(--muted,#667)}
+@media (min-width:700px){.mpick{align-items:center}.mpick-sheet{border-radius:18px}}
+
+/* ═══ v291: داشبورد در گوشی هم‌حاشیه با بقیه صفحه‌ها (قاب بالا و نوار آزمایشی هم‌اندازه می‌مانند) ═══ */
+@media (max-width: 700px) {
+  body:has(.mohr-cmd) .wrap{padding-inline:0}
+  html #app#app > .mohr-cmd{margin-inline:-16px}
+}
+
+/* ═══ v291: صفحه‌ی ایستگاه برای مالک در گوشی هم‌حاشیه با قاب بالا (کارت‌ها لبه‌به‌لبه نمی‌شوند) ═══ */
+@media (max-width: 699px) {
+  html #app#app[data-wide="1"][data-ce-design]:not([data-ce-design=""]) > :not(.top):not(.tabs):not(.testbar){margin-inline:16px;width:auto}
 }
 </style>
 <script>window.__mohrP=Date.now()</script>
@@ -18344,7 +18427,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.288";
+  var APP_VER = "v167.292";
 
   var AUTH_FN = "";
 
@@ -20546,8 +20629,18 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   }
 
   /* نتیجه: {ok:true,token,exp} | {ok:false,locked} | {skip:true} | {net:true} (قطع اتصال یا خطای تابع => بررسی محلی) */
+  // اگر سرور تا این مدت جواب ندهد، شبکه خراب حساب می‌شود و ورود آفلاین امتحان می‌شود
+  var LOGIN_TIMEOUT_MS = 8000;
+
   function serverLogin(code, rawPw) {
     if (!AUTH_FN) return Promise.resolve({ skip: true });
+    var ctl =
+      typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctl
+      ? setTimeout(function () {
+          ctl.abort();
+        }, LOGIN_TIMEOUT_MS)
+      : null;
     return fetch(SUPA_URL + "/functions/v1/" + AUTH_FN, {
       method: "POST",
       headers: {
@@ -20556,9 +20649,11 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ code: code, password: rawPw }),
+      signal: ctl ? ctl.signal : undefined,
     })
       .then(
         function (r) {
+          if (timer) clearTimeout(timer);
           return r
             .json()
             .catch(function () {
@@ -20569,6 +20664,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
             });
         },
         function () {
+          if (timer) clearTimeout(timer);
           return { net: true };
         },
       )
@@ -20583,7 +20679,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
             user: r.j.user || null,
             owner: !!(r.j.user && r.j.user.id === "owner"),
           };
-        if (r.status === 400 || r.status === 401 || r.status === 429)
+        // فقط جواب خود سرور مهر («ok:false») یعنی رمز غلط؛ صفحه‌ی فایروال یا پروکسی یعنی شبکه خراب است
+        var ours = r.j && r.j.ok === false;
+        if (ours && (r.status === 400 || r.status === 401 || r.status === 429))
           return { ok: false, locked: r.status === 429 };
         return { net: true };
       });
@@ -21090,8 +21188,12 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   /* ── ورود محلی و رمز ── */
 
+  var OFFLINE_FIRST =
+    "ارتباط با سرور برقرار نیست و این دستگاه قبلاً وارد نشده است. یک بار با اینترنت وارد شوید.";
+  var OFFLINE_LOGIN_OK = "ارتباط با سرور برقرار نیست؛ ورود آفلاین انجام شد.";
+
   /* su: مشخصات کاربر از پاسخ تابع ورود (v113)؛ در این حالت فهرست کاربران لازم نیست */
-  function loginLocal(code, pw, rawPw, trusted, su) {
+  function loginLocal(code, pw, rawPw, trusted, su, offline) {
     if (trusted && su) {
       if (su.id === "owner") enterOwner();
       else enterUser(su);
@@ -21106,6 +21208,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         }
         var needCode = !S.ownerRec.code;
         enterOwner();
+        if (offline) toast(OFFLINE_LOGIN_OK);
         if (needCode)
           toast("کد پرسنلی مدیر را در کارت بالای این صفحه ثبت کنید");
       });
@@ -21117,13 +21220,17 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     if (!u) {
       S.loginErr = trusted
         ? "اطلاعات کاربران هنوز بارگیری نشده؛ چند ثانیه بعد دوباره امتحان کنید."
-        : "کد پرسنلی یا رمز درست نیست.";
+        : offline
+          ? OFFLINE_FIRST
+          : "کد پرسنلی یا رمز درست نیست.";
       render();
       return;
     }
     var vf = u.hash ? { salt: u.salt, hash: u.hash } : verGet(u.id);
     if (!vf) {
-      S.loginErr = "برای اولین ورود روی این دستگاه باید اینترنت وصل باشد.";
+      S.loginErr = offline
+        ? OFFLINE_FIRST
+        : "برای اولین ورود روی این دستگاه باید اینترنت وصل باشد.";
       render();
       return;
     }
@@ -21135,6 +21242,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
           return;
         }
         enterUser(u);
+        if (offline) toast(OFFLINE_LOGIN_OK);
       },
     );
   }
@@ -21923,7 +22031,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         if (sr.verifier) verPut(sr.owner ? "owner" : code, sr.verifier);
         kickData();
       }
-      loginLocal(code, pw, rawPw, !!sr.ok, sr.user);
+      loginLocal(code, pw, rawPw, !!sr.ok, sr.user, !!sr.net);
     });
   }
 
@@ -22557,13 +22665,22 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return tabsWithMore(tabsBarAll());
   }
 
+  // تب «مدیریت» برای همه‌ی صفحه‌های مدیریت روشن است، جز «نمونه‌زنی» که تب خودش را دارد
+  function mgParentTabOn() {
+    return (
+      ownerHome() &&
+      MGMT_VIEWS.indexOf(S.tab) >= 0 &&
+      S.tab !== "smp" &&
+      !(S.tab === "admin" && S.adm === "smp")
+    );
+  }
+
   function tabBtn(t, label, extra) {
     return (
       '<button class="tab" role="tab" data-act="tab" data-t="' +
       t +
       '" aria-selected="' +
-      (t === S.tab ||
-        (t === "admin" && ownerHome() && MGMT_VIEWS.indexOf(S.tab) >= 0)) +
+      (t === S.tab || (t === "admin" && mgParentTabOn())) +
       '">' +
       label +
       (extra || "") +
@@ -49007,7 +49124,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var days = +f.due.value;
     var ownerUser = cmdFollowUserById(f.owner.value);
     if (!ownerUser) {
-      toast("مسئول را از فهرست انتخاب کنید");
+      toast("نفر مورد نظر را انتخاب کنید");
       return false;
     }
     var owner = ownerUser.name;
@@ -49034,7 +49151,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       return old
         ? store.update("users", old.id, fields)
         : store.set("users", "alt_" + uid(), fields);
-    }, "پیگیری ثبت شد و در کارتابل مسئول می‌آید");
+    }, "ثبت شد؛ در کارتابل همان نفر می‌آید");
     return false;
   }
 
@@ -49232,12 +49349,12 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   function cmdFollowLines(doc, now) {
     return (
-      '<p class="cmd-follow-line">مسئول: <b>' +
+      '<p class="cmd-follow-line">به عهده: <b>' +
       esc(doc.owner) +
       "</b></p>" +
       '<p class="cmd-follow-line' +
       (cmdFollowOverdue(doc, now) ? " cmd-follow-late" : "") +
-      '">موعد: <b>' +
+      '">مهلت: <b>' +
       esc(dateOnly(new Date(doc.due).toISOString())) +
       "</b>" +
       (cmdFollowOverdue(doc, now) ? " — سررسید گذشته" : "") +
@@ -49275,7 +49392,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
-  // کاربران برنامه به تفکیک بخش؛ هر بخش یک گروه در فهرست انتخاب مسئول
+  // کاربران برنامه به تفکیک بخش؛ هر نفر یک دکمه‌ی انتخابی کوچک (به‌جای فهرست بزرگ گوشی)
   function cmdFollowOwnerSelect() {
     var groups = {};
     (S.data.users || []).forEach(function (u) {
@@ -49284,29 +49401,47 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       (groups[g] = groups[g] || []).push(u);
     });
     return (
-      '<select class="in" name="owner" required><option value="">انتخاب مسئول…</option>' +
+      '<div class="fpick">' +
       Object.keys(groups)
         .map(function (g) {
           return (
-            '<optgroup label="' +
+            '<div class="fpick-grp"><b>' +
             esc(g) +
-            '">' +
+            "</b><div>" +
             groups[g]
               .map(function (u) {
                 return (
-                  '<option value="' +
+                  '<label class="fchip"><input type="radio" name="owner" value="' +
                   esc(u.id) +
-                  '">' +
+                  '" required><span>' +
                   esc(u.name) +
-                  "</option>"
+                  "</span></label>"
                 );
               })
               .join("") +
-            "</optgroup>"
+            "</div></div>"
           );
         })
         .join("") +
-      "</select>"
+      "</div>"
+    );
+  }
+
+  function cmdFollowDueChips() {
+    return (
+      '<div class="fpick-due">' +
+      CMD_FOLLOW_DUE.map(function (d, i) {
+        return (
+          '<label class="fchip"><input type="radio" name="due" value="' +
+          d[1] +
+          '"' +
+          (i === 0 ? " checked" : "") +
+          "><span>" +
+          d[0] +
+          "</span></label>"
+        );
+      }).join("") +
+      "</div>"
     );
   }
 
@@ -49314,19 +49449,16 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     if (!cmdFollowCanEdit()) return "";
     return (
       '<details class="cmd-follow-form"><summary>' +
-      (cmdFollowFor(key) ? "تغییر مسئول و موعد" : "تعیین مسئول و موعد") +
+      (cmdFollowFor(key) ? "تغییر نفر یا مهلت" : "سپردن به یک نفر") +
       '</summary><form data-form="cmdfollow" class="mgform"><input type="hidden" name="key" value="' +
       esc(key) +
       '"><input type="hidden" name="title" value="' +
       esc(title) +
-      '"><label class="f">مسئول' +
+      '"><div class="f"><span class="flab">به عهده‌ی چه کسی؟</span>' +
       cmdFollowOwnerSelect() +
-      "</label>" +
-      '<label class="f">موعد<select class="in" name="due">' +
-      CMD_FOLLOW_DUE.map(function (d) {
-        return '<option value="' + d[1] + '">' + d[0] + "</option>";
-      }).join("") +
-      '</select></label><button class="btn primary" type="submit">ثبت</button></form></details>'
+      '</div><div class="f"><span class="flab">تا چه زمانی؟</span>' +
+      cmdFollowDueChips() +
+      '</div><button class="btn primary" type="submit">ثبت</button></form></details>'
     );
   }
 
@@ -49372,9 +49504,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         return (
           "• " +
           d.title +
-          " — مسئول: " +
+          " — به عهده: " +
           d.owner +
-          " — موعد: " +
+          " — مهلت: " +
           dateOnly(new Date(d.due).toISOString())
         );
       }),
@@ -49414,9 +49546,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   }
 
   var CMD_OWNER_HEAD = [
-    "مسئول",
+    "به عهده",
     "باز",
-    "از موعد گذشته",
+    "از مهلت گذشته",
     "منتظر تأیید",
     "بسته‌شده",
   ];
@@ -49426,7 +49558,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     if (!rows.length) return "";
     return (
       '<section class="cmd-owners">' +
-      cmdCardTitle("", "مسئولیت‌ها به تفکیک مسئول", "") +
+      cmdCardTitle("", "کارهای سپرده‌شده به تفکیک نفر", "") +
       '<div class="cmd-tablewrap"><table><thead><tr>' +
       CMD_OWNER_HEAD.map(function (h) {
         return "<th>" + h + "</th>";
@@ -51246,7 +51378,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var cur = mgCur();
     if (!cur) return "";
     return (
-      '<div class="mgtop"><button type="button" class="mgback" data-act="mg" data-t="home">→ مرکز مدیریت</button><b>' +
+      '<div class="mgtop"><button type="button" class="mgback" data-act="mg" data-t="home">→ مرکز مدیریت</button><b><span class="mgcrumb">مدیریت ‹</span> ' +
       esc(MG_TITLES[cur] || "") +
       "</b></div>" +
       mgSubTabs(cur)
@@ -55179,6 +55311,142 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     },
     true,
   );
+
+  /* ═════════ انتخاب فشرده برای فهرست‌های کشویی داشبورد و مدیریت ═════════
+   فهرست خود گوشی بزرگ و ناهماهنگ باز می‌شود؛ این پنجره‌ی کوچک جای آن را می‌گیرد.
+   select اصلی سر جایش می‌ماند (مقدار و رویداد change همان است)، فقط لمس آن به پنجره می‌رسد. */
+  var PICK_SCOPE = ".mohr-cmd select, .mgpage select, .testbar select";
+  var pickState = { sel: null, at: 0 };
+
+  function pickTitle(sel) {
+    var l =
+      (sel.id && document.querySelector('label[for="' + sel.id + '"]')) ||
+      sel.closest("label");
+    var t = "";
+    if (l)
+      [].forEach.call(l.childNodes, function (n) {
+        if (n.nodeType === 3) t += n.textContent;
+      });
+    return t.trim() || "انتخاب";
+  }
+
+  function pickRow(o) {
+    return (
+      '<button type="button" class="mpick-o' +
+      (o.selected ? " on" : "") +
+      '" data-i="' +
+      o.index +
+      '"' +
+      (o.disabled ? " disabled" : "") +
+      ">" +
+      esc(o.textContent) +
+      "</button>"
+    );
+  }
+
+  function pickRows(sel) {
+    var html = "";
+    [].forEach.call(sel.children, function (n) {
+      if (n.tagName !== "OPTGROUP") return (html += pickRow(n));
+      html += '<div class="mpick-g">' + esc(n.label) + "</div>";
+      [].forEach.call(n.children, function (o) {
+        html += pickRow(o);
+      });
+    });
+    return html;
+  }
+
+  // فهرست کوتاه‌نوشته (سال، ماه، روز) به‌صورت شبکه، فهرست بلند به‌صورت ردیف
+  function pickIsGrid(sel) {
+    var n = sel.options.length;
+    return (
+      n > 6 &&
+      !sel.querySelector("optgroup") &&
+      [].every.call(sel.options, function (o) {
+        return o.textContent.length <= 9;
+      })
+    );
+  }
+
+  function pickClose() {
+    var box = document.querySelector(".mpick");
+    if (box) box.remove();
+    pickState.sel = null;
+  }
+
+  function pickOpen(sel) {
+    pickClose();
+    pickState = { sel: sel, at: Date.now() };
+    var box = document.createElement("div");
+    box.className = "mpick";
+    box.innerHTML =
+      '<div class="mpick-scrim"></div><div class="mpick-sheet" role="dialog" aria-label="' +
+      esc(pickTitle(sel)) +
+      '"><div class="mpick-h"><b>' +
+      esc(pickTitle(sel)) +
+      '</b><button type="button" class="mpick-x" aria-label="بستن">×</button></div><div class="mpick-list' +
+      (pickIsGrid(sel) ? " grid" : "") +
+      '">' +
+      pickRows(sel) +
+      "</div></div>";
+    document.body.appendChild(box);
+    var on = box.querySelector(".mpick-o.on");
+    var list = box.querySelector(".mpick-list");
+    if (on) list.scrollTop = on.offsetTop - list.clientHeight / 2 + 22;
+    (on || box.querySelector(".mpick-x")).focus({ preventScroll: true });
+  }
+
+  function pickChoose(i) {
+    var sel = pickState.sel;
+    if (!sel) return;
+    sel.selectedIndex = +i;
+    pickClose();
+    sel.dispatchEvent(new Event("input", { bubbles: true }));
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    if (document.body.contains(sel)) sel.focus({ preventScroll: true });
+  }
+
+  function pickSelectAt(x, y) {
+    return [].filter.call(document.querySelectorAll("#app " + PICK_SCOPE.split(",").join(", #app ")), function (e) {
+      var r = e.getBoundingClientRect();
+      return (
+        e.offsetParent &&
+        !e.disabled &&
+        x >= r.left &&
+        x <= r.right &&
+        y >= r.top &&
+        y <= r.bottom
+      );
+    })[0];
+  }
+
+  function pickOnClick(ev) {
+    var inBox = ev.target.closest && ev.target.closest(".mpick");
+    if (inBox) {
+      var o = ev.target.closest(".mpick-o");
+      if (o && !o.disabled) pickChoose(o.getAttribute("data-i"));
+      else if (ev.target.closest(".mpick-x,.mpick-scrim")) pickClose();
+      return;
+    }
+    var sel = ev.target.matches && ev.target.matches(PICK_SCOPE) ? ev.target : null;
+    sel = sel || pickSelectAt(ev.clientX, ev.clientY);
+    if (!sel || sel.disabled) return;
+    ev.preventDefault();
+    if (Date.now() - pickState.at < 400) return;
+    pickOpen(sel);
+  }
+
+  function pickOnKey(ev) {
+    if (ev.key === "Escape" && pickState.sel) return pickClose();
+    var t = ev.target;
+    if ((ev.key === "Enter" || ev.key === " ") && t.matches && t.matches(PICK_SCOPE)) {
+      ev.preventDefault();
+      pickOpen(t);
+    }
+  }
+
+  document.addEventListener("click", pickOnClick, true);
+  document.addEventListener("keydown", pickOnKey, true);
 
   document.addEventListener("click", function (ev) {
     var el = ev.target.closest("[data-act]");
