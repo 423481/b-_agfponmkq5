@@ -232,6 +232,16 @@ textarea {
   white-space: nowrap;
 }
 
+
+/* v167.293 — اندازه‌های مشترک دکمه‌ها و گزینه‌های مدیریت و داشبورد (قاعده‌ها در 30-unify-v293.css) */
+:root {
+  --u-fs: 15px;
+  --u-h: 44px;
+  --u-h-main: 48px;
+  --u-r: 12px;
+  --u-r-tile: 18px;
+  --u-ico-medal: 28px;
+}
 /* فصل 2 — نوار بالا، دکمه‌ها، کارت‌ها، فرم‌ها، تب‌ها
    ترتیب فایل‌های CSS مهم است (قاعده‌ی پایینی روی بالایی غلبه می‌کند). جابه‌جا نکنید. */
 
@@ -17899,6 +17909,710 @@ html #app .mohr-cmd :is(.cmd-executive > section:not(.cmd-factory), .cmd-content
 @media (max-width: 699px) {
   html #app#app[data-wide="1"][data-ce-design]:not([data-ce-design=""]) > :not(.top):not(.tabs):not(.testbar){margin-inline:16px;width:auto}
 }
+/* ═══ v167.293: دکمه‌ها، گزینه‌ها و آیکون‌های مدیریت و داشبورد هم‌اندازه ═══
+   فقط صفحه‌های بدون طرح ایستگاه (data-ce-design خالی)؛ سربرگ بالا و صفحه‌های ایستگاه چکمن دست نمی‌خورند.
+   عددها از متغیرهای انتهای 01-colors-layout.css می‌آیند. */
+html #app[data-ce-design=""] :is(.mohr-cmd, .mgpage, .testbar, .card) :is(
+  .btn, .btn.sm, .mgback, .cmd-chip, .cmd-link, .cmd-secondary, .cmd-primary, .pick, .subtab
+) {
+  font-size: var(--u-fs);
+  min-height: var(--u-h);
+  border-radius: var(--u-r);
+}
+html #app[data-ce-design=""] :is(.mohr-cmd, .mgpage, .testbar, .card) :is(.btn.primary, .cmd-primary) {
+  min-height: var(--u-h-main);
+}
+html #app[data-ce-design=""] :is(.mohr-cmd, .mgpage, .testbar, .card) :is(details > summary, .mgrow2 > summary) {
+  font-size: var(--u-fs);
+}
+html #app[data-ce-design=""] .mgpage .mgrow2 {
+  border-radius: var(--u-r-tile);
+}
+html #app[data-ce-design=""] .mohr-cmd .cmd-sicon svg,
+html #app[data-ce-design=""] .mohr-cmd .cmd-stage .cmd-sicon svg {
+  width: var(--u-ico-medal);
+  height: var(--u-ico-medal);
+}
+html #app[data-ce-design=""] .btn.sm.menubtn {
+  font-size: var(--u-fs);
+}
+/* دکمه‌ی «مشاهده رخدادهای ایستگاه» با نوشته‌ی ۱۵ پیکسل در کامپیوتر یک خط بماند */
+html #app[data-ce-design=""] .mohr-cmd .cmd-dossier .cmd-primary {
+  white-space: nowrap;
+}
+/* v167.294 — فشرده‌سازی اندازه‌ها در گوشی/هند هولد (فقط اندازه؛ تم و چیدمان ثابت).
+   فقط صفحات مدیر و داشبورد؛ ایستگاه‌ها، ورود و بالای صفحه دست نمی‌خورند. */
+@media (max-width: 480px) {
+  :root { --u-fs: 14px; --u-h: 40px; --u-h-main: 44px; --u-pad: 10px; }
+
+  html #app[data-ce-design=""] .tabs.main .tab { min-height: 44px; }
+
+  /* ارتفاع همه‌ی دکمه‌ها دقیقاً برابر متغیر شود (padding عمودی دخالت نکند) */
+  html #app[data-ce-design=""] :is(.mohr-cmd, .mgpage, .testbar, .card) :is(.btn, .btn.sm, .mgback, .cmd-chip, .cmd-link, .cmd-secondary, .cmd-primary, .pick, .subtab) { padding-block: 0; }
+  html #app[data-ce-design=""] :is(.mohr-cmd, .mgpage, .testbar, .card) :is(.btn.sm, .cmd-secondary, .cmd-link) { white-space: nowrap; }
+  html #app[data-ce-design=""] :is(.mohr-cmd, .mgpage, .testbar, .card) :is(.btn.primary, .cmd-primary) { min-height: var(--u-h-main); }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-simple-toggle { height: var(--u-h); }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-carsearch input { height: var(--u-h-main); }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-acc > summary { min-height: var(--u-h); padding-block: 0; }
+  html #app[data-ce-design=""] .btn.sm.menubtn { height: var(--u-h-main); min-height: var(--u-h-main); min-width: var(--u-h-main); }
+
+  /* داشبورد */
+  html #app[data-ce-design=""] .mohr-cmd { padding-inline: 8px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-brand { padding: 12px 14px; margin-bottom: 8px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-brand h1 { font-size: 19px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-brand p { font-size: 12px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-logo { width: 40px; height: 40px; font-size: 21px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-carsearch { padding: 10px 12px; gap: 8px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-carsearch :is(input, .btn) { min-height: var(--u-h-main); }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-modes { padding: 8px; gap: 8px; margin-bottom: 10px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-mode { padding: 8px 12px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-mode b { font-size: 15px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-mode small { font-size: 12px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-filter { padding: 10px; margin-bottom: 10px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-ribbon { margin-bottom: 12px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-ribbon-value { padding: 10px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-ribbon-value strong { font-size: 24px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-ribbon-value small { font-size: 12.5px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-backlog { padding: 14px; }
+  html #app[data-ce-design=""] .mohr-cmd .cmd-production b { font-size: 28px; }
+
+  /* مدیریت */
+  html #app[data-ce-design=""] .mgpage .mghero { padding: 12px 14px; gap: 10px; }
+  html #app[data-ce-design=""] .mgpage .mglogo { width: 40px; height: 40px; font-size: 21px; }
+  html #app[data-ce-design=""] .mgpage .mgtile { padding: 12px; }
+  html #app[data-ce-design=""] .mgpage .mgmore > summary { padding: 10px 4px; }
+}
+/* v167.296 — نوار بالای مدیر در داشبورد و صفحات مدیریت: جست‌وجو، وضعیت‌ها، تاریخ و ساعت.
+   فقط وقتی نوار «otop» در صفحه است؛ نوار ایستگاه‌ها و ورود دست نمی‌خورد. */
+html #app[data-ce-design=""] .top.otop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  border: 1px solid #d9b45f59;
+  background:
+    radial-gradient(120% 140% at 100% 0%, #2c78c44d, transparent 55%),
+    linear-gradient(160deg, #1b2a48, #111b30);
+  box-shadow: 0 10px 28px #00000047;
+}
+html #app[data-ce-design=""] .otop .orow { display: flex; align-items: center; gap: 12px; min-width: 0; }
+html #app[data-ce-design=""] .otop .oav {
+  flex: none; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+  background: linear-gradient(145deg, #d9b45f, #b8923c); color: #0a1b2d; font-size: 22px; font-weight: 800;
+  box-shadow: 0 4px 14px #b8923c59;
+}
+html #app[data-ce-design=""] .otop .oid { flex: 1; min-width: 0; display: grid; gap: 1px; }
+html #app[data-ce-design=""] .otop .oid .brand { display: flex; align-items: center; gap: 6px; justify-content: flex-start; }
+html #app[data-ce-design=""] .otop .oid h1 { font-size: 12.5px; font-weight: 700; color: #d9b45f; }
+html #app[data-ce-design=""] .otop .onm { font-size: 19px; font-weight: 800; line-height: 1.4; color: #fff; }
+html #app[data-ce-design=""] .otop .ost { font-size: 12.5px; color: var(--chrome-soft); }
+html #app[data-ce-design=""] .otop :is(.obell, .menubtn) {
+  position: relative; flex: none; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
+  display: grid; place-items: center; border-radius: 14px; font-size: 18px;
+  background: #ffffff12; border: 1px solid #ffffff2e; color: #fff;
+}
+html #app[data-ce-design=""] .otop .obell svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html #app[data-ce-design=""] .otop .obd {
+  position: absolute; top: -6px; inset-inline-start: -6px; min-width: 21px; height: 21px; padding: 0 5px;
+  display: grid; place-items: center; border-radius: 99px; background: #f06b6b; color: #fff;
+  font-size: 11px; font-weight: 700; border: 2px solid #1b2a48;
+}
+html #app[data-ce-design=""] .otop .osearch {
+  display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 8px 0 14px; border-radius: 16px;
+  background: #ffffff12; border: 1px solid #ffffff2e;
+}
+html #app[data-ce-design=""] .otop .osearch svg { flex: none; width: 20px; height: 20px; stroke: #d9b45f; fill: none; stroke-width: 2; stroke-linecap: round; }
+html #app[data-ce-design=""] .otop .osearch input {
+  flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0; border: 0; box-shadow: none;
+  background: transparent; color: #fff; font-size: 16px; direction: rtl; text-align: start;
+}
+html #app[data-ce-design=""] .otop .osearch input::placeholder { color: var(--chrome-soft); font-size: 13.5px; }
+html #app[data-ce-design=""] .otop .osearch .btn {
+  flex: none; height: 36px; min-height: 36px; padding: 0 14px; border-radius: 11px; border: 0;
+  background: linear-gradient(145deg, #d9b45f, #b8923c); color: #0a1b2d; font-weight: 800;
+}
+html #app[data-ce-design=""] .otop .opills { display: flex; flex-wrap: wrap; gap: 8px; }
+html #app[data-ce-design=""] .otop .opills :is(.sync, .otest) {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 36px; height: auto; padding: 4px 12px; border-radius: 99px;
+  background: #ffffff12; border: 1px solid #ffffff2e; color: #fff; font-size: 12.5px; line-height: 1.5;
+}
+html #app[data-ce-design=""] .otop .opills .otest { color: #d9b45f; border-color: #d9b45f99; background: #d9b45f1a; font-weight: 700; }
+html #app[data-ce-design=""] .otop .odt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+html #app[data-ce-design=""] .otop .odt > div { background: #ffffff0f; border-radius: 12px; padding: 6px 12px; }
+html #app[data-ce-design=""] .otop .odt small { display: block; font-size: 12px; color: var(--chrome-soft); }
+html #app[data-ce-design=""] .otop .odt b { font-size: 14px; color: #fff; font-weight: 700; }
+html #app[data-ce-design=""] .otop .menu { grid-column: 1 / -1; }
+html #app[data-ce-design=""] .otop .oid .proto { flex: none; overflow: visible; max-width: none; }
+@media (max-width: 480px) { html #app[data-ce-design=""] .otop .proto .pw { display: none; } }
+
+@media (min-width: 900px) {
+  html #app[data-ce-design=""] .top.otop {
+    grid-template-columns: auto minmax(340px, 1.4fr) minmax(0, auto) auto;
+    align-items: center; gap: 18px; padding: 12px 18px;
+  }
+  html #app[data-ce-design=""] .otop .osearch { max-width: 560px; width: 100%; margin-inline: auto; }
+  html #app[data-ce-design=""] .otop .odt { grid-template-columns: auto auto; }
+}
+/* v167.298 — صفحه‌ی «تأیید نهایی شد» (کلاس dn): رنگ‌های صفحه‌ی بازدید چکمن
+   نوار بالا (بازرس، تاریخ، ساعت)، کارت مشخصات شش‌خانه، شمارنده‌ها و بخش‌ها در یک فهرست که ارتفاع صفحه را پر می‌کند.
+   در نمای روشن آیکون‌ها مشکی و نازک روی سفید (مثل برگه‌ی کپی) هستند. */
+:root:root:root:root .donescr.dn {
+  --dn-pg: #dde5ee;
+  --dn-card: #ffffff;
+  --dn-card2: #f4f7fa;
+  --dn-ink: #151d2b;
+  --dn-mute: #3f536a;
+  --dn-line: #b9c7d6;
+  --dn-ico: #151d2b;
+  --dn-ico-glow: none;
+  --dn-tile: #ffffff;
+  --dn-tile-line: #151d2b;
+  --dn-tile-ico: #151d2b;
+  --dn-stroke: 1.6;
+  --dn-ok: #0f7a47;
+  --dn-open: #c9302c;
+  --dn-wait: #a14a06;
+  --dn-ac-line: #58b9d0;
+  --dn-navy: #12293f;
+  --dn-shadow: 0 1px 3px rgba(16, 40, 60, 0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:root:root:root:not([data-theme="light"]) .donescr.dn {
+    --dn-pg: #101e2c;
+    --dn-card: #1a2c3d;
+    --dn-card2: #152536;
+    --dn-ink: #e8edf6;
+    --dn-mute: #a1b2c2;
+    --dn-line: #30475b;
+    --dn-ico: #8fd6e4;
+    --dn-ico-glow: drop-shadow(0 0 3px rgba(143, 214, 228, 0.45));
+    --dn-tile: #12293f;
+    --dn-tile-line: transparent;
+    --dn-tile-ico: #9be0ec;
+    --dn-stroke: 1.9;
+    --dn-ok: #7cd6a2;
+    --dn-open: #ff8b80;
+    --dn-wait: #efc978;
+    --dn-ac-line: #70c7d6;
+    --dn-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+}
+:root:root:root:root[data-theme="dark"] .donescr.dn {
+  --dn-pg: #101e2c;
+  --dn-card: #1a2c3d;
+  --dn-card2: #152536;
+  --dn-ink: #e8edf6;
+  --dn-mute: #a1b2c2;
+  --dn-line: #30475b;
+  --dn-ico: #8fd6e4;
+  --dn-ico-glow: drop-shadow(0 0 3px rgba(143, 214, 228, 0.45));
+  --dn-tile: #12293f;
+  --dn-tile-line: transparent;
+  --dn-tile-ico: #9be0ec;
+  --dn-stroke: 1.9;
+  --dn-ok: #7cd6a2;
+  --dn-open: #ff8b80;
+  --dn-wait: #efc978;
+  --dn-ac-line: #70c7d6;
+  --dn-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* چیدمان: ستون با فاصله‌ی ثابت؛ در صفحه‌ی عریض وسط‌چین */
+.donescr.dn .dnbody {
+  gap: 14px;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px)
+    max(14px, calc((100% - 720px) / 2)) 14px;
+}
+.donescr.dn .dnbar,
+.donescr.dn .dnspec,
+.donescr.dn .dnr {
+  background: var(--dn-card);
+  border: 1.5px solid var(--dn-line);
+  border-radius: 14px;
+  box-shadow: var(--dn-shadow);
+}
+.donescr.dn .dni {
+  stroke-width: var(--dn-stroke);
+}
+
+/* نوار بالا: بازرس، تاریخ ثبت، ساعت ثبت */
+.donescr.dn .dnbar {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 70px;
+  direction: rtl;
+}
+.donescr.dn .dnbar > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 8px;
+}
+.donescr.dn .dnbar > div + div::before {
+  content: "";
+  position: absolute;
+  inset-block: 12px;
+  inset-inline-start: 0;
+  width: 1.5px;
+  background: var(--dn-line);
+}
+.donescr.dn .dnbar .dni {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--dn-ico);
+  filter: var(--dn-ico-glow);
+}
+.donescr.dn .dnbar > div > div {
+  min-width: 0;
+  line-height: 1.35;
+}
+.donescr.dn .dnbar span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dn-mute);
+  white-space: nowrap;
+}
+.donescr.dn .dnbar b {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: var(--dn-ink);
+  white-space: nowrap;
+}
+
+/* کارت مشخصات خودرو: شش خانه‌ی دوستونه */
+.donescr.dn .dnspec {
+  flex: none;
+  padding: 10px 12px 12px;
+  direction: rtl;
+}
+.donescr.dn .dnspec h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 2px 0 10px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--dn-ink);
+}
+.donescr.dn .dnspec h3::before,
+.donescr.dn .dnspec h3::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  background: var(--dn-line);
+}
+.donescr.dn .dndet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.donescr.dn .dnd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 74px;
+  padding: 0 8px;
+}
+.donescr.dn .dnd:nth-child(odd) {
+  padding-inline-start: 2px;
+  border-inline-end: 1.5px solid var(--dn-line);
+}
+.donescr.dn .dnd:nth-child(even) {
+  padding-inline-end: 2px;
+}
+.donescr.dn .dnd:nth-child(-n + 4) {
+  border-bottom: 1.5px solid var(--dn-line);
+}
+.donescr.dn .dnic {
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+.donescr.dn .dnic .dni {
+  width: 100%;
+  height: 100%;
+  color: var(--dn-ico);
+  filter: var(--dn-ico-glow);
+}
+.donescr.dn .dnx {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  container-type: inline-size;
+}
+.donescr.dn .dnx span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dn-mute);
+  line-height: 1.3;
+}
+/* اندازه‌ی نوشته با طول شماره کم می‌شود (تا ۱۲ پیکسل)؛ بعد از آن به خط بعد می‌رود و بیرون نمی‌زند */
+.donescr.dn .dnx b {
+  display: block;
+  font-size: clamp(12px, calc(100cqw / (var(--len, 8) * 0.64)), 20px);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--dn-ink);
+  overflow-wrap: anywhere;
+}
+.donescr.dn .dnx b.nil {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dn-mute);
+}
+
+/* فهرست: شمارنده‌ها و بخش‌ها ارتفاع باقی‌مانده را پر می‌کنند */
+.donescr.dn .dnrows {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.donescr.dn .dnseg {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.donescr.dn .dnseg > div {
+  --c: var(--dn-ok);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 6px;
+  border: 1.5px solid var(--c) !important;
+  border-radius: 13px !important;
+  background: color-mix(in srgb, var(--c) 22%, var(--dn-card)) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 24%, transparent);
+  color: var(--c) !important;
+}
+.donescr.dn .dnseg .s-sh {
+  --c: var(--dn-wait);
+}
+.donescr.dn .dnseg .s-ng {
+  --c: var(--dn-open);
+}
+.donescr.dn .dnseg .pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none !important;
+  color: var(--c) !important;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.donescr.dn .dnseg .pill .dni {
+  width: 16px;
+  height: 16px;
+  color: var(--c);
+}
+.donescr.dn .dnseg .pill b {
+  margin-inline-start: 2px;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--dn-ink);
+}
+
+/* ردیف بخش‌ها */
+.donescr.dn .dnr {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 70px;
+  max-height: 120px;
+}
+/* ردیف باز به اندازه‌ی محتوا بزرگ می‌شود و هیچ‌وقت بریده نمی‌شود */
+.donescr.dn .dnr.open {
+  max-height: none;
+  justify-content: flex-start;
+}
+.donescr.dn .dnr.ng {
+  border-color: var(--dn-open);
+}
+.donescr.dn .dnh {
+  direction: rtl;
+  gap: 8px;
+  padding: 0 10px;
+  min-height: 74px;
+}
+.donescr.dn .dnico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--dn-tile);
+  border: 1.5px solid var(--dn-tile-line);
+}
+.donescr.dn .dnico .dni {
+  width: 34px;
+  height: 34px;
+  color: var(--dn-tile-ico);
+  filter: none;
+}
+.donescr.dn .dnr.ng .dnico .dni {
+  color: var(--dn-open);
+}
+.donescr.dn .dnm {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  text-align: right;
+}
+.donescr.dn .dnm b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--dn-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.donescr.dn .dnm small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--dn-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.donescr.dn .dnt {
+  flex: none;
+  margin: 0;
+  padding: 5px 9px;
+  border-radius: 10px;
+  border: 1.5px solid var(--dn-ok);
+  background: color-mix(in srgb, var(--dn-ok) 20%, var(--dn-card));
+  color: var(--dn-ok);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.donescr.dn .dnr.ng .dnt {
+  border-color: var(--dn-open);
+  background: color-mix(in srgb, var(--dn-open) 20%, var(--dn-card));
+  color: var(--dn-open);
+}
+.donescr.dn .dnr.sh .dnt {
+  border-color: var(--dn-wait);
+  background: color-mix(in srgb, var(--dn-wait) 20%, var(--dn-card));
+  color: var(--dn-wait);
+}
+.donescr.dn .dnh > i {
+  flex: none;
+  order: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: auto;
+  margin: 0;
+  border: 0;
+  transform: none;
+  font-size: 0;
+}
+.donescr.dn .dnr.open .dnh > i {
+  transform: none;
+}
+.donescr.dn .dnh.flat .dnt {
+  margin: 0;
+}
+.donescr.dn .dnh > i::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-left: 2.2px solid var(--dn-mute);
+  border-bottom: 2.2px solid var(--dn-mute);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.donescr.dn .dnr.open .dnh > i::after {
+  transform: rotate(-45deg);
+}
+.donescr.dn .dnb {
+  border-top: 1.5px solid var(--dn-line);
+  margin: 0 10px;
+  padding: 8px 0 10px;
+}
+/* بازرس، تاریخ و ساعت در ردیف باز: نام بلند به خط بعد می‌رود و روی خانه‌ی کناری نمی‌افتد */
+.donescr.dn .dnwho {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.25fr) minmax(0, 0.9fr);
+}
+.donescr.dn .dnwho .dnc:first-child b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+/* نوار پایین: دکمه‌ی سبز تأیید و خروجی‌ها */
+.donescr.dn .dnfoot.dnact {
+  display: grid;
+  gap: 9px;
+  padding: 12px max(14px, calc((100% - 720px) / 2))
+    calc(env(safe-area-inset-bottom, 0px) + 18px);
+  background: var(--dn-navy);
+  border-top: 2px solid var(--dn-ac-line);
+  box-shadow: none;
+}
+.donescr.dn .dnfoot .dnnext {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 58px;
+  border: 0 !important;
+  border-radius: 13px;
+  background: #1b8a4f !important;
+  color: #fff !important;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 0 16px rgba(27, 138, 79, 0.45);
+}
+.donescr.dn .dnnext svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.donescr.dn .dnfoot .exportbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  direction: rtl;
+}
+.donescr.dn .dnfoot .exportbar .btn.sm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 50px;
+  border-radius: 12px;
+  background: #1a2c3d !important;
+  border: 1.5px solid #30475b !important;
+  color: #e8edf6 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  order: 0;
+}
+.donescr.dn .dnfoot .exportbar .btn.sm[data-act="xlsx"] {
+  order: 1;
+}
+.donescr.dn .dnfoot .exportbar .btn.sm[data-act="pdf"]::before,
+.donescr.dn .dnfoot .exportbar .btn.sm[data-act="xlsx"]::before {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+}
+.donescr.dn .dnfoot .exportbar .btn.sm[data-act="pdf"]::before {
+  content: "PDF";
+  padding: 3px 4px;
+  border-radius: 5px;
+  background: #c9302c;
+  font-size: 10.5px;
+}
+.donescr.dn .dnfoot .exportbar .btn.sm[data-act="xlsx"]::before {
+  content: "X";
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: #1b8a4f;
+  font-size: 16px;
+}
+
+/* گوشی‌های باریک: آیکون نوار بالا برداشته می‌شود تا تاریخ و ساعت بریده نشوند */
+@media (max-width: 399px) {
+  .donescr.dn .dnbar .dni {
+    display: none;
+  }
+  .donescr.dn .dnwho {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .donescr.dn .dnwho .dnc {
+    padding: 0 5px;
+  }
+  .donescr.dn .dnwho .dnc .dni {
+    display: none;
+  }
+  .donescr.dn .dnbar > div {
+    padding: 0 8px;
+  }
+  .donescr.dn .dnfoot .dnnext {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .donescr.dn .dnseg .pill b {
+    font-size: 22px;
+  }
+}
+@media (max-width: 349px) {
+  .donescr.dn .dnbar b {
+    font-size: 14px;
+  }
+  .donescr.dn .dnseg > div {
+    padding: 0 3px;
+  }
+  .donescr.dn .dnseg .pill {
+    gap: 3px;
+    font-size: 11.5px;
+  }
+  .donescr.dn .dnseg .pill .dni {
+    display: none;
+  }
+  .donescr.dn .dnseg .pill b {
+    font-size: 20px;
+  }
+  .donescr.dn .dnd {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .donescr.dn .dnic {
+    width: 30px;
+    height: 30px;
+  }
+  .donescr.dn .dnx span {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+/* صفحه تمام‌عرض: قاعده‌های عمومی صفحه، به این پوشش حاشیه‌ی ۱۶ پیکسل یا حداکثر عرض می‌دادند و پشت آن دیده می‌شد */
+.donescr.donescr.dn.dn {
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
 </style>
 <script>window.__mohrP=Date.now()</script>
 <div id="toastbox"></div>
@@ -18427,7 +19141,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.292";
+  var APP_VER = "v167.300";
 
   var AUTH_FN = "";
 
@@ -22393,6 +23107,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* ── نوار و کارت حالت آزمایشی ── */
 
   function testBar() {
+    if (ownerBar() && !S.tbOpen) return "";
     var cur =
       S.user.station === "owner"
         ? "مدیر"
@@ -22884,7 +23599,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       return inspView() + botBar(fd);
     }
     if (!S.user) return lgPage();
-    var h = topBar() + offPanel();
+    var h = (ownerBar() ? ownerTopBar() : topBar()) + offPanel();
     if (
       S.user &&
       S.pwOpen &&
@@ -23711,6 +24426,88 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     ],
   };
 
+  /* ── نوار بالای مدیر (داشبورد و صفحات مدیریت): جست‌وجوی خودرو، وضعیت‌ها، تاریخ و ساعت ── */
+
+  // فقط مدیرِ وارد‌شده در داشبورد و صفحات مدیریت؛ ایستگاه‌ها و بقیه‌ی تب‌ها نوار قبلی را دارند.
+  function ownerBar() {
+    return ownerHome() && (S.tab === "dash" || MGMT_VIEWS.indexOf(S.tab) >= 0);
+  }
+
+  var OWNER_SEARCH_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+
+  // رقم‌های لاتین یک متن را فارسی می‌کند (faDigits فقط عدد می‌گیرد).
+  function toFaDigits(s) {
+    return String(s).replace(/\d/g, function (d) {
+      return "۰۱۲۳۴۵۶۷۸۹".charAt(d);
+    });
+  }
+
+  function ownerDateText() {
+    var j = toJalali(nowIso());
+    if (!j) return "";
+    return toFaDigits(j.y + "/" + ("0" + j.m).slice(-2) + "/" + ("0" + j.d).slice(-2));
+  }
+
+  // جست‌وجوی خودرو در نوار بالا؛ همان فرم و همان تابع جست‌وجوی داشبورد.
+  function ownerSearchBox() {
+    if (!carTabAllowed()) return "";
+    return (
+      '<form class="osearch" data-form="cmdcar">' +
+      OWNER_SEARCH_ICON +
+      '<input class="in num ltr" id="cmd_cq" inputmode="numeric" autocomplete="off" aria-label="جست‌وجوی خودرو" placeholder="سریال، شاسی، موتور یا اتاق">' +
+      '<button class="btn sm" type="submit">نمایش</button></form>'
+    );
+  }
+
+  function ownerTestPill() {
+    return (
+      '<button class="btn sm otest" data-act="tbtoggle" aria-expanded="' +
+      !!S.tbOpen +
+      '">حالت آزمایشی' +
+      (isTestMode() ? " · روشن" : "") +
+      "</button>"
+    );
+  }
+
+  function ownerBell() {
+    var n = shortOpenCount();
+    return (
+      '<button class="btn sm obell" data-act="tab" data-t="short" aria-label="کسری‌های باز">' +
+      mgIcon("bell") +
+      (n ? '<span class="obd">' + faDigits(n) + "</span>" : "") +
+      "</button>"
+    );
+  }
+
+  function ownerTopBar() {
+    var u = S.user;
+    var ini = esc(String(u.name || "م").charAt(0));
+    return (
+      '<div class="top otop"><div class="orow">' +
+      '<span class="oav" aria-hidden="true">' + ini + "</span>" +
+      '<div class="oid"><div class="brand"><h1>' + barTitle() + "</h1>" +
+      '<span class="proto"><span class="pw">نسخه آزمایشی · </span>' + APP_VER + "</span></div>" +
+      '<div class="onm">' + esc(u.name) + "</div>" +
+      '<div class="ost">ایستگاه ' + esc(STATION_NAME[u.station]) + "</div></div>" +
+      ownerBell() +
+      '<button class="btn sm menubtn" data-act="menu" aria-expanded="' + !!S.menu + '" aria-label="منو">⋯</button></div>' +
+      ownerSearchBox() +
+      '<div class="opills">' + syncChip() + ownerTestPill() + "</div>" +
+      '<div class="odt"><div><small>تاریخ</small><b class="odate">' + ownerDateText() + "</b></div>" +
+      '<div><small>ساعت</small><b class="otime">' + timeOnly(nowIso()) + "</b></div></div>" +
+      (S.menu ? menuPanel(u) : "") +
+      "</div>"
+    );
+  }
+
+  // فقط متن تاریخ و ساعت را به‌روز می‌کند، نه کل صفحه را.
+  function ownerClockTick() {
+    var d = document.querySelector(".odate");
+    var t = document.querySelector(".otime");
+    if (d) d.textContent = ownerDateText();
+    if (t) t.textContent = timeOnly(nowIso());
+  }
   /* ════════════════════════════════════════════════════════════
    فصل 05 — اطلاعات پایه‌ی برگه‌ها و ایستگاه‌ها
    نام ایستگاه‌ها، ترتیب مراحل، کدهای فرم، فهرست مشترک ایرادهای رایج و نام‌های گزارش.
@@ -25954,7 +26751,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     try {
       dt = d.createdAt ? fmtD.format(new Date(d.createdAt)) : "";
       tm = d.createdAt
-        ? (d.sheet === "chassis" ? timeHM2 : timeHM)(d.createdAt)
+        ? timeHM2(d.createdAt)
         : "";
     } catch (e) {}
     return [
@@ -26303,9 +27100,10 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* ── صفحه‌ی تأیید نهایی شاسی (v233): سربرگ کوتاه، مشخصات، شماره‌ها، شمارنده‌ها و بخش‌های تاشو (پیش‌فرض بسته) ── */
   var DN_ICONS = {
     car: '<path d="M5 11l2-5.5Q7.4 4.5 8.5 4.5h7q1.1 0 1.5 1L19 11"/><path d="M3.5 11.5h17v7h-17zM3.5 14.5H2M20.5 14.5H22M7 8h10"/><circle cx="7.6" cy="15" r="1.3"/><circle cx="16.4" cy="15" r="1.3"/><path d="M10 15.2h4M5.5 18.5V20M18.5 18.5V20"/>',
-    fuel: '<path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3.5 21h13"/><rect x="7.5" y="6" width="5" height="4" rx=".7"/><path d="M15 9h2a2 2 0 012 2v5a1.6 1.6 0 003.2 0V9L19.5 5.5"/>',
-    cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><g fill="currentColor" stroke="none"><circle cx="8" cy="13.5" r=".9"/><circle cx="12" cy="13.5" r=".9"/><circle cx="16" cy="13.5" r=".9"/><circle cx="8" cy="17" r=".9"/><circle cx="12" cy="17" r=".9"/></g>',
-    clk: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.2"/>',
+    fuel: '<path d="M10 41V9c0-1.7 1.3-3 3-3h14c1.7 0 3 1.3 3 3v32M7 41h26M14 13h12v10H14zM30 15h4c2 0 3 1 3 3v13a2.5 2.5 0 005 0V17l-5-5"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.1"/>',
+    idc: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.5 1.8-2 3-2s2.4.5 3 2"/>',
+    clk: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     usr: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0114 0"/>',
     eng: '<path d="M12 3h8v4h-8zM14 7v3M18 7v3"/><path d="M4 12.5l5-6 7 7-5 6zM28 12.5l-5-6-7 7 5 6z"/><path d="M9 11l3 3M23 11l-3 3" stroke-width="1.2"/><circle cx="16" cy="21" r="6"/><circle cx="16" cy="21" r="2.4"/><path d="M10 27h12l-2 3.5h-8zM8 19H5.5v5H8M24 19h2.5v5H24"/>',
     chs: '<path d="M3 22L36 8l2.5 1.7L5.5 23.7zM12 28L45 14l-2.5-1.7L9.5 26.3z"/><path d="M3 22v2l2.5 1.7v-2M12 28v2l-2.5-1.7M45 14v2l-2.5-1.7"/><path d="M11 22.6l9.6-4.1M13.5 24.6l9.6-4.1M22 18.9l9.6-4.1M24.5 20.9l9.6-4.1M31 15.7l7-3M33 17.4l7-3M6.4 24.6l4.2 2.8"/>',
@@ -26318,6 +27116,18 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       '<circle cx="12" cy="12" r="9.2"/><path d="M12 3.5V5.6M4.4 8l1.8 1M19.6 8l-1.8 1M3.3 12.6h2.1M18.6 12.6h2.1"/><path d="M12 13l3.8-4.6"/><circle cx="12" cy="13" r="1.4"/><path d="M7.5 17.5h9" stroke-width="1.2"/>',
     gaugeok:
       '<circle cx="12" cy="12" r="9.2"/><path d="M12 3.5V5.6M4.4 8l1.8 1M19.6 8l-1.8 1M3.3 12.6h2.1M18.6 12.6h2.1"/><path d="M8.2 12.2l2.7 2.7 5-5.8" stroke-width="2"/>',
+    pickup:
+      '<g transform="translate(0,1)"><path d="M3 33v-7l9-3 5-8h11v18"/><path d="M28 33V21h17v12M28 25.5h17"/><path d="M18.5 17.5h7.5v5.5H15z"/><circle cx="13" cy="34" r="4.5"/><circle cx="36" cy="34" r="4.5"/><path d="M3 33h5.5M17.5 33h14M40.5 33H45"/></g>',
+    ewt:
+      '<g transform="translate(0,8) scale(.9)"><path d="M3 33v-7l9-3 5-8h11v18"/><path d="M28 33V21h17v12M28 25.5h17"/><path d="M18.5 17.5h7.5v5.5H15z"/><circle cx="13" cy="34" r="4.5"/><circle cx="36" cy="34" r="4.5"/><path d="M3 33h5.5M17.5 33h14M40.5 33H45"/></g><circle cx="34" cy="11" r="7"/><path d="M30.5 11.2l2.4 2.4 4.2-4.6M39 16.5l5 5"/>',
+    barcode:
+      '<path d="M6 10v28M11 10v28M19 10v28M24 10v28M33 10v28M42 10v28"/><path d="M15 10v28M29 10v28M38 10v28" stroke-width="3.6"/>',
+    cabside:
+      '<path d="M5 33V14.5q0-1.2 1.2-1.2H22.2L28.3 18.7 33 20l8 2.2 2 2.3-2 7.4-6.5 1.1A6.5 6.5 0 0 0 21.5 33.5V35.3L5 33.2z"/><path d="M7.9 14.6H17.6l3 6.2H7.5zM18.8 14H23.8l4.4 4.5-6.6 1zM21.2 20.8l.3 12.7M5.5 27l16.2.8M7.5 23.3h2.2M22 22.2h1.8v2.6H22zM22.5 24.5q7-2.8 14-.6M38.5 24.5v7M43 26v5.5"/>',
+    chassis:
+      '<rect x="5" y="4" width="8" height="17" rx="1.5"/><rect x="35" y="4" width="8" height="17" rx="1.5"/><rect x="5" y="27" width="8" height="17" rx="1.5"/><rect x="35" y="27" width="8" height="17" rx="1.5"/><path d="M13 12.5h8.8M26.2 12.5H35M13 35.5h8.8M26.2 35.5H35"/><circle cx="24" cy="12.5" r="2.4"/><circle cx="24" cy="35.5" r="2.4"/><path d="M24 15v5.5M24 27.5V33"/><ellipse cx="24" cy="24" rx="2.4" ry="3.5"/>',
+    engine:
+      '<rect x="18.5" y="3.5" width="11" height="6" rx="1.2"/><rect x="21" y="9.5" width="6" height="3.5"/><path d="M8 14l9-3 3 10-9 3zM9 17.3l9-3M10 20.6l9-3"/><path d="M40 14l-9-3-3 10 9 3zM39 17.3l-9-3M38 20.6l-9-3"/><circle cx="24" cy="31" r="7"/><circle cx="24" cy="31" r="3.8"/><circle cx="24" cy="31" r=".9"/><path d="M24 22.8v2M24 37.2v2M15.8 31h2M30.2 31h2"/><circle cx="11.5" cy="31" r="3.2"/><circle cx="36.5" cy="32" r="4"/><path d="M14 41.5h20M17.5 44.5h13"/>',
     box: '<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9M8 6l8 4"/>',
   };
 
@@ -26326,6 +27136,13 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     chs: "0 0 48 32",
     cab: "0 0 40 34",
     eng: "0 0 32 32",
+    fuel: "0 0 48 48",
+    pickup: "0 0 48 48",
+    barcode: "0 0 48 48",
+    cabside: "0 0 48 48",
+    ewt: "0 0 48 48",
+    chassis: "0 0 48 48",
+    engine: "0 0 48 48",
   };
 
   var DN_IMG = { pick: 1, chs: 1, cab: 1, eng: 1, gauge: 1, gaugeok: 1 };
@@ -26345,6 +27162,11 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
+  // آیکون روی کاشی سرمه‌ای (مثل کاشی‌های مدیریت)
+  function dnTile(name) {
+    return '<span class="dnico">' + dnIco(name) + "</span>";
+  }
+
   // خانه‌ی آیکون‌دار: برچسب بالا، مقدار پایین
   function dnCell(icon, label, val, num) {
     return (
@@ -26355,18 +27177,6 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       "</span><b" +
       (num ? ' class="num"' : "") +
       ">" +
-      esc(val || "—") +
-      "</b></div></div>"
-    );
-  }
-
-  function dnNumber(icon, label, val) {
-    return (
-      '<div class="dnn">' +
-      dnIco(icon) +
-      "<div><span>" +
-      label +
-      '</span><b class="num">' +
       esc(val || "—") +
       "</b></div></div>"
     );
@@ -26400,9 +27210,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var c = doneCounts(d);
     return (
       '<div class="dnseg">' +
-      dnSegPill("s-ok", "shield", "بند سالم:", c.ok) +
-      dnSegPill("s-sh", "box", "کسری باز:", c.sh) +
-      dnSegPill("s-ng", "warn", "ایراد باز:", c.ng) +
+      dnSegPill("s-ok", "shield", "موارد سالم", c.ok) +
+      dnSegPill("s-sh", "box", "موارد کسری", c.sh) +
+      dnSegPill("s-ng", "warn", "ایرادهای باز", c.ng) +
       "</div>"
     );
   }
@@ -26415,18 +27225,23 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   }
 
   // ردیف تاشو: آیکون، فلش، وضعیت، عنوان؛ جزئیات فقط با لمس باز می‌شود
-  function dnRow(key, icon, title, st, body) {
+  function dnRow(key, icon, title, st, body, sub) {
+    var head =
+      '<span class="dnm"><b>' +
+      title +
+      "</b>" +
+      (sub ? "<small>" + sub + "</small>" : "") +
+      "</span>";
     if (!body)
       return (
         '<div class="dnr ' +
         st.cls +
         '"><div class="dnh flat">' +
-        dnIco(icon) +
+        dnTile(icon) +
+        head +
         '<span class="dnt">' +
         st.txt +
-        "</span><b>" +
-        title +
-        "</b></div></div>"
+        "</span></div></div>"
       );
     var open = foldOpen(key);
     return (
@@ -26438,14 +27253,13 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       '" aria-expanded="' +
       open +
       '">' +
-      dnIco(icon) +
-      "<i>" +
-      (open ? "▴" : "▾") +
-      '</i><span class="dnt">' +
+      dnTile(icon) +
+      head +
+      '<span class="dnt">' +
       st.txt +
-      "</span><b>" +
-      title +
-      "</b></button>" +
+      "</span><i>" +
+      (open ? "▴" : "▾") +
+      "</i></button>" +
       (open ? '<div class="dnb">' + body + "</div>" : "") +
       "</div>"
     );
@@ -26469,7 +27283,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
               ? sc.name.indexOf("۲۰۰") >= 0
                 ? "gaugeok"
                 : "gauge"
-              : "shield",
+              : /^EWT/i.test(sc.name)
+                ? "ewt"
+                : "shield",
           "بخش " + esc(sc.name),
           dnStatus(nOpen, 0),
           dnWho(d.signs && d.signs[sc.id]) +
@@ -26486,10 +27302,11 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var eng = engineDoneBlock(d);
     return dnRow(
       "dn:eng",
-      eng.ng ? "warn" : "eng",
+      eng.ng ? "warn" : "engine",
       "موتور (پیش‌مونتاژ)",
       dnStatus(eng.ng, eng.sh),
       eng.html,
+      d.engine ? "شماره موتور: " + esc(d.engine) : "",
     );
   }
 
@@ -26534,60 +27351,77 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       : "";
   }
 
-  // شماره‌های خودرو در صفحه‌ی تأیید: اول شماره‌ی خودِ برگه، بعد بقیه‌ی شماره‌های ثبت‌شده
-  var DN_NUM_ICON = {
-    "شماره شاسی": "chs",
-    "شماره موتور": "eng",
-    "شماره اتاق": "cab",
-    "شماره سریال": "pick",
-  };
+  // شش مشخصه‌ی خودرو به ترتیب نمایش (از راست): سوخت، محصول، موتور، شاسی، اتاق، سریال
+  function dnIdentVals(d, m) {
+    var own = { chassis: "chassis", engine: "engine", trim: "room" }[d.sheet];
+    var mm = mergedFor(d.sheet, d.key, d);
+    return {
+      fuel:
+        m["سوخت"] ||
+        fuelName(fuelRaw({ sheet: d.sheet, key: mm.chassisNo || d.key })),
+      product: m["محصول"],
+      engine: own === "engine" ? d.key : m["شماره موتور"],
+      chassis: own === "chassis" ? d.key : m["شماره شاسی"],
+      room: own === "room" ? d.key : m["شماره اتاق"],
+      serial: own ? mm.serial : d.key,
+    };
+  }
 
-  function dnNumbers(d, m) {
-    var own =
-      { chassis: "شماره شاسی", engine: "شماره موتور", trim: "شماره اتاق" }[
-        d.sheet
-      ] || "شماره سریال";
-    var list = [[own, d.key]];
-    ["شماره شاسی", "شماره موتور", "شماره اتاق"].forEach(function (k) {
-      if (m[k] && !(d.sheet === "chassis" && k === "شماره اتاق"))
-        list.push([k, m[k]]);
-    });
+  // --len اندازه‌ی نوشته را با طول شماره تنظیم می‌کند تا هیچ‌وقت از کادر بیرون نزند
+  function dnDetCell(icon, label, val, num) {
+    var text = String(val || "");
     return (
-      '<div class="dnnums" style="--n:' +
-      list.length +
-      '">' +
-      list
-        .map(function (r) {
-          return dnNumber(DN_NUM_ICON[r[0]], r[0] + ":", r[1]);
-        })
-        .join("") +
-      "</div>"
+      '<div class="dnd"><span class="dnic">' +
+      dnIco(icon) +
+      '</span><div class="dnx" style="--len:' +
+      Math.max(text.length, 8) +
+      '"><span>' +
+      label +
+      "</span>" +
+      (text
+        ? "<b" + (num ? ' class="num"' : "") + ">" + esc(text) + "</b>"
+        : '<b class="nil">ثبت نشده</b>') +
+      "</div></div>"
     );
   }
 
-  function dnSpecs(m) {
-    var cells = [
-      ["car", "محصول"],
-      ["fuel", "سوخت"],
-      ["cal", "تاریخ ثبت"],
-      ["clk", "ساعت ثبت"],
-    ].filter(function (c) {
-      return m[c[1]];
-    });
+  // کارت «مشخصات خودرو»: شش خانه‌ی دوستونه
+  function dnDetails(d, m) {
+    var v = dnIdentVals(d, m);
     return (
-      '<div class="dnspecs" style="--n:' +
-      cells.length +
-      '">' +
-      cells
-        .map(function (c) {
-          return dnCell(
-            c[0],
-            c[1] + ":",
-            m[c[1]],
-            c[0] === "cal" || c[0] === "clk",
-          );
-        })
-        .join("") +
+      '<div class="dnspec"><h3>مشخصات خودرو</h3><div class="dndet">' +
+      dnDetCell("fuel", "نوع سوخت:", v.fuel) +
+      dnDetCell("pickup", "نوع خودرو:", v.product) +
+      dnDetCell("engine", "شماره موتور:", v.engine, true) +
+      dnDetCell("chassis", "شماره شاسی:", v.chassis, true) +
+      dnDetCell("cabside", "شماره اتاق:", v.room, true) +
+      dnDetCell("barcode", "شماره سریال:", v.serial, true) +
+      "</div></div>"
+    );
+  }
+
+  function dnTopCell(icon, label, val, num) {
+    return (
+      "<div>" +
+      (icon ? dnIco(icon) : "") +
+      "<div><span>" +
+      label +
+      "</span><b" +
+      (num ? ' class="num"' : "") +
+      ">" +
+      esc(val || "—") +
+      "</b></div></div>"
+    );
+  }
+
+  // نوار بالا: بازرس، تاریخ ثبت و ساعت ثبت، هرکدام یک خانه‌ی جدا
+  function dnTopBar(m, by) {
+    var name = by.replace(/\s*\(آزمایشی\)\s*$/, "");
+    return (
+      '<div class="dnbar">' +
+      dnTopCell("", "بازرس", name) +
+      dnTopCell("cal", "تاریخ ثبت", m["تاریخ ثبت"], true) +
+      dnTopCell("clk", "ساعت ثبت", m["ساعت ثبت"], true) +
       "</div>"
     );
   }
@@ -26626,32 +27460,36 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     "comm",
   ];
 
+  var DN_CHECK =
+    '<svg class="dnchk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+  var DN_ARROW =
+    '<svg class="dnarr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var DN_EXPORT_LABELS = { pdf: "دریافت گزارش PDF", xlsx: "خروجی اکسل" };
+
   function doneDnOv(v, d) {
     var m = {};
-    var bar = exportCard(d);
+    var bar = exportCard(d, DN_EXPORT_LABELS);
     var by = (d.final && d.final.by) || (S.user && S.user.name) || "";
     doneIdentList(d).forEach(function (r) {
       m[r[0]] = r[1];
     });
     return (
-      '<div class="donescr dn" role="dialog"><div class="dnbody"><div class="dntop"><span class="dnring">✓</span><b>' +
-      (v.wait ? "بخش شما تأیید شد" : "تأیید نهایی شد") +
-      '</b><span class="dnchip">' +
-      dnIco("usr") +
-      "<span>بازرس</span><b>" +
-      esc(by) +
-      "</b></span></div>" +
-      dnSpecs(m) +
-      dnNumbers(d, m) +
-      dnSeg(d) +
+      '<div class="donescr dn" role="dialog"><div class="dnbody">' +
+      dnTopBar(m, by) +
+      dnDetails(d, m) +
       '<div class="dnrows">' +
+      dnSeg(d) +
       dnCpfRow(d) +
       dnSectionRows(d) +
       dnAcRow(d) +
       (d.sheet === "chassis" ? dnEngineRow(d) : "") +
       dnShortRows(d) +
       "</div></div>" +
-      '<div class="dnfoot dnact"><button type="button" class="btn dnnext" data-act="donecl">ادامه — خودروی بعدی</button>' +
+      '<div class="dnfoot dnact"><button type="button" class="btn dnnext" data-act="donecl">' +
+        DN_CHECK +
+        "<span>تأیید بازرسی و رفتن به خودروی بعدی</span>" +
+        DN_ARROW +
+        "</button>" +
       bar +
       "</div>" +
       "</div>"
@@ -30194,7 +31032,8 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return any && all;
   }
 
-  function exportCard(d) {
+  // lab (اختیاری): متن دکمه‌ها به‌جای «PDF» و «Excel»
+  function exportCard(d, lab) {
     if (!ownSectionsSigned(d)) return "";
     var pr = d.sheet === "engine" ? chassisPair(d) : null;
     var sh = pr ? "chassis" : d.sheet;
@@ -30205,10 +31044,14 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       '<div class="exportbar"><button class="btn sm" data-act="pdf" ' +
       q +
       t +
-      '>PDF</button><button class="btn sm" data-act="xlsx" ' +
+      ">" +
+      ((lab && lab.pdf) || "PDF") +
+      '</button><button class="btn sm" data-act="xlsx" ' +
       q +
       t +
-      ">Excel</button></div>"
+      ">" +
+      ((lab && lab.xlsx) || "Excel") +
+      "</button></div>"
     );
   }
 
@@ -36843,7 +37686,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   function smpStartCard() {
     return (
-      '<div class="card"><button class="btn primary" data-act="smpnew" style="width:100%;min-height:56px;font-size:17px">+ ' +
+      '<div class="card"><button class="btn primary" data-act="smpnew" style="width:100%;min-height:56px">+ ' +
       (S.sf ? "ادامه‌ی ثبت نمونه‌زنی" : "ثبت نمونه‌زنی جدید") +
       "</button></div>"
     );
@@ -44971,7 +45814,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   // جست‌وجوی سراسری: با شماره سریال، شاسی، موتور یا اتاق پروندهٔ کامل خودرو باز می‌شود
   function cmdCarSearchBox() {
-    if (!carTabAllowed()) return "";
+    if (!carTabAllowed() || ownerBar()) return "";
     return (
       '<form class="cmd-carsearch" data-form="cmdcar"><label for="cmd_cq">جست‌وجوی خودرو</label>' +
       '<input class="in num ltr" id="cmd_cq" inputmode="numeric" autocomplete="off" placeholder="شماره سریال، شاسی، موتور یا اتاق">' +
@@ -55142,6 +55985,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   });
 
   setInterval(offFlush, 6000);
+  setInterval(ownerClockTick, 30000);
   setInterval(netProbe, 6000);
 
   /* ── خطاهای سراسری ── */
