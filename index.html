@@ -312,12 +312,15 @@ textarea {
   background: var(--ok);
 }
 .tbanner {
-  background: var(--wait-soft);
-  color: var(--wait);
-  border: 2px dashed var(--wait);
-  border-radius: 12px;
-  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--wait);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13.5px;
   font-weight: 700;
+  line-height: 1.9;
 }
 .tchip {
   display: inline-block;
@@ -3148,12 +3151,15 @@ div.f .row .btn {
 }
 .tbgrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin-top: 8px;
 }
 .tbgrid .btn {
   width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-height: 42px;
   padding-inline: 6px;
   font-size: 14px;
@@ -3930,29 +3936,6 @@ body.scrolled .totop {
 .lgs .lgf {
   margin-top: auto;
   color: #cfdcf5;
-}
-.lgs .thm {
-  position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
-  inset-inline-start: 12px;
-  z-index: 3;
-  display: flex;
-  gap: 4px;
-}
-.lgs .thm button {
-  min-height: var(--menu-tap);
-  min-width: var(--menu-tap);
-  padding: 0 8px;
-  border-radius: 17px;
-  border: 1px solid rgba(14, 42, 102, 0.35);
-  background: rgba(255, 255, 255, 0.6);
-  color: #0e2a66;
-  font-size: 15px;
-  cursor: pointer;
-}
-.lgs .thm button[aria-pressed="true"] {
-  background: #0e2a66;
-  color: #fff;
 }
 .lgs .lgc {
   position: relative;
@@ -7461,12 +7444,6 @@ form[data-form="cpfadd"] .cf-end {
   width: 100%;
   margin-top: 14px;
 }
-.mgugrp {
-  margin: 14px 0 6px;
-}
-.mgugrp:first-child {
-  margin-top: 4px;
-}
 
 /* v167.62 — پالت پررنگ‌تر و سلسله‌مراتب فونت (شاسی و موتور؛ یک‌دست برای همه‌ی ایستگاه‌ها) */
 #app[data-ce-design]:not([data-ce-design=""]) {
@@ -7907,35 +7884,42 @@ body:has(.lgp) {
   line-height: 1.6;
 }
 
-/* کلید تم: یک دکمه‌ی گرد؛ با لمس هر سه حالت باز می‌شود */
+/* کلید تم: نوار دو‌گزینه‌ای «روشن | تاریک»؛ گزینه‌ی فعلی سفید است */
 :is(.lgp, .lgs) .thm {
   position: fixed;
   z-index: 4;
   top: calc(env(safe-area-inset-top, 0px) + 10px);
   left: 10px;
   display: flex;
-  gap: 6px;
-}
-:is(.lgp, .lgs) .thm button {
-  width: 44px;
-  height: 44px;
-  border-radius: 22px;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
   border: 1px solid #ffffff88;
-  background: #0a2e72aa;
-  color: #fff;
-  font-size: 18px;
-  padding: 0;
-  cursor: pointer;
+  background: #0a2e72b3;
   backdrop-filter: blur(6px);
 }
-:is(.lgp, .lgs) .thm.open .thmcur,
-:is(.lgp, .lgs) .thm .thmopts button[aria-pressed="true"] {
+:is(.lgp, .lgs) .thm button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+:is(.lgp, .lgs) .thm button i {
+  font-style: normal;
+  font-size: 16px;
+}
+:is(.lgp, .lgs) .thm button[aria-pressed="true"] {
   background: #fff;
   color: #0a2e72;
-}
-:is(.lgp, .lgs) .thm .thmopts {
-  display: flex;
-  gap: 6px;
 }
 
 /* فراموشی رمز: کارت هم‌سبک کارت ورود روی همان پوستر */
@@ -12397,24 +12381,6 @@ body:has(.mohr-cmd) .wrap {
   height: 20px;
   color: inherit;
 }
-.mgpage .mgugrp {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px 0 8px;
-}
-.mgpage .mgugrp b {
-  flex: none;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--muted);
-}
-.mgpage .mgugrp::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
 .mgpage .mgu {
   margin-bottom: 8px;
   border-radius: 14px;
@@ -12447,9 +12413,14 @@ body:has(.mohr-cmd) .wrap {
   font-weight: 800;
 }
 .testbar .tbgrid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-top: 0;
+}
+@media (max-width: 480px) {
+  .testbar .tbgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .testbar .tbgrid .btn {
   min-height: 44px;
@@ -12984,11 +12955,6 @@ body:has(.mohr-cmd) .wrap {
   scroll-snap-type: x proximity;
   gap: 8px;
 }
-.mgpage .mgu .mgpill {
-  min-width: 92px;
-  text-align: center;
-  justify-content: center;
-}
 .mgpage .mgstat {
   flex-wrap: wrap;
 }
@@ -13144,13 +13110,10 @@ body:has(.mohr-cmd) .wrap {
     border-radius: 14px;
     background: var(--surface);
   }
-  .mgpage .mgulist {
+  .mgpage .mgulist:not(.gblist) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-  }
-  .mgpage .mgulist > .mgugrp {
-    grid-column: 1 / -1;
   }
   .mgtags {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -17048,6 +17011,8 @@ button.cmd-chip,
   .lgp-p {
     left: 72.15%;
     width: 13.52%;
+    font-size: 0.75cqw;
+    padding-inline: 2.5cqw 0.75cqw;
   }
   .lgp-u {
     top: 53.32%;
@@ -17058,8 +17023,10 @@ button.cmd-chip,
     height: 5.86%;
   }
   .lgp-e {
+    left: 72.59%;
     top: 64.18%;
     height: 5.86%;
+    font-size: 0.68cqw;
   }
   .lgp-l {
     left: 72.15%;
@@ -17493,7 +17460,7 @@ html {
   color: inherit;
 }
 @media (min-width: 1400px) {
-  .mgpage .mgulist {
+  .mgpage .mgulist:not(.gblist) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -18613,6 +18580,127 @@ html #app[data-ce-design=""] .otop .oid .proto { flex: none; overflow: visible; 
   max-width: none !important;
   width: 100% !important;
 }
+/* نوار بالای برنامه در تم تاریک: باند روشن‌تر از صفحه با لبه‌ی پایین، تا مثل تم روشن دیده شود */
+html[data-theme="dark"] #app[data-ce-design]:not([data-ce-design=""]) > .top {
+  background: #1a3550;
+  border-bottom: 1px solid #35566f;
+  box-shadow: 0 3px 14px #00000066;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #app[data-ce-design]:not([data-ce-design=""]) > .top {
+    background: #1a3550;
+    border-bottom: 1px solid #35566f;
+    box-shadow: 0 3px 14px #00000066;
+  }
+}
+/* نوار گروه جمع‌شونده (مشترک مدیریت و داشبورد مالک) و برچسب هم‌اندازه‌ی سمت */
+.gbar {
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.gbar > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 14px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 800;
+}
+.gbar > summary::-webkit-details-marker {
+  display: none;
+}
+.gbar > summary .mgi {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--stamp);
+}
+.gbar > summary b {
+  flex: 1;
+  min-width: 0;
+}
+.gbn {
+  min-width: 30px;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  text-align: center;
+}
+.gbar > summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-inline-end: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.gbar[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.gbar[open] > summary {
+  border-bottom: 1px dashed var(--line);
+}
+.gbar.sub {
+  margin: 8px 0;
+  background: var(--surface-2);
+}
+.gbar.sub > summary {
+  min-height: 46px;
+}
+.gbb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+.gbb .mgu {
+  margin-bottom: 0;
+}
+@media (min-width: 900px) {
+  .gbb:not(.nest) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1400px) {
+  .gbb:not(.nest) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* برچسب سمت: مستطیل هم‌اندازه برای همه، بدون رنگ ویژه */
+.mgpage .mgu .mgpill.mgpos {
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 40px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  overflow: hidden;
+}
+@media (max-width: 420px) {
+  .mgpage .mgu .mgpill.mgpos {
+    width: 118px;
+  }
+}
+/* داخل زیرنوار ایستگاه، نام ایستگاه در عنوان نوار است و در هر ردیف تکرار نمی‌شود */
+.gbar.sub .mgpos {
+  display: none;
+}
 </style>
 <script>window.__mohrP=Date.now()</script>
 <div id="toastbox"></div>
@@ -19141,7 +19229,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.300";
+  var APP_VER = "v167.305";
 
   var AUTH_FN = "";
 
@@ -21771,48 +21859,33 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     '<svg role="img" aria-label="مُهر زامیاد" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><path id="sealT" d="M37,120 A83,83 0 0 1 203,120"/><path id="sealB" d="M30,120 A90,90 0 0 0 210,120"/><radialGradient id="sealD" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#1c4aa8"/><stop offset="1" stop-color="#0d2f7a"/></radialGradient></defs><path d="M227.0,121.9 L235.9,125.7 L234.2,140.2 L224.7,141.9 L223.9,145.7 L231.7,151.4 L226.9,165.1 L217.2,164.7 L215.6,168.1 L221.9,175.4 L214.2,187.8 L204.8,185.2 L202.4,188.2 L207.0,196.7 L196.7,207.0 L188.2,202.4 L185.2,204.8 L187.8,214.2 L175.4,221.9 L168.1,215.6 L164.7,217.2 L165.1,226.9 L151.4,231.7 L145.7,223.9 L141.9,224.7 L140.2,234.2 L125.7,235.9 L121.9,227.0 L118.1,227.0 L114.3,235.9 L99.8,234.2 L98.1,224.7 L94.3,223.9 L88.6,231.7 L74.9,226.9 L75.3,217.2 L71.9,215.6 L64.6,221.9 L52.2,214.2 L54.8,204.8 L51.8,202.4 L43.3,207.0 L33.0,196.7 L37.6,188.2 L35.2,185.2 L25.8,187.8 L18.1,175.4 L24.4,168.1 L22.8,164.7 L13.1,165.1 L8.3,151.4 L16.1,145.7 L15.3,141.9 L5.8,140.2 L4.1,125.7 L13.0,121.9 L13.0,118.1 L4.1,114.3 L5.8,99.8 L15.3,98.1 L16.1,94.3 L8.3,88.6 L13.1,74.9 L22.8,75.3 L24.4,71.9 L18.1,64.6 L25.8,52.2 L35.2,54.8 L37.6,51.8 L33.0,43.3 L43.3,33.0 L51.8,37.6 L54.8,35.2 L52.2,25.8 L64.6,18.1 L71.9,24.4 L75.3,22.8 L74.9,13.1 L88.6,8.3 L94.3,16.1 L98.1,15.3 L99.8,5.8 L114.3,4.1 L118.1,13.0 L121.9,13.0 L125.7,4.1 L140.2,5.8 L141.9,15.3 L145.7,16.1 L151.4,8.3 L165.1,13.1 L164.7,22.8 L168.1,24.4 L175.4,18.1 L187.8,25.8 L185.2,35.2 L188.2,37.6 L196.7,33.0 L207.0,43.3 L202.4,51.8 L204.8,54.8 L214.2,52.2 L221.9,64.6 L215.6,71.9 L217.2,75.3 L226.9,74.9 L231.7,88.6 L223.9,94.3 L224.7,98.1 L234.2,99.8 L235.9,114.3 L227.0,118.1Z" fill="#0d2f7a"/><circle cx="120" cy="120" r="104" fill="#ffffff"/><circle cx="120" cy="120" r="100" fill="none" stroke="#0d2f7a" stroke-width="1.6"/><circle cx="120" cy="120" r="70" fill="none" stroke="#0d2f7a" stroke-width="1.6"/><text font-family="Arial Black,Impact,sans-serif" font-size="19" font-weight="900" fill="#0d2f7a"><textPath href="#sealT" startOffset="50%" text-anchor="middle" textLength="118" lengthAdjust="spacing">ZAMYAD</textPath></text><text font-family="Arial,sans-serif" font-size="12.5" font-weight="800" fill="#0d2f7a" dy="-1"><textPath href="#sealB" startOffset="50%" text-anchor="middle" textLength="150" lengthAdjust="spacing">QUALITY AT SOURCE</textPath></text><g fill="#f2b01e"><path d="M26 114l6 6-6 6-6-6z"/><path d="M214 114l6 6-6 6-6-6z"/></g><circle cx="120" cy="120" r="67" fill="url(#sealD)"/><text x="120" y="100" text-anchor="middle" font-family="Vazirmatn,Tahoma,sans-serif" font-size="24" font-weight="900" fill="#f2b01e">زامیاد</text><text x="120" y="139" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="31" font-weight="900" fill="#fff" textLength="96" lengthAdjust="spacingAndGlyphs">MOHR</text><rect x="82" y="156" width="30" height="2.4" rx="1.2" fill="#f2b01e"/><rect x="128" y="156" width="30" height="2.4" rx="1.2" fill="#f2b01e"/><path d="M113.5 157l4.5 4.5 9-10" fill="none" stroke="#f2b01e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var THEME_OPTS = [
-    ["", "🌓", "خودکار"],
     ["light", "☀", "روشن"],
     ["dark", "🌙", "تاریک"],
   ];
 
-  var THM_OPEN = false;
+  // تا وقتی کاربر انتخاب نکرده، همان تم دستگاه نشان داده می‌شود
+  function themeIsDark() {
+    if (THEME) return THEME === "dark";
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
 
-  // یک دکمه‌ی گرد با نشان حالت فعلی؛ با لمس آن، سه حالت (خودکار/روشن/تاریک) باز می‌شود
   function themeButton(o) {
     return (
       '<button type="button" data-act="thmset" data-v="' +
       o[0] +
-      '" aria-label="' +
-      o[2] +
       '" aria-pressed="' +
-      (THEME === o[0]) +
-      '">' +
+      ((o[0] === "dark") === themeIsDark()) +
+      '"><i aria-hidden="true">' +
       o[1] +
+      "</i>" +
+      o[2] +
       "</button>"
     );
   }
+
+  // کلید دو‌گزینه‌ای روشن/تاریک؛ هر دو گزینه همیشه دیده می‌شوند
   function lgTheme() {
-    var cur = THEME_OPTS.filter(function (o) {
-      return o[0] === THEME;
-    })[0];
-    return (
-      '<div class="thm' +
-      (THM_OPEN ? " open" : "") +
-      '"><button type="button" class="thmcur" data-act="thmopen" aria-expanded="' +
-      THM_OPEN +
-      '" aria-label="حالت نمایش: ' +
-      cur[2] +
-      '">' +
-      cur[1] +
-      "</button>" +
-      (THM_OPEN
-        ? '<div class="thmopts" role="group" aria-label="حالت نمایش">' +
-          THEME_OPTS.map(themeButton).join("") +
-          "</div>"
-        : "") +
-      "</div>"
-    );
+    return '<div class="thm" role="group" aria-label="حالت نمایش">' + THEME_OPTS.map(themeButton).join("") + "</div>";
   }
 
   var LOGIN_VERSION_TEXT = "نسخه آزمایشی · " + APP_VER;
@@ -23813,13 +23886,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   }
 
   function clickPreferences(ev, el, a, id, d) {
-    if (a === "thmopen") {
-      THM_OPEN = !THM_OPEN;
-      render();
-      return true;
-    }
     if (a === "thmset") {
-      THM_OPEN = false;
       THEME = el.getAttribute("data-v") || "";
       try {
         localStorage.setItem("thm", THEME);
@@ -23875,6 +23942,10 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       return true;
     }
     if (a === "uadd") return navigation_uadd(ev, el, a, id, d);
+    if (a === "gbar") {
+      gbSet(id, !el.parentNode.open);
+      return true;
+    }
     if (a === "uopen") {
       S.uOpen = S.uOpen === id ? "" : id;
       return true;
@@ -52123,6 +52194,48 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
+  /* ── نوار گروه جمع‌شونده (مشترک بین صفحه‌های مدیریت و داشبورد مالک) ── */
+
+  var GB_OPEN = {}; // وضعیت باز/بسته‌ی هر نوار؛ در حافظه‌ی دستگاه می‌ماند
+
+  function gbIsOpen(id, byDefault) {
+    return id in GB_OPEN ? GB_OPEN[id] : byDefault;
+  }
+
+  function gbSet(id, open) {
+    GB_OPEN[id] = open;
+    try {
+      localStorage.setItem("gbo", JSON.stringify(GB_OPEN));
+    } catch (e) {}
+  }
+
+  /* o: id، icon (اختیاری)، title، count، body، open (حالت پیش‌فرض)، sub (زیرنوار)، nest (درونش نوار است)، force (همیشه باز) */
+  function groupBar(o) {
+    return (
+      '<details class="gbar' +
+      (o.sub ? " sub" : "") +
+      '" data-id="' +
+      esc(o.id) +
+      '" data-def="' +
+      (o.open ? 1 : 0) +
+      '"' +
+      (o.force || gbIsOpen(o.id, !!o.open) ? " open" : "") +
+      '><summary data-act="gbar" data-id="' +
+      esc(o.id) +
+      '">' +
+      (o.icon ? mgIcon(o.icon) : "") +
+      "<b>" +
+      o.title +
+      '</b><span class="gbn">' +
+      faDigits(o.count) +
+      '</span></summary><div class="gbb' +
+      (o.nest ? " nest" : "") +
+      '">' +
+      o.body +
+      "</div></details>"
+    );
+  }
+
   /* ── گروه‌ها و نوار بالا ── */
 
   var MGMT_VIEWS = ["admin", "lists", "smp", "archive", "qteam"];
@@ -52694,7 +52807,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       esc(u.name) +
       '</b><small class="num">' +
       esc(u.id) +
-      '</small></span><span class="mgpill">' +
+      '</small></span><span class="mgpill mgpos">' +
       esc(stationLabel(u)) +
       "</span>" +
       '</summary><div class="mgu-body">' +
@@ -52706,13 +52819,87 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
-  // گروه کاربران برای فهرست: سرپرست‌ها (نقش دلخواه)، مدیران و چکمن‌ها
+  // گروه‌های فهرست به ترتیب جایگاه شغلی: مدیران، سرپرست‌ها، چکمن‌ها
+  var USER_GROUPS = [
+    { key: "mgr", name: "مدیران", icon: "shield", open: true },
+    { key: "sup", name: "سرپرست‌ها", icon: "team", open: true },
+    { key: "chk", name: "چکمن‌ها و ایستگاه‌ها", icon: "users", open: false },
+  ];
+  var USER_STATION_ORDER = [
+    "chassis",
+    "trim",
+    "st4",
+    "st5",
+    "gas",
+    "mech",
+    "quality",
+    "roll",
+    "commercial",
+    "planning",
+  ];
+
+  // مدیر یعنی حساب مدیریتی یا نقش ساخته‌شده‌ای که سطحش «مدیریت» است
+  function isMgrLevel(u) {
+    return isMgrUser(u) || (isCustomRole(u) && roleLevel(roleDefOf(u)) === "mgr");
+  }
+
   function userGroupOf(u) {
-    return isCustomRole(u)
-      ? "سرپرست‌ها و نقش‌ها"
-      : isMgrUser(u)
-        ? "مدیران"
-        : "چکمن‌ها و ایستگاه‌ها";
+    if (isMgrLevel(u)) return USER_GROUPS[0];
+    return isCustomRole(u) ? USER_GROUPS[1] : USER_GROUPS[2];
+  }
+
+  // ترتیب مدیران: معاونت، مدیر، رییس، بقیه
+  function mgrRank(u) {
+    var t =
+      u.role === "prodmgr"
+        ? "معاون"
+        : isCustomRole(u)
+          ? roleSheetsTxt(u)
+          : u.mgrTitle || "مدیر";
+    if (/^معاون/.test(t)) return 0;
+    if (/^مدیر/.test(t)) return 1;
+    if (/^(رییس|رئیس)/.test(t)) return 2;
+    return 3;
+  }
+
+  function byMgrRank(a, b) {
+    return mgrRank(a) - mgrRank(b) || (a.id < b.id ? -1 : 1);
+  }
+
+  function stationRank(u) {
+    var i = USER_STATION_ORDER.indexOf(u.station === "engine" ? "chassis" : u.station);
+    return i < 0 ? USER_STATION_ORDER.length : i;
+  }
+
+  // چکمن‌ها: هر ایستگاه یک زیرنوار
+  function stationBars(list, force) {
+    var by = {};
+    var labels = [];
+    list
+      .slice()
+      .sort(function (a, b) {
+        return stationRank(a) - stationRank(b);
+      })
+      .forEach(function (u) {
+        var l = stationLabel(u);
+        if (!by[l]) {
+          by[l] = [];
+          labels.push(l);
+        }
+        by[l].push(u);
+      });
+    return labels
+      .map(function (l) {
+        return groupBar({
+          id: "u:chk:" + l,
+          title: esc(l),
+          count: by[l].length,
+          body: by[l].map(userRow).join(""),
+          sub: true,
+          force: force,
+        });
+      })
+      .join("");
   }
 
   function usersGrouped(us) {
@@ -52720,31 +52907,36 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       us = us.filter(function (u) {
         return stationLabel(u) === S.uFilter;
       });
-    var order = ["سرپرست‌ها و نقش‌ها", "مدیران", "چکمن‌ها و ایستگاه‌ها"];
+    var force = !!S.uFilter;
     var by = {};
     us.forEach(function (u) {
-      (by[userGroupOf(u)] = by[userGroupOf(u)] || []).push(u);
+      var g = userGroupOf(u).key;
+      (by[g] = by[g] || []).push(u);
     });
-    return order
-      .filter(function (g) {
-        return by[g];
-      })
+    if (by.mgr) by.mgr.sort(byMgrRank);
+    return USER_GROUPS.filter(function (g) {
+      return by[g.key];
+    })
       .map(function (g) {
-        return (
-          '<div class="mgugrp"><b class="hint">' +
-          g +
-          " (" +
-          faDigits(by[g].length) +
-          ")</b></div>" +
-          by[g].map(userRow).join("")
-        );
+        var list = by[g.key];
+        var chk = g.key === "chk";
+        return groupBar({
+          id: "u:" + g.key,
+          icon: g.icon,
+          title: g.name,
+          count: list.length,
+          open: g.open,
+          force: force,
+          nest: chk,
+          body: chk ? stationBars(list, force) : list.map(userRow).join(""),
+        });
       })
       .join("");
   }
 
   function usersList(us) {
     if (!us.length) return "";
-    return '<div id="mgulist" class="mgulist">' + usersGrouped(us) + "</div>";
+    return '<div id="mgulist" class="mgulist gblist">' + usersGrouped(us) + "</div>";
   }
 
   /* ── فرم‌های افزودن کاربر ── */
@@ -52811,9 +53003,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return (
       '<form data-form="adduser" class="mgform"><label class="f">نوع حساب<select class="in" id="ukind"><option value="">چکمن / ایستگاه</option><option value="mgr"' +
       (mgr ? " selected" : "") +
-      '>مدیریتی (داشبورد)</option><option value="role"' +
+      '>مدیر / معاونت / رییس (داشبورد)</option><option value="role"' +
       (S.ukind === "role" ? " selected" : "") +
-      '>نقش دلخواه (سرپرست و ...)</option></select></label><div class="mgrow"><label class="f">کد پرسنلی<input class="in num ltr" id="uc" inputmode="numeric" autocomplete="off"></label><label class="f">نام و نام خانوادگی<input class="in" id="un" autocomplete="off"></label></div>' +
+      '>سرپرست یا نقش دلخواه</option></select></label><div class="mgrow"><label class="f">کد پرسنلی<input class="in num ltr" id="uc" inputmode="numeric" autocomplete="off"></label><label class="f">نام و نام خانوادگی<input class="in" id="un" autocomplete="off"></label></div>' +
       (mgr
         ? mgrFields()
         : S.ukind === "role"
@@ -54327,6 +54519,45 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return '<div class="card"><p class="hint" style="margin:0">برای این نقش تبی فعال نشده است. با مدیر تماس بگیرید.</p></div>';
   }
 
+  /* سطح شغلی نقش: «مدیریت» (معاونت، مدیر، رییس) یا «سرپرست»؛ فقط برای دسته‌بندی و نمایش، دسترسی‌ها را عوض نمی‌کند */
+  var ROLE_LEVELS = [
+    ["sup", "سرپرست"],
+    ["mgr", "مدیریت"],
+  ];
+  var MGR_NAME_RE = /^(معاون|مدیر|رییس|رئیس)/;
+
+  // نقشی که سطحش ثبت نشده، از روی نامش حدس زده می‌شود
+  function roleLevel(r) {
+    if (r && r.level) return r.level;
+    return r && MGR_NAME_RE.test(r.name || "") ? "mgr" : "sup";
+  }
+
+  function roleLevelLabel(r) {
+    return ROLE_LEVELS.filter(function (o) {
+      return o[0] === roleLevel(r);
+    })[0][1];
+  }
+
+  function roleLevelSelect(id, cur) {
+    return (
+      '<label class="f">سطح<select class="in" id="' +
+      id +
+      '">' +
+      ROLE_LEVELS.map(function (o) {
+        return (
+          '<option value="' +
+          o[0] +
+          '"' +
+          (o[0] === cur ? " selected" : "") +
+          ">" +
+          o[1] +
+          "</option>"
+        );
+      }).join("") +
+      "</select></label>"
+    );
+  }
+
   function roleSheetsTxt(u) {
     var d = roleDefOf(u);
     return d ? d.name : "نقش حذف‌شده";
@@ -54415,6 +54646,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       '">' +
       areaOptions(r.scope) +
       "</select></label>" +
+      roleLevelSelect("rl_" + r.id, roleLevel(r)) +
       roleCpfUnitSelect("rc_" + r.id, r.cpfUnit) +
       "</div>" +
       rolePermRows("rp_" + r.id + "_", r.tabs) +
@@ -54441,6 +54673,8 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       '"><span class="mgu-main"><b>' +
       esc(r.name) +
       "</b><small>" +
+      roleLevelLabel(r) +
+      " · " +
       esc(area) +
       " · " +
       faDigits(perms) +
@@ -54480,6 +54714,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       '<details class="mgbulk mgroleadd"><summary class="btn mgadd">＋ نقش تازه</summary><form data-form="roleadd" class="mgform"><label class="f">نام نقش (مثلاً مدیر نقاشی)<input class="in" id="rnew" autocomplete="off" maxlength="40"></label><div class="mgrow"><label class="f">حوزه<select class="in" id="rnew_sc">' +
       areaOptions("all") +
       "</select></label>" +
+      roleLevelSelect("rnew_lv", "sup") +
       roleCpfUnitSelect("rnew_cu", "prod") +
       "</div>" +
       rolePermRows("rnp_", { dash: true, cpf: true }) +
@@ -54529,6 +54764,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       archived: r.archived,
       name: fieldValue("rn_" + r.id),
       scope: fieldValue("rs_" + r.id) || "all",
+      level: fieldValue("rl_" + r.id) === "mgr" ? "mgr" : "sup",
       cpfUnit: fieldValue("rc_" + r.id) === "qual" ? "qual" : "prod",
       tabs: tabs,
     };
@@ -54574,6 +54810,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
           id: "r" + Date.now().toString(36),
           name: name,
           scope: fieldValue("rnew_sc") || "all",
+          level: fieldValue("rnew_lv") === "mgr" ? "mgr" : "sup",
           cpfUnit: fieldValue("rnew_cu") === "qual" ? "qual" : "prod",
           tabs: newRoleTabs(),
         },
@@ -55907,6 +56144,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   try {
     THEME = localStorage.getItem("thm") || "";
+    GB_OPEN = JSON.parse(localStorage.getItem("gbo") || "{}");
   } catch (e) {}
 
   applyTheme();
@@ -56051,6 +56289,19 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
             !mq || norm(e.getAttribute("data-q")).indexOf(mq) >= 0
               ? ""
               : "none";
+        },
+      );
+      Array.prototype.forEach.call(
+        document.querySelectorAll("#mgulist .gbar"),
+        function (bar) {
+          var hit = !mq || bar.querySelector('.mgu:not([style*="none"])');
+          bar.style.display = hit ? "" : "none";
+          bar.open = mq
+            ? !!hit
+            : gbIsOpen(
+                bar.getAttribute("data-id"),
+                bar.getAttribute("data-def") === "1",
+              );
         },
       );
       return;
