@@ -1134,9 +1134,13 @@ li.fixedli small {
   color: var(--stamp);
 }
 /* v95 (شاسی): قاب ثابت هر مرحله؛ کل صفحه اسکرول نمی‌خورد و فقط فهرست‌های داخلی اسکرول می‌شوند */
-html:has(.stepbar.chs),
-body:has(.stepbar.chs) {
+/* قفل فقط وقتی قاب مرحله اولین بخش صفحه است؛ اگر بالای آن چیزی باشد (نوار آزمایشی، پیام، کارت جستجو) صفحه باید اسکرول شود */
+html:has(#app > .stepbar.chs:first-child),
+body:has(#app > .stepbar.chs:first-child) {
   overflow: hidden;
+}
+#app:has(> .stepbar.chs:not(:first-child)) {
+  padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
 }
 body:has(.stepbar.chs) .botspace {
   display: none;
@@ -1163,6 +1167,7 @@ body:has(.stepbar.chs) .botspace {
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  padding-bottom: 44px;
 }
 .stepbar.chs > .stepcur.fillc {
   overflow: hidden;
@@ -6194,7 +6199,10 @@ body:has(#app[data-ce-design]:not([data-ce-design=""]) > .stepbar) {
 }
 #app[data-ce-design]:not([data-ce-design=""]) > p.hint:last-child {
   font-size: 11px;
-  margin: 0 !important;
+  margin: auto 0 0 !important;
+  padding-top: 12px;
+  align-self: stretch;
+  text-align: center;
   color: var(--muted);
 }
 #app[data-ce-design]:not([data-ce-design=""]) .donescr {
@@ -7884,42 +7892,39 @@ body:has(.lgp) {
   line-height: 1.6;
 }
 
-/* کلید تم: نوار دو‌گزینه‌ای «روشن | تاریک»؛ گزینه‌ی فعلی سفید است */
+/* کلید تم: فقط آیکون؛ بسته یک دایره‌ی حالت فعلی، باز دو دایره (خورشید روی روشن، ماه روی شب) */
 :is(.lgp, .lgs) .thm {
   position: fixed;
   z-index: 4;
   top: calc(env(safe-area-inset-top, 0px) + 10px);
   left: 10px;
   display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid #ffffff88;
-  background: #0a2e72b3;
-  backdrop-filter: blur(6px);
+  gap: 8px;
 }
 :is(.lgp, .lgs) .thm button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 800;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ffffffcc;
+  box-shadow: 0 2px 10px #0a1a4066;
   cursor: pointer;
 }
-:is(.lgp, .lgs) .thm button i {
-  font-style: normal;
-  font-size: 16px;
+:is(.lgp, .lgs) .thm button svg {
+  width: 26px;
+  height: 26px;
+}
+:is(.lgp, .lgs) .thm .thm-light {
+  background: #fff8e1;
+}
+:is(.lgp, .lgs) .thm .thm-dark {
+  background: #0c1a3d;
 }
 :is(.lgp, .lgs) .thm button[aria-pressed="true"] {
-  background: #fff;
-  color: #0a2e72;
+  border-color: #f2b01e;
+  box-shadow: 0 0 0 3px #f2b01e66, 0 2px 10px #0a1a4066;
 }
 
 /* فراموشی رمز: کارت هم‌سبک کارت ورود روی همان پوستر */
@@ -17965,11 +17970,6 @@ html #app[data-ce-design=""] .top.otop {
   box-shadow: 0 10px 28px #00000047;
 }
 html #app[data-ce-design=""] .otop .orow { display: flex; align-items: center; gap: 12px; min-width: 0; }
-html #app[data-ce-design=""] .otop .oav {
-  flex: none; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
-  background: linear-gradient(145deg, #d9b45f, #b8923c); color: #0a1b2d; font-size: 22px; font-weight: 800;
-  box-shadow: 0 4px 14px #b8923c59;
-}
 html #app[data-ce-design=""] .otop .oid { flex: 1; min-width: 0; display: grid; gap: 1px; }
 html #app[data-ce-design=""] .otop .oid .brand { display: flex; align-items: center; gap: 6px; justify-content: flex-start; }
 html #app[data-ce-design=""] .otop .oid h1 { font-size: 12.5px; font-weight: 700; color: #d9b45f; }
@@ -18021,6 +18021,25 @@ html #app[data-ce-design=""] .otop .oid .proto { flex: none; overflow: visible; 
   }
   html #app[data-ce-design=""] .otop .osearch { max-width: 560px; width: 100%; margin-inline: auto; }
   html #app[data-ce-design=""] .otop .odt { grid-template-columns: auto auto; }
+}
+
+/* نوار سبک: همان طرح، بدون جست‌وجو و تاریخ؛ در دسکتاپ هویت و دکمه‌ها در یک ردیف */
+@media (min-width: 900px) {
+  html #app[data-ce-design=""] .top.otop.olite {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 899px) { html #app[data-ce-design=""] .otop.olite .opills { grid-column: 1 / -1; } }
+
+/* نویسنده‌ی صفحه (A.B) همیشه ته صفحه است، حتی وقتی محتوا کوتاه است */
+#app:has(> .credit) {
+  min-height: calc(100dvh - 56px);
+}
+#app > .credit {
+  align-self: stretch;
+  margin: auto 0 0;
+  padding-top: 12px;
+  text-align: center;
 }
 /* v167.298 — صفحه‌ی «تأیید نهایی شد» (کلاس dn): رنگ‌های صفحه‌ی بازدید چکمن
    نوار بالا (بازرس، تاریخ، ساعت)، کارت مشخصات شش‌خانه، شمارنده‌ها و بخش‌ها در یک فهرست که ارتفاع صفحه را پر می‌کند.
@@ -18595,12 +18614,12 @@ html[data-theme="dark"] #app[data-ce-design]:not([data-ce-design=""]) > .top {
 }
 /* نوار گروه جمع‌شونده (مشترک مدیریت و داشبورد مالک) و برچسب هم‌اندازه‌ی سمت */
 .gbar {
-  margin: 10px 0;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
+  margin: 8px 0;
 }
 .gbar > summary {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -18645,12 +18664,8 @@ html[data-theme="dark"] #app[data-ce-design]:not([data-ce-design=""]) > .top {
 .gbar[open] > summary::after {
   transform: rotate(-135deg);
 }
-.gbar[open] > summary {
-  border-bottom: 1px dashed var(--line);
-}
 .gbar.sub {
-  margin: 8px 0;
-  background: var(--surface-2);
+  margin: 6px 0;
 }
 .gbar.sub > summary {
   min-height: 46px;
@@ -18659,7 +18674,11 @@ html[data-theme="dark"] #app[data-ce-design]:not([data-ce-design=""]) > .top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  padding: 10px 12px 12px;
+  align-items: start;
+  padding: 8px 0 4px;
+}
+.gbb > .mgu[open] {
+  grid-column: 1 / -1;
 }
 .gbb .mgu {
   margin-bottom: 0;
@@ -18700,6 +18719,282 @@ html[data-theme="dark"] #app[data-ce-design]:not([data-ce-design=""]) > .top {
 /* داخل زیرنوار ایستگاه، نام ایستگاه در عنوان نوار است و در هر ردیف تکرار نمی‌شود */
 .gbar.sub .mgpos {
   display: none;
+}
+
+/* کارتِ صفحه‌ای که نوار دارد: فقط یک لبه (لبه‌ی خود ردیف‌ها)؛ بدون کادر تو در تو */
+.mgpage .card:has(.gbar) {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+}
+.mgpage .card:has(.gbar) > .mgch {
+  padding-inline: 4px;
+}
+/* v167.310 — بخش «حفاظت از مشتری» در پرونده‌ی خودرو: نوار خلاصه، کادر هر فرم، امضاها کنار اطلاعات */
+.cpfcarcard .cpfsum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.cpfcar {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.cpfcar.late {
+  border-color: var(--open);
+}
+.cpfch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.cpfcb {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.cpfci,
+.cpfcs {
+  min-width: 0;
+  padding: 12px 14px;
+}
+.cpfcs {
+  border-inline-start: 1px solid var(--line);
+}
+#app .cpfcarcard .cpfcs .it,
+#app .cpfcarcard .cpfcs .it.ok {
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#app .cpfcarcard .cpfcs .it:last-child {
+  border-bottom: 0;
+}
+.cpfci > .btn {
+  margin-top: 10px;
+}
+@media (max-width: 699px) {
+  .cpfcb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cpfcs {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+#app .cpfcarcard .fxmeta {
+  flex-direction: column;
+  gap: 2px;
+}
+/* شماره‌ی خودرو لمس‌شدنی در فرم و نمونه */
+.carlinks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+button.carlink {
+  font: inherit;
+  font-weight: 700;
+  padding: 2px 10px;
+  border: 1px solid var(--stamp);
+  border-radius: 8px;
+  background: var(--stamp-soft);
+  color: var(--stamp);
+  cursor: pointer;
+}
+/* رویدادها */
+#app .cpfev {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+#app .cpfev:last-child {
+  border-bottom: 0;
+}
+#app .cpfev .chip {
+  grid-row: span 2;
+  align-self: start;
+  text-align: center;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+#app .cpfev .fxmeta {
+  flex-direction: row;
+}
+@media (max-width: 699px) {
+  #app .cpfev {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #app .cpfev .chip {
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+/* تیک‌های دسترسی مشاهده‌ی مدیر در جزئیات کاربر */
+#app .mgu-row label.chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+#app .mgu-row label.chk input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--stamp);
+}
+/* v167.310 — نوار بالای مدیر: سه گروه (هویت و وضعیت | جست‌وجو | تاریخ و دکمه‌ها) و فوتر نسخه */
+html #app[data-ce-design=""] .top.otop:not(.olite) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+}
+html #app[data-ce-design=""] .otop .ogr { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; }
+html #app[data-ce-design=""] .otop .ogl { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html #app[data-ce-design=""] .otop .ogl .odt { flex: 1; }
+html #app[data-ce-design=""] .otop .ogl :is(.menubtn, .obell) { margin: 0; }
+html #app[data-ce-design=""] .otop:not(.olite) .oid {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "lg t" "lg n";
+  column-gap: 12px; row-gap: 2px; align-items: center; flex: none;
+}
+html #app[data-ce-design=""] .otop .olg {
+  grid-area: lg; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+  background: linear-gradient(145deg, #f1cf7a, #c99a36); color: #12294a; font-size: 26px; font-weight: 800;
+  box-shadow: 0 2px 6px #00000040;
+}
+html #app[data-ce-design=""] .otop:not(.olite) .oid h1 { grid-area: t; margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; color: #fff; }
+html #app[data-ce-design=""] .otop:not(.olite) .onm { grid-area: n; font-size: 14px; font-weight: 600; color: #ffffffc7; line-height: 1.3; }
+html #app[data-ce-design=""] .otop .odt { display: flex; gap: 8px; }
+html #app[data-ce-design=""] .otop .odt > div { flex: 1; min-width: 0; padding: 7px 12px; border-radius: 14px; text-align: center; }
+html #app[data-ce-design=""] .otop .odt small { font-size: 12px; }
+html #app[data-ce-design=""] .otop .odt b { display: block; margin-top: 1px; font-size: 17px; font-weight: 800; }
+html #app[data-ce-design=""] .otop .sync.st {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; white-space: nowrap;
+  background: #ffffff14; border: 1px solid #ffffff2e; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+}
+html #app[data-ce-design=""] .otop .sync.st i { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 3px #f59e0b40; }
+html #app[data-ce-design=""] .otop .sync.st.on i { background: #22c55e; box-shadow: 0 0 0 3px #22c55e40; }
+html #app[data-ce-design=""] .otop:not(.olite) .osearch { width: 100%; max-width: none; margin: 0; }
+
+@media (min-width: 900px) {
+  html #app[data-ce-design=""] .top.otop:not(.olite) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px) minmax(0, 1fr);
+    gap: 16px; padding: 14px 20px;
+  }
+  html #app[data-ce-design=""] .otop:not(.olite) .ogr { justify-content: flex-start; gap: 22px; }
+  html #app[data-ce-design=""] .otop:not(.olite) .ogl { justify-content: flex-end; }
+  html #app[data-ce-design=""] .otop .ogl .odt { flex: none; }
+  html #app[data-ce-design=""] .otop .odt > div { min-width: 104px; padding: 8px 16px; }
+  html #app[data-ce-design=""] .otop .odt b { font-size: 18px; }
+  html #app[data-ce-design=""] .otop .osearch { max-width: none; }
+}
+
+/* فوتر: نسخه‌ی آزمایشی و A.B زیر آن، وسط‌چین */
+#app > .credit { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+#app > .credit .fver { font-size: 13px; font-weight: 600; cursor: default; user-select: none; }
+#app > .credit b { font-size: 13px; }
+
+/* داشبورد هم‌رنگ مدیریت: بدون قاب بیرونی، کادرها تا لبه‌ی صفحه، کارت‌های بخش با خط طلایی */
+html #app[data-ce-design=""] .mohr-cmd { background: transparent; padding: 0; border-radius: 0; }
+html #app[data-ce-design=""] .mohr-cmd .cmd-modes { background: none; border: 0; box-shadow: none; padding: 0; gap: 10px; }
+html #app[data-ce-design=""] .mohr-cmd .cmd-mode {
+  background: var(--card, #fff); color: #172f4c; border: 1px solid #d6dfe9; border-radius: 14px;
+  box-shadow: inset 0 -3px 0 #d9b45f;
+}
+html #app[data-ce-design=""] .mohr-cmd .cmd-mode > :is(span, b, small) { color: inherit; }
+html #app[data-ce-design=""] .mohr-cmd .cmd-mode[aria-pressed="true"] {
+  background: linear-gradient(135deg, #0f2f50, #1b2a48); color: #fff; border-color: #d9b45f;
+}
+html[data-theme="dark"] #app[data-ce-design=""] .mohr-cmd .cmd-mode:not([aria-pressed="true"]) {
+  background: #1d2c43; color: #edf4ff; border-color: #405570;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #app[data-ce-design=""] .mohr-cmd .cmd-mode:not([aria-pressed="true"]) {
+    background: #1d2c43; color: #edf4ff; border-color: #405570;
+  }
+}
+@media (max-width: 699px) {
+  html #app[data-ce-design=""] .mohr-cmd { padding-inline: 16px; }
+}
+@media (max-width: 480px) {
+}
+@media (max-width: 480px) {
+  html #app[data-ce-design=""] .mohr-cmd .cmd-brand .cmd-art { display: none; }
+}
+/* v167.310 — ایستگاه PDI */
+#app .pdiit { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #d6dfe9; }
+#app .pdiit:first-of-type { border-top: 0; }
+#app .pdiit > span:first-child { min-width: 0; flex: 1; font-weight: 600; }
+#app .pdiit .chips { flex: none; display: flex; gap: 8px; }
+#app .pdinote { margin-top: 10px; }
+#app .pdinote .btn { width: auto; margin-top: 8px; }
+#app .pdinote .f { margin-top: 8px; }
+#app .card .chips + .fxmeta, #app .card .row + h2 { margin-top: 8px; }
+@media (max-width: 699px) {
+  #app .pdi-opt { display: none; }
+}
+#app .card .btn[data-act="pdiplace"][aria-pressed="true"] { background: #173b60; color: #fff; border-color: #d9b45f; box-shadow: inset 0 -3px 0 #d9b45f; }
+#app .pdiit .btn[data-v="ok"][aria-pressed="true"] { background: #1f7a45; color: #fff; border-color: #1f7a45; }
+#app .pdiit .btn[data-v="ng"][aria-pressed="true"] { background: #b3261e; color: #fff; border-color: #b3261e; }
+#app .pdiit .btn[disabled] { opacity: 0.75; }
+/* v167.310 — صفحه‌ی شروع بازدید چکمن شاسی با پالت مدیریت (سرمه‌ای و طلایی) */
+html #app[data-chome="1"] .top.otop.cbar { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 14px 20px; }
+html #app[data-chome="1"] .cbar .ogl { display: flex; align-items: center; gap: 10px; justify-content: flex-end; min-width: 0; }
+html #app[data-chome="1"] .cbar .odt { display: flex; gap: 10px; flex: none; }
+html #app[data-chome="1"] .cbar .odt > div,
+html #app[data-chome="1"] .cbar .menubtn {
+  box-sizing: border-box; flex: 0 0 104px; width: 104px; min-width: 0; max-width: 104px; height: 58px;
+  margin: 0; padding: 8px 10px; border-radius: 14px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; text-align: center;
+}
+html #app[data-chome="1"] .cbar .menubtn { background: #ffffff1a; border: 0; color: #fff; font-size: 24px; font-weight: 800; line-height: 1; padding-bottom: 14px; }
+html #app[data-chome="1"] .cbar .odt > .sync.st.cbox {
+  display: block; background: #ffffff14; border: 0; color: #fff; font-size: 16px; font-weight: 800;
+  line-height: 1.5; white-space: nowrap; cursor: pointer; padding: 9px 4px 0; border-radius: 14px;
+}
+html #app[data-chome="1"] .cbar .sync.st.cbox::before { content: "وضعیت"; display: block; font-size: 12px; font-weight: 400; color: #ffffffa8; line-height: 1.3; }
+html #app[data-chome="1"] .cbar .sync.st.cbox i { display: inline-block; vertical-align: middle; margin-inline-end: 7px; }
+html #app[data-chome="1"] .scopebar { display: block; background: none; border: 0; box-shadow: none; padding: 0; margin: 12px 0; }
+html #app[data-chome="1"] .scopebar .hint { margin: 0 0 8px; font-weight: 600; }
+html #app[data-chome="1"] .scopebar .pickgrp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+html #app[data-chome="1"] .scopebar .pickgrp .btn {
+  background: var(--card, #fff); border: 1px solid #d6dfe9; border-radius: 14px; box-shadow: inset 0 -3px 0 #d9b45f;
+  color: #172f4c; font-weight: 700; font-size: 15px; min-height: 50px;
+}
+html #app[data-chome="1"] .scopebar .pickgrp .btn[aria-pressed="true"] { background: linear-gradient(135deg, #f1cf7a, #d9b45f); color: #11243b; border-color: #b8923a; box-shadow: 0 0 0 2px #11243b33, inset 0 -3px 0 #b8923a; }
+html #app[data-chome="1"] .ce-search-card { border-bottom: 3px solid #d9b45f; }
+html #app[data-chome="1"] .ce-search-card .btn.primary { background: linear-gradient(135deg, #0f2f50, #1b2a48); color: #f1cf7a; border: 1px solid #d9b45f; }
+html #app[data-chome="1"] .ce-search-card .btn:not(.primary) { background: var(--card, #fff); color: #172f4c; border: 1px solid #d6dfe9; }
+html[data-theme="dark"] #app[data-chome="1"] .ce-search-card .btn.primary { background: linear-gradient(135deg, #12365a, #1b2a48); color: #f1cf7a; border-color: #d9b45f; opacity: 1; }
+html[data-theme="dark"] #app[data-chome="1"] .scopebar .pickgrp .btn:not([aria-pressed="true"]),
+html[data-theme="dark"] #app[data-chome="1"] .ce-search-card .btn:not(.primary) { background: #1d2c43; color: #edf4ff; border-color: #405570; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #app[data-chome="1"] .ce-search-card .btn.primary { background: linear-gradient(135deg, #12365a, #1b2a48); color: #f1cf7a; border-color: #d9b45f; opacity: 1; }
+  html:not([data-theme="light"]) #app[data-chome="1"] .scopebar .pickgrp .btn:not([aria-pressed="true"]),
+  html:not([data-theme="light"]) #app[data-chome="1"] .ce-search-card .btn:not(.primary) { background: #1d2c43; color: #edf4ff; border-color: #405570; }
+}
+@media (max-width: 699px) {
+  html #app[data-chome="1"] .top.otop.cbar { grid-template-columns: 1fr; }
+  html #app[data-chome="1"] .cbar .ogl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  html #app[data-chome="1"] .cbar .odt { display: contents; }
+  html #app[data-chome="1"] .cbar .odt > div,
+  html #app[data-chome="1"] .cbar .menubtn { flex: none; width: auto; max-width: none; height: 58px !important; min-height: 58px !important; }
+  html #app[data-chome="1"] .cbar .odt b { font-size: 14px; }
 }
 </style>
 <script>window.__mohrP=Date.now()</script>
@@ -19229,7 +19524,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.305";
+  var APP_VER = "v167.310";
 
   var AUTH_FN = "";
 
@@ -19359,18 +19654,12 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return fnum(s).replace(/\s+/g, "");
   }
 
-  var fmtDateTime = new Intl.DateTimeFormat("fa-IR", {
-    dateStyle: "short",
-    timeStyle: "short",
-    timeZone: "Asia/Tehran",
-  });
-
   /* ── تاریخ و ساعت ── */
 
   // تاریخ و ساعت را به شکل خوانا (شمسی) نشان می‌دهد.
   function when(iso) {
     try {
-      return iso ? fmtDateTime.format(new Date(iso)) : "";
+      return iso ? dateOnly(iso) + "، " + timeHM(iso) : "";
     } catch (e) {
       return "";
     }
@@ -19389,8 +19678,11 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     }
   }
 
+  // ساعت همیشه دو رقمی و ۲۴ ساعته (۰۸:۰۵)
   var fmtT = new Intl.DateTimeFormat("fa-IR", {
-    timeStyle: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
     timeZone: "Asia/Tehran",
   });
 
@@ -20628,7 +20920,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       S.user &&
       (S.user.id === "owner" ||
         S.user.role === "prodmgr" ||
-        ["commercial", "quality", "planning"].indexOf(S.user.station) >= 0);
+        ["commercial", "quality", "planning", "pdi"].indexOf(S.user.station) >= 0);
     var fin = S.user && (S.user.station === "st4" || S.user.station === "st5");
     return mg ? +W.mgr || 30 : +W.chk || (fin ? 2 : 1);
   }
@@ -21530,7 +21822,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   function landingTab(u) {
     return u.station === "commercial"
       ? "car"
-      : isCustomRole(u)
+      : u.station === "pdi"
+        ? "pdi"
+        : isCustomRole(u)
         ? firstRoleTab()
         : isMgrUser(u)
           ? "dash"
@@ -21858,10 +22152,14 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   var LG_SEAL =
     '<svg role="img" aria-label="مُهر زامیاد" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><path id="sealT" d="M37,120 A83,83 0 0 1 203,120"/><path id="sealB" d="M30,120 A90,90 0 0 0 210,120"/><radialGradient id="sealD" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#1c4aa8"/><stop offset="1" stop-color="#0d2f7a"/></radialGradient></defs><path d="M227.0,121.9 L235.9,125.7 L234.2,140.2 L224.7,141.9 L223.9,145.7 L231.7,151.4 L226.9,165.1 L217.2,164.7 L215.6,168.1 L221.9,175.4 L214.2,187.8 L204.8,185.2 L202.4,188.2 L207.0,196.7 L196.7,207.0 L188.2,202.4 L185.2,204.8 L187.8,214.2 L175.4,221.9 L168.1,215.6 L164.7,217.2 L165.1,226.9 L151.4,231.7 L145.7,223.9 L141.9,224.7 L140.2,234.2 L125.7,235.9 L121.9,227.0 L118.1,227.0 L114.3,235.9 L99.8,234.2 L98.1,224.7 L94.3,223.9 L88.6,231.7 L74.9,226.9 L75.3,217.2 L71.9,215.6 L64.6,221.9 L52.2,214.2 L54.8,204.8 L51.8,202.4 L43.3,207.0 L33.0,196.7 L37.6,188.2 L35.2,185.2 L25.8,187.8 L18.1,175.4 L24.4,168.1 L22.8,164.7 L13.1,165.1 L8.3,151.4 L16.1,145.7 L15.3,141.9 L5.8,140.2 L4.1,125.7 L13.0,121.9 L13.0,118.1 L4.1,114.3 L5.8,99.8 L15.3,98.1 L16.1,94.3 L8.3,88.6 L13.1,74.9 L22.8,75.3 L24.4,71.9 L18.1,64.6 L25.8,52.2 L35.2,54.8 L37.6,51.8 L33.0,43.3 L43.3,33.0 L51.8,37.6 L54.8,35.2 L52.2,25.8 L64.6,18.1 L71.9,24.4 L75.3,22.8 L74.9,13.1 L88.6,8.3 L94.3,16.1 L98.1,15.3 L99.8,5.8 L114.3,4.1 L118.1,13.0 L121.9,13.0 L125.7,4.1 L140.2,5.8 L141.9,15.3 L145.7,16.1 L151.4,8.3 L165.1,13.1 L164.7,22.8 L168.1,24.4 L175.4,18.1 L187.8,25.8 L185.2,35.2 L188.2,37.6 L196.7,33.0 L207.0,43.3 L202.4,51.8 L204.8,54.8 L214.2,52.2 L221.9,64.6 L215.6,71.9 L217.2,75.3 L226.9,74.9 L231.7,88.6 L223.9,94.3 L224.7,98.1 L234.2,99.8 L235.9,114.3 L227.0,118.1Z" fill="#0d2f7a"/><circle cx="120" cy="120" r="104" fill="#ffffff"/><circle cx="120" cy="120" r="100" fill="none" stroke="#0d2f7a" stroke-width="1.6"/><circle cx="120" cy="120" r="70" fill="none" stroke="#0d2f7a" stroke-width="1.6"/><text font-family="Arial Black,Impact,sans-serif" font-size="19" font-weight="900" fill="#0d2f7a"><textPath href="#sealT" startOffset="50%" text-anchor="middle" textLength="118" lengthAdjust="spacing">ZAMYAD</textPath></text><text font-family="Arial,sans-serif" font-size="12.5" font-weight="800" fill="#0d2f7a" dy="-1"><textPath href="#sealB" startOffset="50%" text-anchor="middle" textLength="150" lengthAdjust="spacing">QUALITY AT SOURCE</textPath></text><g fill="#f2b01e"><path d="M26 114l6 6-6 6-6-6z"/><path d="M214 114l6 6-6 6-6-6z"/></g><circle cx="120" cy="120" r="67" fill="url(#sealD)"/><text x="120" y="100" text-anchor="middle" font-family="Vazirmatn,Tahoma,sans-serif" font-size="24" font-weight="900" fill="#f2b01e">زامیاد</text><text x="120" y="139" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="31" font-weight="900" fill="#fff" textLength="96" lengthAdjust="spacingAndGlyphs">MOHR</text><rect x="82" y="156" width="30" height="2.4" rx="1.2" fill="#f2b01e"/><rect x="128" y="156" width="30" height="2.4" rx="1.2" fill="#f2b01e"/><path d="M113.5 157l4.5 4.5 9-10" fill="none" stroke="#f2b01e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  var THEME_OPTS = [
-    ["light", "☀", "روشن"],
-    ["dark", "🌙", "تاریک"],
-  ];
+  var THEME_ICONS = {
+    light:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="#f5b800"/><g stroke="#f5b800" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></g></svg>',
+    dark:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="#dfe6ff"/><circle cx="17.5" cy="5.5" r="1" fill="#dfe6ff"/><circle cx="20.5" cy="9" r=".7" fill="#dfe6ff"/></svg>',
+  };
+  var THEME_NAMES = { light: "روشن", dark: "تاریک" };
+  var THM_OPEN = false;
 
   // تا وقتی کاربر انتخاب نکرده، همان تم دستگاه نشان داده می‌شود
   function themeIsDark() {
@@ -21869,23 +22167,31 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
 
-  function themeButton(o) {
+  function themeButton(v, act) {
     return (
-      '<button type="button" data-act="thmset" data-v="' +
-      o[0] +
-      '" aria-pressed="' +
-      ((o[0] === "dark") === themeIsDark()) +
-      '"><i aria-hidden="true">' +
-      o[1] +
-      "</i>" +
-      o[2] +
+      '<button type="button" class="thm-' +
+      v +
+      '" data-act="' +
+      act +
+      '" data-v="' +
+      v +
+      '" aria-label="' +
+      THEME_NAMES[v] +
+      '"' +
+      (act === "thmset" && (v === "dark") === themeIsDark() ? ' aria-pressed="true"' : "") +
+      ">" +
+      THEME_ICONS[v] +
       "</button>"
     );
   }
 
-  // کلید دو‌گزینه‌ای روشن/تاریک؛ هر دو گزینه همیشه دیده می‌شوند
+  // بسته: فقط آیکون حالت فعلی؛ با لمس آن، هر دو آیکون دیده می‌شوند و یکی انتخاب می‌شود
   function lgTheme() {
-    return '<div class="thm" role="group" aria-label="حالت نمایش">' + THEME_OPTS.map(themeButton).join("") + "</div>";
+    var cur = themeIsDark() ? "dark" : "light";
+    var inner = THM_OPEN
+      ? themeButton("light", "thmset") + themeButton("dark", "thmset")
+      : themeButton(cur, "thmopen");
+    return '<div class="thm" role="group" aria-label="حالت نمایش">' + inner + "</div>";
   }
 
   var LOGIN_VERSION_TEXT = "نسخه آزمایشی · " + APP_VER;
@@ -22434,7 +22740,13 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     S.doneScr = null;
     S.key = "";
     S.tab =
-      id === "commercial" ? "car" : id === "planning" ? "stop" : "inspect";
+      id === "commercial"
+        ? "car"
+        : id === "planning"
+          ? "stop"
+          : id === "pdi"
+            ? "pdi"
+            : "inspect";
     S.searchErr = "";
     S.formErr = "";
     S.editing = null;
@@ -23070,8 +23382,14 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   function syncRefresh() {
     var chips = document.querySelectorAll(".sync");
     for (var i = 0; i < chips.length; i++) {
-      chips[i].className = ("sync " + syncClass()).trim();
-      chips[i].innerHTML = "<i></i>" + syncText();
+      var short = chips[i].classList.contains("st");
+      var on = syncClass() === "";
+      if (short) {
+        chips[i].classList.toggle("on", on);
+        chips[i].classList.toggle("off", !on);
+      } else chips[i].className = ("sync " + syncClass()).trim();
+      chips[i].title = syncText();
+      chips[i].innerHTML = "<i></i>" + (short ? (on ? "آنلاین" : "آفلاین") : syncText());
     }
   }
 
@@ -23143,12 +23461,45 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   }
 
   // عنوان نوار بالا در تب‌های مدیریتی؛ بقیه‌ی تب‌ها «ثبت عیوب چکمن» می‌مانند.
-  var TAB_TITLES = { admin: "مدیریت مُهر", dash: "داشبورد مُهر" };
+  var TAB_TITLES = {
+    admin: "مدیریت مُهر",
+    dash: "داشبورد مُهر",
+    inspect: "بازدید",
+    list: "همه بازدیدها",
+    short: "کسری‌های باز",
+    report: "گزارش",
+    car: "پرونده خودرو",
+    smp: "نمونه‌زنی",
+    cpf: "حفاظت از مشتری",
+    stop: "توقف خط",
+    psh: "کسری برنامه‌ریزی",
+    archive: "بایگانی",
+    lists: "فهرست‌ها",
+  };
 
   // مدیر برنامه در زیرصفحه‌های مدیریت (فهرست‌ها، نمونه‌زنی، بایگانی، تیم کیفیت) هم عنوان مدیریت را می‌بیند.
   function barTitle() {
     if (ownerHome() && MGMT_VIEWS.indexOf(S.tab) >= 0) return TAB_TITLES.admin;
     return TAB_TITLES[S.tab] || "ثبت عیوب چکمن";
+  }
+
+  // ته همه‌ی صفحه‌ها: نسخه‌ی آزمایشی و نویسنده؛ سه لمس پشت‌سرهم روی نسخه، «حالت آزمایشی» مدیر را باز/بسته می‌کند
+  function pageFooter() {
+    return (
+      '<p class="hint credit"><span class="fver" data-act="vertap">نسخه آزمایشی <bdi class="num">' +
+      APP_VER + "</bdi></span><b>A.B</b></p>"
+    );
+  }
+
+  var VER_TAPS = { n: 0, t: 0 };
+  function versionTap() {
+    var now = Date.now();
+    VER_TAPS.n = now - VER_TAPS.t < 1500 ? VER_TAPS.n + 1 : 1;
+    VER_TAPS.t = now;
+    if (VER_TAPS.n < 3 || !S.user || S.user.id !== "owner") return;
+    VER_TAPS.n = 0;
+    S.tbOpen = !S.tbOpen;
+    render();
   }
 
   // نوار بالای برنامه: نام برنامه، منو، کاربر و وضعیت همگام‌سازی.
@@ -23157,9 +23508,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return (
       '<div class="top"><div class="brand"><h1>' +
       barTitle() +
-      '</h1><span class="proto"><span class="pw">نسخه آزمایشی · </span>' +
-      APP_VER +
-      "</span>" +
+      "</h1>" +
       (u
         ? '<button class="btn sm menubtn" data-act="menu" aria-expanded="' +
           !!S.menu +
@@ -23209,6 +23558,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       "roll",
       "quality",
       "commercial",
+      "pdi",
       "planning",
     ].forEach(function (k) {
       h +=
@@ -23504,6 +23854,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   // تب نمونه‌ها برای مالک.
   function smpOwnerTab() {
+    if (!sysOn("smp")) return "";
     var on = S.tab === "smp" || (S.tab === "admin" && S.adm === "smp");
     return (
       '<button class="tab" role="tab" data-act="mg" data-t="smp" aria-selected="' +
@@ -23530,8 +23881,9 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       ) +
       tabBtn("report", "گزارش") +
       tabBtn("car", "پرونده خودرو") +
+      pdiTab() +
       tabBtn("dash", "داشبورد") +
-      tabBtn("admin", mgIcon("sliders") + "مدیریت") +
+      tabBtn("admin", "مدیریت") +
       smpOwnerTab() +
       corrPendTab() +
       "</div>"
@@ -23560,10 +23912,14 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       return (
         '<div class="tabs main" role="tablist">' +
         stopTab() +
-        (isMgrUser(S.user) ? cpfTab() : pshTab()) +
+        (isMgrUser(S.user) ? (cpfAllowed() ? cpfTab() : "") : pshTab()) +
         shortTab() +
+        smpTab() +
+        (isMgrUser(S.user) ? pdiTab() : "") +
         "</div>"
       );
+    if (S.user && S.user.station === "pdi" && !isCustomRole(S.user))
+      return '<div class="tabs main" role="tablist">' + pdiTab() + "</div>";
     return (
       '<div class="tabs main" role="tablist"><button class="tab" role="tab" data-act="tab" data-t="inspect" aria-selected="' +
       (S.tab === "inspect") +
@@ -23587,7 +23943,8 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
             ? '<button class="tab" role="tab" data-act="tab" data-t="archive" aria-selected="' +
               (S.tab === "archive") +
               '">بایگانی</button>'
-            : "")
+            : "") +
+          (S.user.station === "commercial" ? pdiTab() : "")
         : "") +
       corrPendTab() +
       (canQTeam() && !S.isOwner ? tabBtn("qteam", "تیم کیفیت") : "") +
@@ -23644,6 +24001,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     if (t === "stop" && (canStop() || isMgrUser(S.user))) return stopView();
     if (t === "psh" && canPlanShort()) return pshView();
     if (t === "cpf" && cpfAllowed()) return cpfView();
+    if (t === "pdi" && pdiAllowed()) return pdiView();
     if (t === "short" && canShort()) return shortView() + pshOpenCard();
     if (t === "report" && (isCom() || rolePerm("report"))) return reportView();
     if (t === "archive" && isCom() && archiveViewAllowed())
@@ -23672,7 +24030,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       return inspView() + botBar(fd);
     }
     if (!S.user) return lgPage();
-    var h = (ownerBar() ? ownerTopBar() : topBar()) + offPanel();
+    var h = pageTopBar() + offPanel();
     if (
       S.user &&
       S.pwOpen &&
@@ -23680,8 +24038,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       S.user.station === "chassis"
     )
       h += pwCard();
-    var credit =
-      '<p class="hint" style="text-align:center;margin-top:8px">A.B</p>';
+    var credit = pageFooter();
     if (!S.user) return h + loginView() + credit;
     h += tabsBar() + cpfReminderBar() + cmdFollowMineBar();
     // مدیر در حالت آزمایشی بخش را از «حالت آزمایشی» می‌زند؛ نوار تکراری بالا لازم نیست
@@ -23765,6 +24122,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     root.setAttribute("data-wide", isBrowseViewer() ? "1" : "");
     root.setAttribute("data-ce-ui", ceUiOn() ? "1" : "");
     root.setAttribute("data-ind", S.sheet && isChs(S.sheet) ? "1" : "");
+    root.setAttribute("data-chome", stationHome() ? "1" : "");
     // فرم حفاظت از مشتری بعد از ثبت/ویرایش خالی یا با مقدار تازه شروع می‌شود (cpfFresh)
     Object.keys(keep).forEach(function (id) {
       var e = document.getElementById(id);
@@ -23886,7 +24244,13 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   }
 
   function clickPreferences(ev, el, a, id, d) {
+    if (a === "thmopen") {
+      THM_OPEN = true;
+      render();
+      return true;
+    }
     if (a === "thmset") {
+      THM_OPEN = false;
       THEME = el.getAttribute("data-v") || "";
       try {
         localStorage.setItem("thm", THEME);
@@ -23934,6 +24298,10 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     if (a === "tabmore") {
       S.moreOpen = !S.moreOpen;
       render();
+      return true;
+    }
+    if (a === "vertap") {
+      versionTap();
       return true;
     }
     if (a === "tbtoggle") {
@@ -24531,16 +24899,6 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
-  function ownerTestPill() {
-    return (
-      '<button class="btn sm otest" data-act="tbtoggle" aria-expanded="' +
-      !!S.tbOpen +
-      '">حالت آزمایشی' +
-      (isTestMode() ? " · روشن" : "") +
-      "</button>"
-    );
-  }
-
   function ownerBell() {
     var n = shortOpenCount();
     return (
@@ -24551,25 +24909,106 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
-  function ownerTopBar() {
-    var u = S.user;
-    var ini = esc(String(u.name || "م").charAt(0));
+  // سطر هویت کاربر زیر عنوان بخش: مدیر «ایستگاه مدیریت»، بقیه «سمت/ایستگاه» و کد پرسنلی
+  function topBarWho(u) {
+    if (u.station === "owner") return '<div class="ost">ایستگاه ' + esc(STATION_NAME[u.station]) + "</div>";
+    var role = isMgrUser(u) || isCustomRole(u) ? "سمت: " + esc(stationLabel(u)) : "ایستگاه: " + esc(STATION_NAME[u.station]);
+    return '<div class="ost">' + role + '</div><div class="ost">کد پرسنلی: ' + esc(u.id) + "</div>";
+  }
+
+  // وضعیت اتصال کوتاه: «آفلاین/آنلاین» با دایره‌ی نارنجی/سبز؛ متن کامل در راهنمای شناور
+  function ownerSyncPill() {
+    var on = syncClass() === "";
     return (
-      '<div class="top otop"><div class="orow">' +
-      '<span class="oav" aria-hidden="true">' + ini + "</span>" +
-      '<div class="oid"><div class="brand"><h1>' + barTitle() + "</h1>" +
-      '<span class="proto"><span class="pw">نسخه آزمایشی · </span>' + APP_VER + "</span></div>" +
-      '<div class="onm">' + esc(u.name) + "</div>" +
-      '<div class="ost">ایستگاه ' + esc(STATION_NAME[u.station]) + "</div></div>" +
-      ownerBell() +
-      '<button class="btn sm menubtn" data-act="menu" aria-expanded="' + !!S.menu + '" aria-label="منو">⋯</button></div>' +
-      ownerSearchBox() +
-      '<div class="opills">' + syncChip() + ownerTestPill() + "</div>" +
-      '<div class="odt"><div><small>تاریخ</small><b class="odate">' + ownerDateText() + "</b></div>" +
-      '<div><small>ساعت</small><b class="otime">' + timeOnly(nowIso()) + "</b></div></div>" +
-      (S.menu ? menuPanel(u) : "") +
-      "</div>"
+      '<span class="sync st ' + (on ? "on" : "off") + '" data-act="offtoggle" role="button" tabindex="0" title="' +
+      esc(syncText()) + '"><i></i>' + (on ? "آنلاین" : "آفلاین") + "</span>"
     );
+  }
+
+  function dateTimeBoxes() {
+    return (
+      '<div><small>تاریخ</small><b class="odate">' + ownerDateText() + "</b></div>" +
+      '<div><small>ساعت</small><b class="otime">' + timeOnly(nowIso()) + "</b></div>"
+    );
+  }
+
+  function ownerDateTime() {
+    return '<div class="odt">' + dateTimeBoxes() + "</div>";
+  }
+
+  /* ── صفحه‌ی بازدید چکمن شاسی ── */
+
+  // ایستگاه‌هایی که صفحه‌ی شروع بازدید با جستجوی شماره دارند
+  var HOME_STATIONS = ["chassis", "trim", "st4", "st5", "mech", "roll", "quality"];
+
+  // فقط صفحه‌ی شروع بازدید این ایستگاه‌ها (بدون خودروی باز)؛ مراحل برگه، تاریخچه و صفحه‌ی پایان ظاهر قبلی را نگه می‌دارند
+  function stationHome() {
+    return (
+      !!S.user &&
+      !S.key &&
+      !S.histPage &&
+      !S.doneScr &&
+      HOME_STATIONS.indexOf(S.user.station) >= 0 &&
+      S.user.id !== "owner" &&
+      !isMgrUser(S.user) &&
+      !isCustomRole(S.user) &&
+      S.tab === "inspect"
+    );
+  }
+
+  // کادر وضعیت اتصال هم‌اندازه‌ی کادر تاریخ و ساعت
+  function stationStatusBox() {
+    var on = syncClass() === "";
+    return (
+      '<div class="sync st cbox ' + (on ? "on" : "off") + '" data-act="offtoggle" role="button" tabindex="0" title="' +
+      esc(syncText()) + '"><i></i>' + (on ? "آنلاین" : "آفلاین") + "</div>"
+    );
+  }
+
+  // نوار بالای چکمن شاسی: راست لوگو و نام و کد، چپ وضعیت و تاریخ و ساعت و منو
+  function stationTopBar(u) {
+    return (
+      '<div class="top otop cbar"><div class="ogr"><div class="oid"><span class="olg" aria-hidden="true">M</span>' +
+      "<h1>" + esc(u.name) + '</h1><div class="onm">کد پرسنلی: <bdi>' + esc(u.id) + "</bdi></div></div></div>" +
+      '<div class="ogl"><div class="odt">' + stationStatusBox() + dateTimeBoxes() + "</div>" +
+      '<button class="btn sm menubtn" data-act="menu" aria-expanded="' + !!S.menu + '" aria-label="منو">⋯</button></div>' +
+      (S.menu ? menuPanel(u) : "") + "</div>"
+    );
+  }
+
+  // نوار کامل مدیر: راست هویت و وضعیت، وسط جست‌وجو، چپ تاریخ/ساعت و زنگ و منو
+  function ownerFullBar(u) {
+    return (
+      '<div class="top otop"><div class="ogr"><div class="oid"><span class="olg" aria-hidden="true">M</span>' +
+      "<h1>مدیریت مُهر</h1>" + '<div class="onm">' + esc(u.name) + "</div></div>" + ownerSyncPill() + "</div>" +
+      ownerSearchBox() +
+      '<div class="ogl">' + ownerDateTime() + ownerBell() +
+      '<button class="btn sm menubtn" data-act="menu" aria-expanded="' + !!S.menu + '" aria-label="منو">⋯</button></div>' +
+      (S.menu ? menuPanel(u) : "") + "</div>"
+    );
+  }
+
+  // نوار بالای صفحه‌های هم‌طرح مدیریت؛ نسخه‌ی سبک برای بقیه‌ی کاربران
+  function ownerTopBar(lite) {
+    var u = S.user;
+    if (!lite) return ownerFullBar(u);
+    return (
+      '<div class="top otop olite"><div class="orow">' +
+      '<div class="oid"><div class="brand"><h1>' + barTitle() + "</h1></div>" +
+      '<div class="onm">' + esc(u.name) + "</div>" + topBarWho(u) + "</div>" +
+      (ownerHome() ? ownerBell() : "") +
+      '<button class="btn sm menubtn" data-act="menu" aria-expanded="' + !!S.menu + '" aria-label="منو">⋯</button></div>' +
+      '<div class="opills">' + syncChip() + "</div>" +
+      (S.menu ? menuPanel(u) : "") + "</div>"
+    );
+  }
+
+  // کامل برای مدیر در داشبورد و مدیریت؛ سبک در بقیه‌ی صفحه‌های هم‌پالت؛ صفحه‌های ایستگاهی نوار کلاسیک را نگه می‌دارند.
+  function pageTopBar() {
+    if (ownerBar()) return ownerTopBar(false);
+    if (stationHome()) return stationTopBar(S.user);
+    if (S.user && ceDesignName() === "") return ownerTopBar(true);
+    return topBar();
   }
 
   // فقط متن تاریخ و ساعت را به‌روز می‌کند، نه کل صفحه را.
@@ -24652,6 +25091,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     quality: "تست جاده",
     roll: "رول تست",
     commercial: "کیفیت مونتاژ (تجاری)",
+    pdi: "کیفیت PDI",
     planning: "برنامه‌ریزی",
   };
 
@@ -24670,7 +25110,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
 
   var SESS_MS = 12 * 3600 * 1000;
   var UCACHE_MS = 7 * 24 * 3600 * 1000;
-  var SESS_ST = WIZ_STATIONS.concat("engine", "planning");
+  var SESS_ST = WIZ_STATIONS.concat("engine", "planning", "pdi");
 
   var CARF = {};
 
@@ -24809,6 +25249,14 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* ── فهرست‌ها و فیلدهای شناسایی ── */
 
   var LISTK = {
+    pdiPlaces: {
+      title: "محل‌های بازدید PDI",
+      def: ["پارکینگ شرکت", "پارکینگ بیرون شرکت"],
+    },
+    pdiItems: {
+      title: "آیتم‌های برگه‌ی PDI",
+      def: [],
+    },
     smpStations: {
       title: "ایستگاه‌های خط (نمونه‌زنی)",
       def: ["شاسی و موتور", "تزیینات", "نهایی بالا", "نهایی پایین", "مکانیکی"],
@@ -31293,9 +31741,13 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   // نام طراحی فعال برای صفحه‌ی جاری؛ رشته‌ی خالی یعنی طراحی قدیمی
   function ceDesignName() {
     if (!S.user) return "";
+    // صفحه‌ی شروع بازدید چکمن شاسی با پالت مدیریت و داشبورد
+    if (stationHome()) return "";
     // نمونه‌زنی داخل مدیریت (کنار بایگانی) همان قاب صفحات مدیریت را دارد تا هنگام جابه‌جایی نپرد؛ مراحل ثبت نمونه‌زنی ظاهر قبلی را نگه می‌دارد
     if (ownerHome() && MGMT_VIEWS.indexOf(S.tab) >= 0 && S.sw == null)
       return "";
+    // مدیر برنامه در «بازدید» فقط پیام راهنما می‌بیند؛ همان طرح داشبورد و مدیریت
+    if (ownerHome() && S.tab === "inspect") return "";
     // مالک و مدیران (غیرچکمن) صفحه‌های مرور و فرم را با همان پالت داشبورد و مدیریت می‌بینند
     if (isBrowseViewer() && BROWSE_TABS.indexOf(S.tab) >= 0) return "";
     if (CE_FORM_TABS.indexOf(S.tab) >= 0) return "form";
@@ -35944,7 +36396,6 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var H = carHistoryItems(d);
     var c = carRecords(d.key);
     var tok = { n: 0 };
-    var cpf = cpfForCar(c, false);
     var h =
       '<div class="card"><div class="row"><button class="btn sm" data-act="histback">▶ بازگشت</button><b class="grow">سوابق خودرو</b></div>' +
       carInfo(d) +
@@ -35964,15 +36415,53 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         );
       })
       .join("");
+    return h + cpfCarCard(c) + smpCarFile(c) + pdiCarCard(c) + carEventsCard(c);
+  }
+
+  // رویدادهای فرم‌های حفاظت از مشتری و نمونه‌زنی‌ها، تازه‌ترین بالا
+  function carEventsCard(c) {
+    var ev = cpfCarEvents(c)
+      .concat(smpCanView() ? smpCarEvents(c) : [])
+      .reverse()
+      .sort(function (x, y) {
+        return y.k - x.k;
+      });
+    if (!ev.length) return "";
     return (
-      h +
-      (cpf.length
-        ? '<div class="card"><h2>فرم‌های حفاظت از مشتری (' +
-          faDigits(cpf.length) +
-          ")</h2>" +
-          cpf.map(cpfBrief).join("") +
-          "</div>"
-        : "")
+      '<div class="card cpfcarcard"><h2>رویدادهای حفاظت از مشتری و نمونه‌زنی (' +
+      faDigits(ev.length) +
+      ")</h2>" +
+      ev.map(carEventRow).join("") +
+      "</div>"
+    );
+  }
+
+  // نام فقط وقتی هست که کسی کار را انجام داده باشد؛ رویداد خودکار فقط تاریخ و ساعت دارد
+  function carEventWhen(e) {
+    if (!e.at)
+      return (
+        '<span class="fxmeta"><span>تاریخ: <bdi>' +
+        faDigits(e.day) +
+        "</bdi></span></span>"
+      );
+    return e.by
+      ? whoWhen(e.by, e.at)
+      : '<span class="fxmeta"><span>تاریخ: <bdi>' +
+          esc(dateOnly(e.at)) +
+          "</bdi></span><span>ساعت: <bdi>" +
+          esc(timeHM(e.at)) +
+          "</bdi></span></span>";
+  }
+
+  function carEventRow(e) {
+    return (
+      '<div class="cpfev"><span class="chip">' +
+      e.kind +
+      "</span><b>" +
+      esc(e.t) +
+      "</b>" +
+      carEventWhen(e) +
+      "</div>"
     );
   }
 
@@ -36497,6 +36986,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     archive: "بایگانی",
     reopen: "بازگشایی — ایراد برگشتی از PDI",
     rearchive: "بایگانی مجدد",
+    pdidone: "بایگانی برگه‌ی PDI",
   };
 
   /* خودروی بایگانی‌شده: هیچ‌کس پرونده‌اش را حذف نمی‌کند (مرجع شکایت‌های بعدی). رکورد آزمایشی مستثناست */
@@ -37050,6 +37540,17 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   }
 
   // پرونده‌ی کامل خودرو برای تجاری/مالک.
+  // شماره‌ی خودرو؛ اگر کاربر پرونده‌ی خودرو را دارد، با لمس آن پرونده باز می‌شود
+  function carLink(n) {
+    return !carReadOnly()
+      ? '<button type="button" class="carlink num" data-act="opencar" data-q="' +
+          esc(n) +
+          '">' +
+          esc(n) +
+          "</button>"
+      : '<bdi class="num">' + esc(n) + "</bdi>";
+  }
+
   function carView() {
     var q = S.carq;
     var ro = carReadOnly();
@@ -37077,6 +37578,8 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       closedItemsCard(carItems(c, true)) +
       pshCarCard(c) +
       cpfCarCard(c) +
+      smpCarFile(c) +
+      pdiCarCard(c) +
       archiveCard(c, arch, ro, open, stages.miss) +
       (arch && !ro ? pdiCard(c, arch) : "")
     );
@@ -37155,7 +37658,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       pdiReturn(el.getAttribute("data-q"));
       return true;
     }
-    if (a === "opencar" && isCom()) {
+    if (a === "opencar" && !carReadOnly()) {
       S.carq = el.getAttribute("data-q");
       S.tab = "car";
       render();
@@ -37185,6 +37688,490 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return true;
   }
 
+  /* ════════════════════════════════════════════════════════════
+   فصل 32 — ایستگاه PDI
+   بعد از بایگانی تجاری، کیفیت PDI بازدید کامل خودرو را روی «برگه‌ی PDI» انجام می‌دهد؛
+   ایراد را همان‌جا ثبت و رفع می‌کند و برگه در همین بخش بایگانی می‌شود (خودرو به تجاری برنمی‌گردد).
+   برگه روی خود پرونده‌ی بایگانی خودرو ذخیره می‌شود: archives.pdi
+   { place, items:[{t,r,by,at}], defects:[{id,item,text,by,at,fix}], status:"open"|"done", … }
+   فهرست آیتم‌ها و محل‌های بازدید را مالک در «فهرست‌ها» ویرایش می‌کند.
+   ════════════════════════════════════════════════════════════ */
+
+  /* ── دسترسی ── */
+
+  // انجام بازدید و ثبت و رفع ایراد: کاربر PDI (و مالک برای آزمایش)
+  function canPdi() {
+    return !!S.user && (S.user.station === "pdi" || S.user.id === "owner");
+  }
+
+  // مشاهده‌ی صف و برگه‌ها: PDI، مالک، کاربران تجاری و مدیرها
+  function pdiAllowed() {
+    return (
+      canPdi() ||
+      (!!S.user && S.user.station === "commercial") ||
+      isMgrUser(S.user)
+    );
+  }
+
+  /* ── وضعیت برگه ── */
+
+  function pdiOf(a) {
+    return (a && a.pdi) || null;
+  }
+
+  function pdiIsDone(a) {
+    return !!pdiOf(a) && a.pdi.status === "done";
+  }
+
+  function pdiOpenDefects(p) {
+    return (p.defects || []).filter(function (x) {
+      return !x.fix;
+    });
+  }
+
+  // دلیل اینکه برگه هنوز بسته نمی‌شود؛ خالی یعنی آماده‌ی بایگانی
+  function pdiBlocker(p) {
+    if (!p.place) return "محل بازدید را انتخاب کنید.";
+    if (
+      (p.items || []).some(function (x) {
+        return !x.r;
+      })
+    )
+      return "همه‌ی آیتم‌ها باید «سالم» یا «ایراد» شوند.";
+    if (pdiOpenDefects(p).length) return "همه‌ی ایرادها باید رفع شوند.";
+    return "";
+  }
+
+  function pdiSave(a, p, okMsg) {
+    return save(function () {
+      return store.update("archives", a.id, { pdi: p });
+    }, okMsg);
+  }
+
+  function pdiCopy(a) {
+    return JSON.parse(JSON.stringify(a.pdi));
+  }
+
+  /* ── تب ── */
+
+  function pdiWaitCount() {
+    return S.data.arch.filter(function (a) {
+      return !pdiIsDone(a) && !a.test;
+    }).length;
+  }
+
+  function pdiTab() {
+    var n = pdiWaitCount();
+    return tabBtn(
+      "pdi",
+      "PDI",
+      n ? '<span class="cnt">' + faDigits(n) + "</span>" : "",
+    );
+  }
+
+  /* ── صف و فهرست ── */
+
+  function pdiStatusChip(a) {
+    var p = pdiOf(a);
+    if (!p) return '<span class="chip open">در انتظار PDI</span>';
+    if (p.status === "done") return '<span class="chip">بایگانی PDI</span>';
+    return (
+      '<span class="chip open">در حال بازدید' +
+      (pdiOpenDefects(p).length
+        ? " · " + faDigits(pdiOpenDefects(p).length) + " ایراد باز"
+        : "") +
+      "</span>"
+    );
+  }
+
+  function pdiRow(a) {
+    var p = pdiOf(a);
+    var iso = p && p.status === "done" ? p.doneAt : a.at;
+    var who = p && p.status === "done" ? p.doneBy : a.by;
+    return (
+      '<tr><td><b class="num">' +
+      esc(a.chassis || a.key) +
+      '</b></td><td class="num pdi-opt">' +
+      esc(a.serial || "") +
+      '</td><td class="pdi-opt">' +
+      esc(a.color || "") +
+      "</td><td>" +
+      pdiStatusChip(a) +
+      '</td><td class="pdi-opt">' +
+      esc(who || "") +
+      '</td><td class="num">' +
+      esc(dateOnly(iso)) +
+      '</td><td class="num">' +
+      esc(timeHM(iso)) +
+      '</td><td><button class="btn sm" data-act="pdiopen" data-q="' +
+      esc(a.key) +
+      '">' +
+      (canPdi() && !pdiIsDone(a) ? "بازدید" : "مشاهده") +
+      "</button></td></tr>"
+    );
+  }
+
+  function pdiTable(rows, whoLabel) {
+    if (!rows.length)
+      return '<p class="hint" style="margin:0">موردی نیست.</p>';
+    return (
+      '<div class="tbl"><table><thead><tr><th>شماره شاسی</th><th class="pdi-opt">سریال</th><th class="pdi-opt">رنگ</th><th>وضعیت</th><th class="pdi-opt">' +
+      whoLabel +
+      "</th><th>تاریخ</th><th>ساعت</th><th></th></tr></thead><tbody>" +
+      rows.map(pdiRow).join("") +
+      "</tbody></table></div>"
+    );
+  }
+
+  function pdiSorted(rows, field) {
+    return rows.slice().sort(function (x, y) {
+      return (y[field] || y.at || "") < (x[field] || x.at || "") ? -1 : 1;
+    });
+  }
+
+  function pdiListView() {
+    var wait = S.data.arch.filter(function (a) {
+      return !pdiIsDone(a) && !a.test;
+    });
+    var done = S.data.arch.filter(pdiIsDone);
+    return (
+      '<div class="card"><h2>در انتظار و در حال بازدید PDI (' +
+      faDigits(wait.length) +
+      ")</h2>" +
+      pdiTable(pdiSorted(wait, "at"), "بایگانی‌کننده‌ی تجاری") +
+      '</div><div class="card"><h2>بایگانی برگه‌های PDI (' +
+      faDigits(done.length) +
+      ")</h2>" +
+      pdiTable(
+        done.slice().sort(function (x, y) {
+          return y.pdi.doneAt < x.pdi.doneAt ? -1 : 1;
+        }),
+        "بایگانی‌کننده‌ی PDI",
+      ) +
+      "</div>"
+    );
+  }
+
+  /* ── برگه ── */
+
+  function pdiPlaceButtons(a, p, editable) {
+    return (
+      '<div class="chips">' +
+      listK("pdiPlaces")
+        .map(function (name) {
+          return (
+            '<button class="btn sm" data-act="pdiplace" data-v="' +
+            esc(name) +
+            '" aria-pressed="' +
+            (p.place === name) +
+            '"' +
+            (editable ? "" : " disabled") +
+            ">" +
+            esc(name) +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
+  function pdiItemRow(x, i, editable) {
+    var btn = function (v, label) {
+      return (
+        '<button class="btn sm" data-act="pdimark" data-i="' +
+        i +
+        '" data-v="' +
+        v +
+        '" aria-pressed="' +
+        (x.r === v) +
+        '"' +
+        (editable ? "" : " disabled") +
+        ">" +
+        label +
+        "</button>"
+      );
+    };
+    return (
+      '<div class="pdiit"><span>' +
+      esc(x.t) +
+      '</span><span class="chips">' +
+      btn("ok", "سالم") +
+      btn("ng", "ایراد") +
+      "</span></div>"
+    );
+  }
+
+  function pdiDefectRow(x, editable) {
+    var head = x.item
+      ? "<b>" + esc(x.item) + "</b>" + (x.text ? " — " + esc(x.text) : "")
+      : esc(x.text || "ایراد");
+    if (x.fix)
+      return (
+        '<div class="nt pdinote"><div>' +
+        head +
+        ' <span class="chip">رفع شد</span></div>' +
+        whoWhen(x.by, x.at, "ثبت‌کننده") +
+        '<div class="m">شرح رفع: ' +
+        esc(x.fix.note || "—") +
+        "</div>" +
+        whoWhen(x.fix.by, x.fix.at, "رفع‌کننده") +
+        "</div>"
+      );
+    return (
+      '<div class="nt ng pdinote"><div>' +
+      head +
+      "</div>" +
+      whoWhen(x.by, x.at, "ثبت‌کننده") +
+      (editable
+        ? '<label class="f">شرح رفع (اختیاری)<input class="in" id="pdi_fx_' +
+          esc(x.id) +
+          '" autocomplete="off"></label><button class="btn sm primary" data-act="pdifix" data-d="' +
+          esc(x.id) +
+          '">رفع شد</button>'
+        : "") +
+      "</div>"
+    );
+  }
+
+  function pdiDefectCard(p, editable) {
+    var list = p.defects || [];
+    return (
+      '<div class="card"><h2>ایرادها (' +
+      faDigits(list.length) +
+      ")</h2>" +
+      (list.length
+        ? list
+            .map(function (x) {
+              return pdiDefectRow(x, editable);
+            })
+            .join("")
+        : '<p class="hint" style="margin:0">ایرادی ثبت نشده است.</p>') +
+      (editable
+        ? '<label class="f" style="margin-top:10px">ایراد دیگر (شرح)<textarea class="in" id="pdi_def"></textarea></label><button class="btn sm" data-act="pdidefadd">ثبت ایراد</button>'
+        : "") +
+      "</div>"
+    );
+  }
+
+  function pdiFinishCard(p) {
+    var why = pdiBlocker(p);
+    return (
+      '<div class="card">' +
+      (why
+        ? '<p class="hint" style="margin:0">' + esc(why) + "</p>"
+        : '<button class="btn primary" data-act="pdifinish">تأیید و بایگانی برگه‌ی PDI</button>') +
+      "</div>"
+    );
+  }
+
+  function pdiCarHead(a) {
+    return (
+      '<div class="card"><div class="row"><button class="btn sm" data-act="pdiback">← فهرست PDI</button></div><h2>برگه‌ی PDI — ' +
+      '<span class="num">' +
+      esc(a.chassis || a.key) +
+      "</span></h2>" +
+      '<p class="hint" style="margin:0">سریال: <bdi class="num">' +
+      esc(a.serial || "—") +
+      "</bdi> · رنگ: " +
+      esc(a.color || "—") +
+      "</p>" +
+      whoWhen(a.by, a.at, "بایگانی‌کننده‌ی تجاری") +
+      "</div>"
+    );
+  }
+
+  function pdiStartCard(a) {
+    return (
+      '<div class="card"><p class="hint" style="margin:0 0 10px">برگه‌ی PDI برای این خودرو هنوز شروع نشده است.</p>' +
+      (canPdi()
+        ? '<button class="btn primary" data-act="pdistart">شروع بازدید PDI</button>'
+        : "") +
+      "</div>"
+    );
+  }
+
+  function pdiDoneCard(p) {
+    return (
+      '<div class="card"><b>برگه‌ی PDI بایگانی شد</b>' +
+      whoWhen(p.doneBy, p.doneAt, "بایگانی‌کننده") +
+      "</div>"
+    );
+  }
+
+  function pdiSheetView(a) {
+    var p = pdiOf(a);
+    if (!p) return pdiCarHead(a) + pdiStartCard(a);
+    var editable = canPdi() && p.status !== "done";
+    var items = p.items || [];
+    return (
+      pdiCarHead(a) +
+      (p.status === "done" ? pdiDoneCard(p) : "") +
+      '<div class="card"><h2>محل بازدید</h2>' +
+      pdiPlaceButtons(a, p, editable) +
+      whoWhen(p.startedBy, p.startedAt, "شروع‌کننده") +
+      "</div>" +
+      (items.length
+        ? '<div class="card"><h2>آیتم‌های بازدید</h2>' +
+          items
+            .map(function (x, i) {
+              return pdiItemRow(x, i, editable);
+            })
+            .join("") +
+          "</div>"
+        : "") +
+      pdiDefectCard(p, editable) +
+      (editable ? pdiFinishCard(p) : "")
+    );
+  }
+
+  function pdiView() {
+    var a = S.pdiQ && archOf(S.pdiQ);
+    return a ? pdiSheetView(a) : pdiListView();
+  }
+
+  // خلاصه‌ی برگه‌ی PDI در پرونده‌ی خودرو
+  function pdiCarCard(c) {
+    var a = archOf(c.key);
+    var p = pdiOf(a);
+    if (!p) return "";
+    return (
+      '<div class="card"><h2>برگه‌ی PDI</h2><p class="hint" style="margin:0 0 6px">' +
+      pdiStatusChip(a) +
+      " · محل: " +
+      esc(p.place || "—") +
+      " · ایراد: " +
+      faDigits((p.defects || []).length) +
+      "</p>" +
+      (p.status === "done"
+        ? whoWhen(p.doneBy, p.doneAt, "بایگانی‌کننده")
+        : whoWhen(p.startedBy, p.startedAt, "شروع‌کننده")) +
+      "</div>"
+    );
+  }
+
+  /* ── عملیات ── */
+
+  function pdiStamp() {
+    return { by: S.user.name, byId: S.user.id, at: nowIso() };
+  }
+
+  function pdiStart(a) {
+    var s = pdiStamp();
+    return pdiSave(
+      a,
+      {
+        place: "",
+        status: "open",
+        startedBy: s.by,
+        startedById: s.byId,
+        startedAt: s.at,
+        items: listK("pdiItems").map(function (t) {
+          return { t: t, r: "" };
+        }),
+        defects: [],
+      },
+      "برگه‌ی PDI شروع شد",
+    );
+  }
+
+  function pdiMark(a, i, v) {
+    var p = pdiCopy(a);
+    var x = p.items[i];
+    if (!x) return;
+    var hasDefect = (p.defects || []).some(function (d) {
+      return d.item === x.t;
+    });
+    if (x.r === "ng" && v === "ok" && hasDefect) {
+      toast("برای این آیتم ایراد ثبت شده است؛ ابتدا ایراد را رفع کنید.");
+      return;
+    }
+    var s = pdiStamp();
+    x.r = v;
+    x.by = s.by;
+    x.at = s.at;
+    if (v === "ng" && !hasDefect)
+      p.defects.push({ id: uid(), item: x.t, text: "", by: s.by, byId: s.byId, at: s.at, fix: null });
+    pdiSave(a, p);
+  }
+
+  function pdiAddDefect(a) {
+    var text = fieldValue("pdi_def").trim();
+    if (!text) {
+      toast("شرح ایراد را بنویسید.");
+      return;
+    }
+    var p = pdiCopy(a);
+    var s = pdiStamp();
+    p.defects.push({ id: uid(), item: "", text: text, by: s.by, byId: s.byId, at: s.at, fix: null });
+    pdiSave(a, p, "ایراد ثبت شد");
+  }
+
+  function pdiFix(a, id) {
+    var p = pdiCopy(a);
+    var x = p.defects.filter(function (d) {
+      return d.id === id;
+    })[0];
+    if (!x) return;
+    var s = pdiStamp();
+    x.fix = { note: fieldValue("pdi_fx_" + id).trim(), by: s.by, byId: s.byId, at: s.at };
+    pdiSave(a, p, "ایراد رفع شد");
+  }
+
+  function pdiFinish(a) {
+    var p = pdiCopy(a);
+    var why = pdiBlocker(p);
+    if (why) {
+      toast(why);
+      return;
+    }
+    var s = pdiStamp();
+    p.status = "done";
+    p.doneBy = s.by;
+    p.doneById = s.byId;
+    p.doneAt = s.at;
+    save(function () {
+      return store.update("archives", a.id, {
+        pdi: p,
+        hist: archHist(a).concat([archiveEvent("pdidone")]),
+      });
+    }, "برگه‌ی PDI بایگانی شد");
+  }
+
+  /* ── کلیک‌ها ── */
+
+  function pdiAction(a, el, arch) {
+    if (a === "pdistart") return pdiStart(arch);
+    if (a === "pdiplace") {
+      var p = pdiCopy(arch);
+      p.place = el.getAttribute("data-v");
+      return pdiSave(arch, p);
+    }
+    if (a === "pdimark")
+      return pdiMark(arch, +el.getAttribute("data-i"), el.getAttribute("data-v"));
+    if (a === "pdidefadd") return pdiAddDefect(arch);
+    if (a === "pdifix") return pdiFix(arch, el.getAttribute("data-d"));
+    if (a === "pdifinish") return pdiFinish(arch);
+  }
+
+  var PDI_EDIT_ACTS = "pdistart pdiplace pdimark pdidefadd pdifix pdifinish";
+
+  function clickPdi(ev, el, a) {
+    if (a === "pdiopen" && pdiAllowed()) {
+      S.pdiQ = el.getAttribute("data-q");
+      render();
+      return true;
+    }
+    if (a === "pdiback") {
+      S.pdiQ = "";
+      render();
+      return true;
+    }
+    if (PDI_EDIT_ACTS.indexOf(a) < 0) return false;
+    var arch = canPdi() && S.pdiQ && archOf(S.pdiQ);
+    if (arch && !pdiIsDone(arch)) pdiAction(a, el, arch);
+    return true;
+  }
   /* ════════════════════════════════════════════════════════════
    فصل 31 — نمونه‌زنی
    ثبت نمونه‌ی قطعه (ویزارد ۶ مرحله‌ای)، مشخصات، تکراری‌ها، پاک‌سازی، خروجی PDF/Excel نمونه.
@@ -37230,7 +38217,8 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   }
 
   function smpCanView() {
-    return sysOn("smp") && (isQual() || isCom() || rolePerm("smp"));
+    return sysOn("smp") && (isQual() || isCom() || (isMgrUser(S.user) && mgrViewOn(S.user, "smp")) ||
+        rolePerm("smp"));
   }
 
   function smpWizOn() {
@@ -37487,7 +38475,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     });
     return (
       '<div class="it smpcar"><b class="num">' +
-      esc(sp.car) +
+      carLink(sp.car) +
       "</b>" +
       (parts.length
         ? '<div class="smpspec">' + parts.join("") + "</div>"
@@ -38060,6 +39048,115 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
+  /* ── نمونه‌های یک خودرو (پرونده و سوابق خودرو) ── */
+
+  function smpForCar(c) {
+    var ids = [c.key, c.I.serial, c.I.chassis, c.I.engine, c.I.room].filter(
+      Boolean,
+    );
+    return (S.smp || []).filter(function (r) {
+      return smpCars(r).some(function (n) {
+        return ids.indexOf(n) >= 0;
+      });
+    });
+  }
+
+  function smpCarChip(st) {
+    return (
+      '<span class="chip ' +
+      (st === "رد" ? "open" : st === "تأیید" ? "done" : "") +
+      '">' +
+      esc(st || "") +
+      "</span>"
+    );
+  }
+
+  function smpCarInfo(r) {
+    return (
+      '<div class="m"><b>دلیل:</b> ' +
+      esc(r.reason || "—") +
+      "</div>" +
+      '<div class="m"><b>سازنده:</b> ' +
+      esc(r.supplier || "—") +
+      "</div>" +
+      '<div class="m"><b>قطعه‌ها:</b> ' +
+      (r.parts || [])
+        .map(function (p) {
+          return esc(p.n) + " × " + esc(p.q);
+        })
+        .join("، ") +
+      "</div>" +
+      '<div class="m"><b>شرح:</b> ' +
+      esc(r.desc || "") +
+      "</div>" +
+      (r.result
+        ? '<div class="m"><b>نتیجه:</b> ' + esc(r.result) + "</div>"
+        : "") +
+      '<div class="m">' +
+      whoWhen(r.by, r.at, "ثبت‌کننده") +
+      "</div>" +
+      (smpCanView()
+        ? '<button type="button" class="btn sm" data-act="smpopen" data-q="' +
+          esc((smpCars(r)[0] || "")) +
+          '">باز کردن در نمونه‌زنی ◂</button>'
+        : "")
+    );
+  }
+
+  function smpCarForm(r) {
+    return (
+      '<div class="cpfcar"><div class="cpfch"><b>' +
+      esc(r.line || "") +
+      " — " +
+      (r.parts || [])
+        .map(function (p) {
+          return esc(p.n) + " × " + esc(p.q);
+        })
+        .join("، ") +
+      "</b>" +
+      smpCarChip(r.status) +
+      '</div><div class="cpfcb"><div class="cpfci">' +
+      smpCarInfo(r) +
+      '</div><div class="cpfcs">' +
+      ((r.hist || []).length
+        ? r.hist.map(smpHistRow).join("")
+        : '<div class="hint">تاریخچه‌ی وضعیتی ثبت نشده است.</div>') +
+      "</div></div></div>"
+    );
+  }
+
+  function smpCarFile(c) {
+    var all = smpCanView() ? smpForCar(c) : [];
+    return all.length
+      ? '<div class="card cpfcarcard"><h2>نمونه‌زنی (' +
+          faDigits(all.length) +
+          ")</h2>" +
+          all.map(smpCarForm).join("") +
+          "</div>"
+      : "";
+  }
+
+  function smpCarEvents(c) {
+    return smpForCar(c).reduce(function (a, r) {
+      var hist = (r.hist || []).slice(1);
+      var ev = [smpEvent(r, "نمونه‌زنی ثبت شد", r.by, r.at)];
+      hist.forEach(function (x) {
+        ev.push(smpEvent(r, "وضعیت: " + (x.status || ""), x.by, x.at));
+      });
+      return a.concat(ev);
+    }, []);
+  }
+
+  function smpEvent(r, title, by, iso) {
+    return {
+      k: cpfSortKey(iso),
+      kind: "نمونه‌زنی",
+      t: title + " — " + (r.line || ""),
+      by: by,
+      at: iso,
+    };
+  }
+
   function smpCard(r, i) {
     var can = smpCanWrite();
     var st = r.status || "";
@@ -38443,6 +39540,13 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     if (a === "smprm" && smpCanWrite()) return samples_smprm(ev, el, a, id, d);
     if (a === "smpatt" && smpCanWrite())
       return samples_smpatt(ev, el, a, id, d);
+    if (a === "smpopen" && smpCanView()) {
+      S.smpQ = el.getAttribute("data-q") || "";
+      S.tab = "smp";
+      window.scrollTo(0, 0);
+      render();
+      return true;
+    }
     if ((a === "smppdf" || a === "smpxlsx") && smpCanView())
       return samples_smppdf(ev, el, a, id, d);
     if (a === "smpstat" && smpCanWrite())
@@ -39517,7 +40621,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       !!u &&
       (u.id === "owner" ||
         u.station === "quality" ||
-        isMgrUser(u) ||
+        (isMgrUser(u) && mgrViewOn(u, "cpf")) ||
         canCpfCreate())
     );
   }
@@ -39583,7 +40687,8 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   function cpfCanSign(f, k) {
     var u = S.user;
     if (!u || cpfSigned(f, k) || f.closedAt) return false;
-    if (k === "sup") return canCpfCreate() && cpfRoleUnit() === "prod";
+    if (k === "sup")
+      return u.role === "prodmgr" || (canCpfCreate() && cpfRoleUnit() === "prod");
     if (
       k === "qual" &&
       (u.station === "quality" || (canCpfCreate() && cpfRoleUnit() === "qual"))
@@ -39989,6 +41094,14 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
+  function cpfCarsRow(f) {
+    return (
+      '<div class="m"><b>خودروهای مشمول:</b> <span class="carlinks">' +
+      f.cars.map(carLink).join("") +
+      "</span></div>"
+    );
+  }
+
   function cpfCard(f) {
     var st = cpfStatus(f);
     return (
@@ -39996,7 +41109,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       (st === "expired" ? " ng" : "") +
       '">' +
       cpfSummary(f) +
-      cpfRow("خودروهای مشمول", f.cars.join("، ")) +
+      cpfCarsRow(f) +
       '<div class="m">' +
       whoWhen(f.sig_sup && f.sig_sup.by, f.createdAt, "ثبت‌کننده") +
       '</div><div style="margin-top:8px">' +
@@ -40249,22 +41362,142 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
-  function cpfBriefWithClose(f) {
+  // برچسب و کلاس رنگ هر وضعیت، به ترتیب نمایش در نوار خلاصه
+  var CPF_SUM_ORDER = ["active", "expired", "pending", "closed"];
+
+  function cpfCarSummary(forms) {
     return (
-      cpfBrief(f) +
-      (f.closedAt ? '<div class="it">' + cpfClosedInfo(f) + "</div>" : "")
+      '<div class="cpfsum">' +
+      CPF_SUM_ORDER.map(function (st) {
+        var n = forms.filter(function (f) {
+          return cpfStatus(f) === st;
+        }).length;
+        return n
+          ? '<span class="chip ' +
+              CPF_STATUS[st][1] +
+              '">' +
+              faDigits(n) +
+              " " +
+              CPF_STATUS[st][0] +
+              "</span>"
+          : "";
+      }).join("") +
+      "</div>"
+    );
+  }
+
+  function cpfCarInfo(f) {
+    return (
+      cpfRow("شرح ایراد", f.defect) +
+      cpfRow("علت ایجاد ایراد", f.cause) +
+      cpfRow("اقدام حفاظت از مشتری", f.action) +
+      '<div class="m"><b>اعتبار:</b> <span class="num">' +
+      esc(cpfValidity(f)) +
+      "</span></div>" +
+      '<div class="m">' +
+      whoWhen(f.sig_sup && f.sig_sup.by, f.createdAt, "ثبت‌کننده") +
+      "</div>" +
+      (f.closedAt ? cpfClosedInfo(f) : "") +
+      (cpfAllowed()
+        ? '<button type="button" class="btn sm" data-act="tab" data-t="cpf">باز کردن در فرم‌های حفاظت ◂</button>'
+        : "")
+    );
+  }
+
+  function cpfCarForm(f) {
+    var st = cpfStatus(f);
+    return (
+      '<div class="cpfcar' +
+      (st === "expired" ? " late" : "") +
+      '"><div class="cpfch"><b>فرم ' +
+      esc(f.no || "") +
+      (f.area ? " — " + esc(f.area) : "") +
+      '</b><span class="chip ' +
+      CPF_STATUS[st][1] +
+      '">' +
+      CPF_STATUS[st][0] +
+      '</span></div><div class="cpfcb"><div class="cpfci">' +
+      cpfCarInfo(f) +
+      '</div><div class="cpfcs">' +
+      cpfSigRows(f) +
+      "</div></div></div>"
     );
   }
 
   function cpfCarCard(c) {
     var all = cpfForCar(c, false);
     return all.length
-      ? '<div class="card"><h2>فرم‌های حفاظت از مشتری (' +
+      ? '<div class="card cpfcarcard"><h2>حفاظت از مشتری (' +
           faDigits(all.length) +
-          ")</h2>" +
-          all.map(cpfBriefWithClose).join("") +
+          " فرم)</h2>" +
+          cpfCarSummary(all) +
+          all.map(cpfCarForm).join("") +
           "</div>"
       : "";
+  }
+
+  /* ── رویدادهای فرم‌ها برای سوابق خودرو ── */
+
+  function cpfDayKey(iso) {
+    var j = toJalali(iso);
+    return j ? cpfDateKey(j.y, j.m, j.d) : 0;
+  }
+
+  // کلید مرتب‌سازی رویداد: تاریخ شمسی و ساعت و دقیقه
+  function cpfSortKey(iso) {
+    var d = new Date(iso);
+    return (
+      cpfDayKey(iso) * 1000000 +
+      d.getHours() * 10000 +
+      d.getMinutes() * 100 +
+      d.getSeconds()
+    );
+  }
+
+  function cpfEvent(f, title, by, iso) {
+    return {
+      k: cpfSortKey(iso),
+      kind: "حفاظت از مشتری",
+      t: title + " — فرم " + (f.no || ""),
+      by: by,
+      at: iso,
+    };
+  }
+
+  function cpfExpiredEvent(f) {
+    return {
+      k: f.vk * 1000000 + 235959,
+      kind: "حفاظت از مشتری",
+      t: "اعتبار فرم " + (f.no || "") + " تمام شد",
+      by: "",
+      at: "",
+      day: f.vtxt,
+    };
+  }
+
+  function cpfFormEvents(f) {
+    var reg = f["sig_" + cpfRegSlot(f)];
+    var ev = [cpfEvent(f, "فرم ثبت شد", reg && reg.by, f.createdAt)];
+    var last = "";
+    cpfSlots(f).forEach(function (x) {
+      var sg = cpfSigned(f, x.k);
+      if (!sg) return;
+      if (x.k !== cpfRegSlot(f))
+        ev.push(cpfEvent(f, "امضای «" + x.label + "»", sg.by, sg.at));
+      if (sg.at > last) last = sg.at;
+    });
+    if (cpfStatus(f) !== "pending" && last)
+      ev.push(cpfEvent(f, "فرم معتبر شد", "", last));
+    var ref = f.closedAt ? cpfDayKey(f.closedAt) : (cpfToday() || {}).k;
+    if (!f.perm && ref && f.vk < ref) ev.push(cpfExpiredEvent(f));
+    if (f.closedAt) ev.push(cpfEvent(f, "فرم بسته شد", f.closedBy, f.closedAt));
+    return ev;
+  }
+
+  function cpfCarEvents(c) {
+    return cpfForCar(c, false).reduce(function (a, f) {
+      return a.concat(cpfFormEvents(f));
+    }, []);
   }
 
   /* ── کلیک‌ها ── */
@@ -52656,6 +53889,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         "quality",
         "roll",
         "commercial",
+        "pdi",
         "planning",
       ]
         .map(function (k) {
@@ -52775,6 +54009,29 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
+  var MGR_VIEWS = [
+    ["smp", "مشاهده نمونه‌زنی"],
+    ["cpf", "مشاهده فرم‌های حفاظت از مشتری"],
+  ];
+
+  function mgrViewBoxes(u) {
+    return isMgrUser(u)
+      ? MGR_VIEWS.map(function (v) {
+          return (
+            '<label class="chk"><input type="checkbox" data-act="lssysmgv" data-id="' +
+            esc(u.id) +
+            '" data-k="' +
+            v[0] +
+            '"' +
+            (mgrViewOn(u, v[0]) ? " checked" : "") +
+            "> " +
+            v[1] +
+            "</label>"
+          );
+        }).join("")
+      : "";
+  }
+
   function userRow(u) {
     var open = S.uOpen === u.id;
     var sb = secBtns(u);
@@ -52813,6 +54070,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       '</summary><div class="mgu-body">' +
       row("بخش چکمن", sb) +
       row("سمت تجاری", comBtns(u)) +
+      row("دسترسی مشاهده", mgrViewBoxes(u)) +
       row("رمز", pw) +
       row("", del) +
       "</div></details>"
@@ -52835,6 +54093,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     "quality",
     "roll",
     "commercial",
+    "pdi",
     "planning",
   ];
 
@@ -52856,10 +54115,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         : isCustomRole(u)
           ? roleSheetsTxt(u)
           : u.mgrTitle || "مدیر";
-    if (/^معاون/.test(t)) return 0;
-    if (/^مدیر/.test(t)) return 1;
-    if (/^(رییس|رئیس)/.test(t)) return 2;
-    return 3;
+    return mgrTitleRank(t);
   }
 
   function byMgrRank(a, b) {
@@ -52964,6 +54220,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       "quality",
       "roll",
       "commercial",
+      "pdi",
       "planning",
     ]
       .map(function (k) {
@@ -54532,6 +55789,14 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return r && MGR_NAME_RE.test(r.name || "") ? "mgr" : "sup";
   }
 
+  // ترتیب مدیران بر اساس عنوان: معاونت، مدیر، رییس، بقیه
+  function mgrTitleRank(t) {
+    if (/^معاون/.test(t)) return 0;
+    if (/^مدیر/.test(t)) return 1;
+    if (/^(رییس|رئیس)/.test(t)) return 2;
+    return 3;
+  }
+
   function roleLevelLabel(r) {
     return ROLE_LEVELS.filter(function (o) {
       return o[0] === roleLevel(r);
@@ -54722,6 +55987,48 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     );
   }
 
+  // نوارهای صفحه‌ی نقش‌ها: مدیریت، سرپرست و آرشیو (نقش آرشیوشده در نوار خودش می‌ماند)
+  var ROLE_BARS = [
+    { key: "mgr", name: "مدیریت", icon: "shield", open: true },
+    { key: "sup", name: "سرپرست", icon: "team", open: true },
+    { key: "old", name: "آرشیو", icon: "archive", open: false },
+  ];
+
+  function roleBarKey(r) {
+    if (r.archived) return "old";
+    return roleLevel(r) === "mgr" ? "mgr" : "sup";
+  }
+
+  function roleBars() {
+    var by = {};
+    roleDefs().forEach(function (r) {
+      var k = roleBarKey(r);
+      (by[k] = by[k] || []).push(r);
+    });
+    if (by.mgr)
+      by.mgr.sort(function (a, b) {
+        return mgrTitleRank(a.name) - mgrTitleRank(b.name);
+      });
+    return ROLE_BARS.filter(function (g) {
+      return by[g.key];
+    })
+      .map(function (g) {
+        var list = by[g.key];
+        return groupBar({
+          id: "r:" + g.key,
+          icon: g.icon,
+          title: g.name,
+          count: list.length,
+          open: g.open,
+          force: list.some(function (r) {
+            return r.id === S.roleOpen;
+          }),
+          body: list.map(roleRow).join(""),
+        });
+      })
+      .join("");
+  }
+
   // نقش‌های ساخته‌شده و دسترسی هر نقش.
   function rolesCards() {
     return (
@@ -54729,10 +56036,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         "shield",
         "نقش‌ها و دسترسی‌ها",
         "هر نقش فقط تب‌های روشن‌شده و حوزه‌ی خودش را می‌بیند. دسترسی فعلاً فقط در ظاهر برنامه اعمال می‌شود.",
-        roleAddBox() +
-          '<div class="mgulist">' +
-          roleDefs().map(roleRow).join("") +
-          "</div>",
+        roleAddBox() + roleBars(),
       ) +
       '<div class="row" style="margin-top:12px">' +
       restoreBtns() +
@@ -55321,6 +56625,27 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return !(f && f[k] === false);
   }
 
+  // مشاهده‌ی نمونه‌زنی / فرم‌های حفاظت برای مدیر؛ پیش‌فرض روشن، مالک برای هر مدیر خاموشش می‌کند
+  function mgrViewOn(u, k) {
+    var off = (sysData().mgrOff || {})[k] || [];
+    return off.indexOf(u.id) < 0;
+  }
+
+  function sysSaveMgrView(el) {
+    var id = el.getAttribute("data-id");
+    var k = el.getAttribute("data-k");
+    var on = el.checked;
+    sysSave(function (c) {
+      c.sys = c.sys || {};
+      c.sys.mgrOff = c.sys.mgrOff || {};
+      var rest = (c.sys.mgrOff[k] || []).filter(function (x) {
+        return x !== id;
+      });
+      c.sys.mgrOff[k] = on ? rest : rest.concat([id]);
+    }, "تغییر دسترسی مشاهده‌ی مدیر");
+    return true;
+  }
+
   // نام‌های ذخیره‌شده را روی جدول‌های ثابت برنامه می‌نشاند (با هر بار رسیدن داده)
   function applySysNames() {
     Object.keys(SYS_NAME_DEF.st).forEach(function (k) {
@@ -55672,6 +56997,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     if (a === "lssysnames") return sysSaveNames(el.getAttribute("data-g"));
     if (a === "lssysreset") return sysResetNames(el.getAttribute("data-g"));
     if (a === "lssysflags") return sysSaveFlags();
+    if (a === "lssysmgv") return sysSaveMgrView(el);
     if (a === "lssysrestore") return sysRestore(+el.getAttribute("data-i"));
     if (a === "lssysexport") return sysExport();
     if (a === "lssysimpok") return sysApplyImport();
@@ -56118,6 +57444,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     clickCloseAndFiles,
     clickShortageList,
     clickCommercial,
+    clickPdi,
     clickCarOpen,
     clickOwnerData,
     clickCorrection,
@@ -56506,6 +57833,8 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       var r = e.getBoundingClientRect();
       return (
         e.offsetParent &&
+        e.checkVisibility() &&
+        e.contains(document.elementFromPoint(x, y)) &&
         !e.disabled &&
         x >= r.left &&
         x <= r.right &&
@@ -56547,6 +57876,10 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var el = ev.target.closest("[data-act]");
     if (S.menu && !ev.target.closest(".menu,.menubtn")) {
       S.menu = false;
+      if (!el) render();
+    }
+    if (THM_OPEN && !ev.target.closest(".thm")) {
+      THM_OPEN = false;
       if (!el) render();
     }
     if (S.moreOpen && !ev.target.closest(".moresheet,.tab-more")) {
