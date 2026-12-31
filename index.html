@@ -8565,6 +8565,7 @@ body:has(.mohr-cmd) .wrap {
     .cmd-patterns,
     .cmd-trend,
     .cmd-resolution,
+    .cmd-severity,
     .cmd-shifts,
     .cmd-ai-brief,
     .cmd-question,
@@ -16899,6 +16900,45 @@ button.cmd-chip,
     );
   }
 }
+
+/* رفع‌شده‌ها: سبز و برچسب «رفع شد»؛ شمارنده‌ی صفر رنگ هشدار ندارد */
+.dn .dnb .ngrows li.fx {
+  background: color-mix(in srgb, #1f9d55 16%, var(--dn-card));
+}
+.dn .dnb li .fxb {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1a7f46;
+}
+:root[data-theme="dark"] .dn .dnb li .fxb {
+  color: #6fd29a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dn .dnb li .fxb {
+    color: #6fd29a;
+  }
+}
+.dn .dnseg .zero,
+:root .dn .dnseg .zero {
+  color: var(--dn-mute);
+  opacity: 0.8;
+}
+.dn .dnseg > .zero {
+  background: color-mix(in srgb, var(--dn-mute) 22%, var(--dn-card)) !important;
+  color: var(--dn-mute) !important;
+  border-color: var(--dn-line) !important;
+}
+.dn .dnseg > .zero .pill,
+.dn .dnseg > .zero .pill .dni {
+  color: var(--dn-mute) !important;
+  background: none !important;
+}
+.dn .dnb ul li.fx {
+  background: color-mix(in srgb, #1f9d55 16%, var(--dn-card));
+}
 /* v167.253 — دسکتاپ: سه پوستر (۴:۳، ۱۶:۹، ۲٫۴:۱)؛ عکسی انتخاب می‌شود که نسبتش از صفحه بیشتر نباشد و تمام عرض را می‌گیرد؛ اگر صفحه کمی بلندتر بود فقط کمی از آسمان و کف بالا/پایین بریده می‌شود (پنل ورود، لوگو و مُهر همیشه سالم‌اند) */
 @media (min-width: 900px) and (min-aspect-ratio: 6/5) {
   .lgp::before {
@@ -18599,6 +18639,17 @@ html #app[data-ce-design=""] .otop .oid .proto { flex: none; overflow: visible; 
   max-width: none !important;
   width: 100% !important;
 }
+
+/* شمارنده‌ی صفر: خنثی، نه رنگ هشدار */
+.donescr.dn .dnseg > .zero {
+  background: color-mix(in srgb, var(--dn-mute) 22%, var(--dn-card)) !important;
+  border-color: var(--dn-line) !important;
+  color: var(--dn-mute) !important;
+}
+.donescr.dn .dnseg > .zero .pill,
+.donescr.dn .dnseg > .zero .pill .dni {
+  color: var(--dn-mute) !important;
+}
 /* نوار بالای برنامه در تم تاریک: باند روشن‌تر از صفحه با لبه‌ی پایین، تا مثل تم روشن دیده شود */
 html[data-theme="dark"] #app[data-ce-design]:not([data-ce-design=""]) > .top {
   background: #1a3550;
@@ -18995,6 +19046,104 @@ html[data-theme="dark"] #app[data-chome="1"] .ce-search-card .btn:not(.primary) 
   html #app[data-chome="1"] .cbar .odt > div,
   html #app[data-chome="1"] .cbar .menubtn { flex: none; width: auto; max-width: none; height: 58px !important; min-height: 58px !important; }
   html #app[data-chome="1"] .cbar .odt b { font-size: 14px; }
+}
+/* گرید ایراد: ردیف انتخاب در «فهرست‌ها» و کارت داشبورد مدیریت */
+
+.lssev {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.lssev .lssevl {
+  font-size: 13px;
+  color: var(--muted);
+  margin-inline-end: 4px;
+}
+.lssev .sevb {
+  flex: 1 1 0;
+  min-width: 72px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.lssev .sevb[aria-pressed="true"] {
+  font-weight: 800;
+  color: #fff;
+}
+.lssev .sevb.crit[aria-pressed="true"] {
+  background: #b52a3d;
+  border-color: #b52a3d;
+}
+.lssev .sevb.major[aria-pressed="true"] {
+  background: #c27a12;
+  border-color: #c27a12;
+}
+.lssev .sevb.minor[aria-pressed="true"] {
+  background: #145cba;
+  border-color: #145cba;
+}
+
+.mohr-cmd .cmd-severity {
+  grid-column: 1 / -1;
+}
+.mohr-cmd .cmd-sev-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) 90px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mc-line);
+}
+.mohr-cmd .cmd-sev-name {
+  display: flex;
+  flex-direction: column;
+}
+.mohr-cmd .cmd-sev-name small,
+.mohr-cmd .cmd-sev-n small {
+  color: var(--mc-muted);
+  font-size: 12px;
+}
+.mohr-cmd .cmd-sev-bar {
+  height: 12px;
+  border-radius: 99px;
+  background: var(--mc-subtle);
+  overflow: hidden;
+}
+.mohr-cmd .cmd-sev-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--mc-muted);
+}
+.mohr-cmd .cmd-sev-row.crit .cmd-sev-bar i {
+  background: var(--mc-red);
+}
+.mohr-cmd .cmd-sev-row.major .cmd-sev-bar i {
+  background: var(--mc-amber);
+}
+.mohr-cmd .cmd-sev-row.minor .cmd-sev-bar i {
+  background: var(--mc-blue);
+}
+.mohr-cmd .cmd-sev-n {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.mohr-cmd .cmd-sev-n strong {
+  font-size: 21px;
+  font-weight: 750;
+}
+@media (max-width: 560px) {
+  .mohr-cmd .cmd-sev-row {
+    grid-template-columns: 96px minmax(0, 1fr) 64px;
+    gap: 10px;
+  }
 }
 </style>
 <script>window.__mohrP=Date.now()</script>
@@ -19524,7 +19673,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
   /* نشانی سرویس دیتابیس شرکت. خالی = همان Supabase (حالت فعلی)؛ پر = همهٔ خواندن/نوشتن به این سرویس می‌رود. */
   var API_URL = "";
 
-  var APP_VER = "v167.310";
+  var APP_VER = "v167.311";
 
   var AUTH_FN = "";
 
@@ -27438,7 +27587,14 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         "<ul>" +
         df
           .map(function (e) {
-            return "<li>" + entryTxt(e) + "</li>";
+            return (
+              "<li" +
+              (e.it.closedAt ? ' class="fx"' : "") +
+              ">" +
+              entryTxt(e) +
+              (e.it.closedAt ? '<em class="fxb">✓ رفع شد</em>' : "") +
+              "</li>"
+            );
           })
           .join("") +
         "</ul>"
@@ -27449,10 +27605,13 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
         .map(function (e) {
           var note = e.bare || e.it.custom ? "" : e.it.note;
           return (
-            "<li><b>" +
+            "<li" +
+            (e.it.closedAt ? ' class="fx"' : "") +
+            "><b>" +
             esc(e.l) +
             "</b>" +
             (note ? "<span>" + esc(note) + "</span>" : "") +
+            (e.it.closedAt ? '<em class="fxb">✓ رفع شد</em>' : "") +
             "</li>"
           );
         })
@@ -27716,11 +27875,12 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return (
       '<div class="' +
       cls +
+      (n || cls === "s-ok" ? "" : " zero") +
       '"><span class="pill">' +
       dnIco(icon) +
       label +
       " <b>" +
-      faDigits(n) +
+      (n ? faDigits(n) : "0") +
       "</b></span></div>"
     );
   }
@@ -27824,7 +27984,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       eng.ng ? "warn" : "engine",
       "موتور (پیش‌مونتاژ)",
       dnStatus(eng.ng, eng.sh),
-      eng.html,
+      dnWho(e.signs && e.signs.ewt1) + eng.html,
       d.engine ? "شماره موتور: " + esc(d.engine) : "",
     );
   }
@@ -32160,26 +32320,49 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     var t = x.it;
     var note = t.r !== "shortage" && !t.custom ? t.note : "";
     return (
-      "<li><b>" +
+      "<li" +
+      (t.closedAt ? ' class="fx"' : "") +
+      "><b>" +
       (t.r === "shortage" ? "⚠ " : "") +
       esc(engineOpenLabel(x)) +
       "</b>" +
       (note ? "<span>" + esc(note) + "</span>" : "") +
+      (t.closedAt ? '<em class="fxb">✓ رفع شد</em>' : "") +
       "</li>"
     );
   }
 
   // کارت جدای «موتور (پیش‌مونتاژ)» در صفحه‌ی تأیید: ایراد و کسری باز موتورِ این خودرو
+  // همه‌ی ایراد و کسری ثبت‌شده‌ی موتور (باز و رفع‌شده)؛ شمارنده‌ها فقط بازها را می‌شمارند
+  function engineAllItems(d) {
+    var e =
+      d && d.sheet === "chassis" && d.engine ? insp("engine", d.engine) : null;
+    if (!e) return [];
+    var items = e.items || {};
+    return Object.keys(items)
+      .filter(function (id) {
+        var t = items[id];
+        return t && (t.r === "ng" || t.r === "shortage");
+      })
+      .map(function (id) {
+        return { id: id, it: items[id], doc: e };
+      });
+  }
+
   function engineDoneBlock(d) {
-    var list = engineOpenItems(d);
-    var ng = list.filter(function (x) {
+    var all = engineAllItems(d);
+    var open = all.filter(function (x) {
+      return !x.it.closedAt;
+    });
+    var ng = open.filter(function (x) {
       return x.it.r === "ng";
     }).length;
-    if (!list.length) return { html: "", ng: 0, sh: 0 };
     return {
-      html: '<ol class="ngrows">' + list.map(engineOpenRow).join("") + "</ol>",
+      html: all.length
+        ? '<ol class="ngrows">' + all.map(engineOpenRow).join("") + "</ol>"
+        : '<p class="hint">ایراد یا کسری ثبت نشده است.</p>',
       ng: ng,
-      sh: list.length - ng,
+      sh: open.length - ng,
     };
   }
 
@@ -47653,6 +47836,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       cmdPatternsCard(M) +
       cmdTrendCard(M) +
       cmdResolutionCard(M) +
+      cmdSeverityCard(M) +
       cmdShiftsCard(M) +
       cmdReportSection() +
       "</div>"
@@ -47813,6 +47997,47 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       "</select>" +
       cmdAct("مشاهده", "cmddaychoice", "", "cmd-secondary") +
       '</div><p class="cmd-note">ستون کوتاه و بدون عدد یعنی صفر (رخدادی در داده بارگذاری‌شده دیده نشده)؛ در بازه‌های بلند فقط عدد بیشترین روز نوشته می‌شود و عدد هر روز را با انتخاب ستون ببینید. ساعت دستگاه ثبت‌کننده تقریبی است. هر ستون قابل انتخاب است.</p></section>'
+    );
+  }
+
+  // یک ردیف گرید: نام، میله‌ی سهم از کل، تعداد و تعداد باز
+  function cmdSeverityRow(l, c, total) {
+    var pct = total ? Math.round((100 * c.all) / total) : 0;
+    return (
+      '<div class="cmd-sev-row ' +
+      l.k +
+      '"><div class="cmd-sev-name"><b>' +
+      l.name +
+      "</b><small>" +
+      l.en +
+      '</small></div><div class="cmd-sev-bar" aria-hidden="true"><i style="width:' +
+      pct +
+      '%"></i></div><div class="cmd-sev-n"><strong class="num">' +
+      cmdNum(c.all) +
+      "</strong><small>باز: " +
+      cmdNum(c.open) +
+      "</small></div></div>"
+    );
+  }
+
+  // ایرادهای دامنه‌ی انتخاب‌شده به تفکیک گرید؛ سطح هر آیتم را مالک در «فهرست‌ها» تعیین کرده است
+  function cmdSeverityCard(M) {
+    var c = sevCounts(M.defs);
+    var total = M.defs.length;
+    var rows = SEV_LEVELS.concat([
+      { k: "none", name: "بدون گرید", en: "Unclassified" },
+    ])
+      .map(function (l) {
+        return cmdSeverityRow(l, c[l.k], total);
+      })
+      .join("");
+    return (
+      '<section class="cmd-severity">' +
+      cmdCardTitle("گرید ایراد", "گرید ایرادها") +
+      (total
+        ? rows
+        : '<p class="cmd-empty">ایرادی در این دامنه ثبت نشده است.</p>') +
+      '<p class="cmd-note">سه سطح رایج بازرسی (Critical / Major / Minor). سطح هر آیتم را مدیر برنامه در «فهرست‌ها» تعیین می‌کند. «بدون گرید» یعنی آیتمی که هنوز گرید ندارد یا ایراد دستی. این‌ها فقط تعداد ایراد است، نه امتیاز وزنی.</p></section>'
     );
   }
 
@@ -54700,6 +54925,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
       (hidden ? "بازگرداندن" : "حذف از برگه") +
       "</button></div>" +
       lsOptionsHtml(pid, da, e) +
+      lsSevHtml(sh, sec, e) +
       "</div>"
     );
   }
@@ -55529,6 +55755,7 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     lshide: lsHideItem,
     lsflags: lsItemFlags,
     lsadd: lsAddItem,
+    lssev: lsSetSeverity,
   };
 
   function lsItemEdit(a, el) {
@@ -55598,6 +55825,111 @@ row | بازدید نهایی خودرو و ثبت عیوب نهایی
     return false;
   }
 
+  /* ═══════════════════════════════════════════════════════
+   گرید ایراد (شدت): سه سطح رایج در بازرسی AQL / ISO 2859 — بحرانی، عمده، جزئی
+   مالک برای هر آیتم برگه در «فهرست‌ها» سطح را تعیین می‌کند (ذخیره: S.lists.sev)
+   چکمن چیزی انتخاب نمی‌کند و برنامه سطحی را حدس نمی‌زند؛ آیتم بی‌گرید و ایراد دستی «بدون گرید» شمرده می‌شود.
+   ═══════════════════════════════════════════════════════ */
+
+  var SEV_LEVELS = [
+    {
+      k: "crit",
+      name: "بحرانی",
+      en: "Critical",
+      hint: "خطر ایمنی یا نقض الزام قانونی",
+    },
+    {
+      k: "major",
+      name: "عمده",
+      en: "Major",
+      hint: "افت محسوس عملکرد، دوام یا قابلیت استفاده",
+    },
+    {
+      k: "minor",
+      name: "جزئی",
+      en: "Minor",
+      hint: "انحراف کوچک بدون اثر بر ایمنی و عملکرد",
+    },
+  ];
+
+  function sevKey(sheet, id) {
+    return sheet + ":" + id;
+  }
+
+  // سطح تعیین‌شده برای یک آیتم برگه؛ اگر نباشد رشته‌ی خالی
+  function sevOf(sheet, id) {
+    var m = S.lists && S.lists.sev;
+    return (m && m[sevKey(sheet, id)]) || "";
+  }
+
+  // شمارش ایرادها به تفکیک سطح: {crit, major, minor, none} هرکدام {all, open}
+  function sevCounts(defs) {
+    var out = { crit: {}, major: {}, minor: {}, none: {} };
+    Object.keys(out).forEach(function (k) {
+      out[k] = { all: 0, open: 0 };
+    });
+    defs.forEach(function (x) {
+      var lv = (!x.it.custom && sevOf(x.r.sheet, x.id)) || "none";
+      var c = out[lv] || out.none;
+      c.all++;
+      if (x.open) c.open++;
+    });
+    return out;
+  }
+
+  /* ── ویرایشگر «فهرست‌ها»: یک ردیف دکمه زیر هر آیتم ── */
+
+  function lsSevHtml(sh, sec, e) {
+    var cur = sevOf(sh, secItemId(sec, e.i));
+    return (
+      '<div class="lssev" role="group" aria-label="گرید ایراد"><span class="lssevl">گرید ایراد</span>' +
+      SEV_LEVELS.map(function (l) {
+        return (
+          '<button type="button" class="sevb ' +
+          l.k +
+          '" data-act="lssev" ' +
+          lsDa(sh, sec.id, e.i) +
+          ' data-v="' +
+          l.k +
+          '" aria-pressed="' +
+          (cur === l.k) +
+          '" title="' +
+          l.hint +
+          '">' +
+          l.name +
+          "</button>"
+        );
+      }).join("") +
+      "</div>"
+    );
+  }
+
+  // دوباره زدن سطح انتخاب‌شده، آن را برمی‌دارد
+  function lsSetSeverity(k) {
+    var id = secItemId(k.secObj, k.i);
+    var v = k.el.getAttribute("data-v");
+    var nv = sevOf(k.sh, id) === v ? "" : v;
+    var en = lsEntry(k);
+    var lv = SEV_LEVELS.filter(function (l) {
+      return l.k === v;
+    })[0];
+    if (!lv) return true;
+    lsSave(
+      function (c) {
+        c.sev = c.sev || {};
+        if (nv) c.sev[sevKey(k.sh, id)] = nv;
+        else delete c.sev[sevKey(k.sh, id)];
+      },
+      (nv ? "گرید «" + lv.name + "»" : "برداشتن گرید") +
+        " برای آیتم «" +
+        (en ? entryLabel(en) : id) +
+        "» (" +
+        k.shn +
+        ")",
+      false,
+    );
+    return true;
+  }
   /* ════════════════════════════════════════════════════════════
    فصل 63 — مدیریت: نقش‌ها و دسترسی‌ها
    نقش‌های ساخته‌شده توسط مالک، دسترسی هر نقش به تب‌ها و محدوده‌ی کار.
